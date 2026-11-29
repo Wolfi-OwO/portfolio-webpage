@@ -34,6 +34,11 @@
 .pw .acc {
     color: var(--accent);
 }
+/* A link inside running text must not rely on colour alone: the accent is under 3:1 against the text colour. */
+.pw a.acc {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
 .pw .page {
     position: relative;
     z-index: 1;

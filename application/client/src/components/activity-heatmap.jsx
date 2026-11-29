@@ -569,7 +569,7 @@ function Sources({ sources, intl }) {
                     rel="noopener noreferrer"
                     className="flex items-center gap-3 rounded-lg border border-[var(--line)] px-4 py-3 transition hover:border-[var(--accent)]"
                 >
-                    <Icon className="h-5 w-5 shrink-0 text-[var(--text)]" />
+                    <Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-[var(--text)]" />
 
                     <span className="min-w-0">
                         <span className="block truncate text-sm font-semibold text-[var(--text)]">
@@ -623,7 +623,10 @@ function Repos({ repos }) {
                                 rel="noopener noreferrer"
                                 className="flex items-center gap-3 px-4 py-3 transition hover:bg-[color-mix(in_srgb,var(--accent)_8%,transparent)]"
                             >
-                                <Icon className="h-4 w-4 shrink-0 text-[var(--muted)]" />
+                                <Icon
+                                    aria-hidden="true"
+                                    className="h-4 w-4 shrink-0 text-[var(--muted)]"
+                                />
 
                                 <span className="min-w-0 flex-1">
                                     <span className="block truncate text-sm font-semibold text-[var(--text)]">

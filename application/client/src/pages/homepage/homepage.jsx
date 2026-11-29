@@ -276,7 +276,11 @@ export default function Homepage() {
                                     <ul className="tech-set" key={copy} aria-hidden={copy === 1}>
                                         {technologies_list.map(({ name, icon: Icon, color }) => (
                                             <li className="tech" key={name}>
-                                                <Icon className="tico" style={{ color }} />
+                                                <Icon
+                                                    aria-hidden="true"
+                                                    className="tico"
+                                                    style={{ color }}
+                                                />
                                                 {name}
                                             </li>
                                         ))}
