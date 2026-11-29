@@ -268,9 +268,18 @@ export default function CareerTimeline({
             )}
 
             {!failed && entries === null && (
-                <p className="mt-4 font-mono text-2xs uppercase tracking-wider text-[var(--muted)]">
-                    <FormattedMessage id="career.loading" defaultMessage="loading…" />
-                </p>
+                <div role="status" className="mt-4 space-y-5">
+                    <span className="sr-only">
+                        <FormattedMessage id="career.loading" defaultMessage="loading…" />
+                    </span>
+                    {[0, 1, 2].map((i) => (
+                        <div key={i} aria-hidden="true" className="space-y-2">
+                            <span className="skeleton block h-3 w-24" />
+                            <span className="skeleton block h-4 w-2/3" />
+                            <span className="skeleton block h-3 w-1/2" />
+                        </div>
+                    ))}
+                </div>
             )}
 
             {!failed && entries !== null && visible.length === 0 && (
