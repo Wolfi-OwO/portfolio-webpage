@@ -345,10 +345,11 @@ export function injectPalettes() {
 }
 
 // The look the owner saved from the mockup: Cobalt, dark, low contrast, rounded.
+// lit stays 0: the saved -7 pulled the dark accent to #375cff, 3.9:1 on the navy ground (4.5:1 is the floor for text).
 export const FACTORY = {
     hue: 1,
     sat: 100,
-    lit: -7,
+    lit: 0,
     hex: '',
     tb: 0,
     tint: 0,
