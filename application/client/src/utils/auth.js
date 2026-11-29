@@ -44,4 +44,12 @@ async function logout() {
     }
 }
 
-export { TOKEN_STORAGE_KEY, expiresAt, getAdminToken, isAdmin, clearAdminToken, authHeaders, logout };
+export {
+    TOKEN_STORAGE_KEY,
+    expiresAt,
+    getAdminToken,
+    isAdmin,
+    clearAdminToken,
+    authHeaders,
+    logout,
+};
