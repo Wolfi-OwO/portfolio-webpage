@@ -3,7 +3,7 @@ import {
     startAuthentication,
     startRegistration,
 } from '@simplewebauthn/browser';
-import { authHeaders } from './auth.js';
+import { authHeaders, clearAdminToken } from './auth.js';
 
 export const passkeysSupported = () => browserSupportsWebAuthn();
 
@@ -17,6 +17,8 @@ async function call(method, url, body, withAuth) {
         body: body ? JSON.stringify(body) : undefined,
     });
     if (!response.ok) {
+        // The server no longer accepts the stored token: forget it so the page falls back to signed out.
+        if (response.status === 401 && withAuth) clearAdminToken();
         const payload = await response.json().catch(() => ({}));
         throw new Error(payload.message || 'Request failed.');
     }
