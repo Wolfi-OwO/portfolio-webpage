@@ -1,7 +1,26 @@
 const TOKEN_STORAGE_KEY = 'portfolio.adminToken';
 
+// A token is only worth keeping while the server would still accept it. Treating a stored but expired one as a
+// signed-in admin made every public page switch to its English admin variant, whose calls then all failed with
+// "jwt expired", and the passkeys page showed an error instead of the sign-in form.
+function expiresAt(token) {
+    try {
+        const payload = JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+        return typeof payload.exp === 'number' ? payload.exp * 1000 : null;
+    } catch {
+        return null;
+    }
+}
+
 function getAdminToken() {
-    return localStorage.getItem(TOKEN_STORAGE_KEY);
+    const token = localStorage.getItem(TOKEN_STORAGE_KEY);
+    if (!token) return null;
+    const expiry = expiresAt(token);
+    if (expiry !== null && expiry <= Date.now()) {
+        localStorage.removeItem(TOKEN_STORAGE_KEY);
+        return null;
+    }
+    return token;
 }
 
 function isAdmin() {
@@ -25,4 +44,4 @@ async function logout() {
     }
 }
 
-export { TOKEN_STORAGE_KEY, getAdminToken, isAdmin, clearAdminToken, authHeaders, logout };
+export { TOKEN_STORAGE_KEY, expiresAt, getAdminToken, isAdmin, clearAdminToken, authHeaders, logout };

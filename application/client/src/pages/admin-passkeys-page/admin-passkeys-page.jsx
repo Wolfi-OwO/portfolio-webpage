@@ -39,7 +39,11 @@ export default function AdminPasskeysPage() {
         }
         listPasskeys()
             .then(setPasskeys)
-            .catch((err) => setError(err.message));
+            .catch((err) => {
+                // A rejected token was just cleared: send the visitor to sign in rather than show the error.
+                if (!isAdmin()) navigate('/admin/login');
+                else setError(err.message);
+            });
     }, [navigate]);
 
     async function handleAdd(event) {
