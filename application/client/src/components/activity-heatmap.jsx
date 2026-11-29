@@ -623,7 +623,10 @@ function Repos({ repos }) {
                                 rel="noopener noreferrer"
                                 className="flex items-center gap-3 px-4 py-3 transition hover:bg-[color-mix(in_srgb,var(--accent)_8%,transparent)]"
                             >
-                                <Icon aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--muted)]" />
+                                <Icon
+                                    aria-hidden="true"
+                                    className="h-4 w-4 shrink-0 text-[var(--muted)]"
+                                />
 
                                 <span className="min-w-0 flex-1">
                                     <span className="block truncate text-sm font-semibold text-[var(--text)]">
