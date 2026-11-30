@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { IntlProvider } from 'react-intl';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import deMessages from './messages/de.js';
+import { SkipLink } from '../components/skip-link.jsx';
 import { DEFAULT_LOCALE, LOCALES, localeFromPath, stripLocale, withLocale } from './locale-path.js';
 
 const SUPPORTED_LOCALES = LOCALES;
@@ -83,6 +84,7 @@ function LocaleShell() {
                 defaultLocale={DEFAULT_LOCALE}
                 messages={messagesByLocale[locale]}
             >
+                <SkipLink />
                 <Outlet />
             </IntlProvider>
         </LocaleContext.Provider>
