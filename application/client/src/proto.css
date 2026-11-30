@@ -3185,6 +3185,14 @@
         500 0.72rem 'JetBrains Mono',
         monospace;
     white-space: nowrap;
+    max-width: 100%;
+}
+/* A long chip (the availability line) must wrap on a phone instead of widening the whole page. */
+@media (max-width: 480px) {
+    .pw .metachip {
+        white-space: normal;
+        border-radius: 18px;
+    }
 }
 .pw .metachip.big {
     padding: 9px 16px;
