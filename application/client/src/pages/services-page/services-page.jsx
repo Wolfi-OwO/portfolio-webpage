@@ -59,7 +59,7 @@ function ServicesView() {
                                 <Icon d={ICON[s.category] || ICON.other} size={24} />
                             </span>
                             <span className="pill">{s.category}</span>
-                            <h3>{s.title}</h3>
+                            <h3 aria-level={2}>{s.title}</h3>
                             <p className="svc-d">{s.description}</p>
                             {s.deliverables?.length > 0 && (
                                 <ul className="checks">

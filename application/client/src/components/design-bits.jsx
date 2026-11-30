@@ -17,7 +17,16 @@ export const Lines = ({ lines }) => (
 
 const MAX_TAGS = 4;
 
-export function ProjectCard({ p, tech, span, lead = false, maxTags = MAX_TAGS, actions = null }) {
+// `level` is the heading level in the document outline; the element stays an h3 so the card keeps its look.
+export function ProjectCard({
+    p,
+    tech,
+    span,
+    lead = false,
+    maxTags = MAX_TAGS,
+    actions = null,
+    level = 3,
+}) {
     const intl = useIntl();
     const shot = SHOTS[p.title];
     const names = (p.technologies || []).map((id) => tech[id]).filter(Boolean);
@@ -50,7 +59,7 @@ export function ProjectCard({ p, tech, span, lead = false, maxTags = MAX_TAGS, a
             )}
             <div className="pbody">
                 {actions && <div className="pactions">{actions}</div>}
-                <h3>{p.title}</h3>
+                <h3 aria-level={level}>{p.title}</h3>
                 <p>{p.description}</p>
                 <div className="tags">
                     {shown.map((n) => (

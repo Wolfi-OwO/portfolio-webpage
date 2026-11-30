@@ -78,10 +78,10 @@ function ProjectsView() {
                 </header>
                 <div className="pgrid">
                     {visual.map((p, i) => (
-                        <ProjectCard key={p._id} p={p} tech={tech} span={spansV[i]} />
+                        <ProjectCard key={p._id} p={p} tech={tech} span={spansV[i]} level={2} />
                     ))}
                     {plain.map((p, i) => (
-                        <ProjectCard key={p._id} p={p} tech={tech} span={spansP[i]} />
+                        <ProjectCard key={p._id} p={p} tech={tech} span={spansP[i]} level={2} />
                     ))}
                 </div>
                 {shown.length === 0 && (

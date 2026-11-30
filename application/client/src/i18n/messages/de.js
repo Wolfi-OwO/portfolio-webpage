@@ -108,6 +108,7 @@ export default {
     'availability.kind.unavailable': 'Nicht verfügbar',
 
     'common.skipToContent': 'Zum Inhalt springen',
+    'common.skipNav': 'Sprunglinks',
     'career.heading': 'Werdegang & Ausbildung',
     'career.meta.title': 'Werdegang',
     'career.meta.description':
