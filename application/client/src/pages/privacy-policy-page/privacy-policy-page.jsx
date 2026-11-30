@@ -57,7 +57,7 @@ export default function PrivacyPolicyPage() {
                     <FormattedMessage
                         id="privacy.controller.text"
                         defaultMessage={
-                            'I am the controller for the data processed on this website:\n\nPhillip Kofler\nSoftware Developer | Fullstack Developer\nVillach, Carinthia, Austria'
+                            'I am the controller for the data processed on this website:\n\nPhillip Kofler\nSoftware Developer | Fullstack Developer\nOberrainer Straße 53b\n9586 Fürnitz, Carinthia, Austria'
                         }
                     />
                     <br />

@@ -177,7 +177,7 @@ export default {
 
     'privacy.controller.title': 'Wer verantwortlich ist',
     'privacy.controller.text':
-        'Ich bin der Verantwortliche für die Datenverarbeitung auf dieser Website:\n\nPhillip Kofler\nSoftwareentwickler | Fullstack Developer\nVillach, Kärnten, Österreich',
+        'Ich bin der Verantwortliche für die Datenverarbeitung auf dieser Website:\n\nPhillip Kofler\nSoftwareentwickler | Fullstack Developer\nOberrainer Straße 53b\n9586 Fürnitz, Kärnten, Österreich',
     'privacy.controller.contact': 'Du erreichst mich unter ',
     'privacy.controller.contactEnd':
         ' — zu allem, was in diesem Dokument steht, und natürlich auch, wenn du deine Rechte geltend machen möchtest.',
@@ -239,7 +239,7 @@ export default {
 
     'privacy.imprint.title': 'Impressum',
     'privacy.imprint.text':
-        'Angaben gemäß §5 ECG und §25 MedienG:\n\nPhillip Kofler\nSoftwareentwickler | Fullstack Developer\nVillach, Kärnten, Österreich\n\nTätigkeitsbereich: Softwareentwicklung, Webentwicklung und digitale Lösungen — moderne Webanwendungen, REST-APIs, Dashboards und cloudbasierte Systeme.\n\nVerantwortlich für den Inhalt dieser Seite: Phillip Kofler. Die Inhalte erstelle ich sorgfältig, eine Gewähr für Richtigkeit, Vollständigkeit oder Aktualität übernehme ich jedoch nicht. Auf die Inhalte verlinkter externer Seiten habe ich keinen Einfluss und übernehme dafür keine Haftung. Alle Inhalte dieser Seite unterliegen dem Urheberrecht; eine Nutzung außerhalb der gesetzlichen Grenzen bedarf vorab meiner Zustimmung.',
+        'Angaben gemäß §5 ECG und §25 MedienG:\n\nPhillip Kofler\nSoftwareentwickler | Fullstack Developer\nOberrainer Straße 53b\n9586 Fürnitz, Kärnten, Österreich\n\nTätigkeitsbereich: Softwareentwicklung, Webentwicklung und digitale Lösungen — moderne Webanwendungen, REST-APIs, Dashboards und cloudbasierte Systeme.\n\nVerantwortlich für den Inhalt dieser Seite: Phillip Kofler. Die Inhalte erstelle ich sorgfältig, eine Gewähr für Richtigkeit, Vollständigkeit oder Aktualität übernehme ich jedoch nicht. Auf die Inhalte verlinkter externer Seiten habe ich keinen Einfluss und übernehme dafür keine Haftung. Alle Inhalte dieser Seite unterliegen dem Urheberrecht; eine Nutzung außerhalb der gesetzlichen Grenzen bedarf vorab meiner Zustimmung.',
 
     'secret.meta.title': 'Für Helmi (aka. die Liebe meines Lebens)',
     'secret.meta.description': 'Etwas Kleines, das niemand zufällig finden sollte.',
