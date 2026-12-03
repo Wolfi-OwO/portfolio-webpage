@@ -78,8 +78,12 @@ export default function ServicesPage() {
     const intl = useIntl();
 
     usePageMeta(
-        'Services',
-        'Websites, web apps, Android apps in Kotlin and desktop GUIs with JavaFX or .NET. What I build and what it costs.',
+        intl.formatMessage({ id: 'adminServices.meta.title', defaultMessage: 'Services' }),
+        intl.formatMessage({
+            id: 'adminServices.meta.description',
+            defaultMessage:
+                'Websites, web apps, Android apps in Kotlin and desktop GUIs with JavaFX or .NET. What I build and what it costs.',
+        }),
     );
 
     const [services, setServices] = useState([]);
@@ -97,13 +101,19 @@ export default function ServicesPage() {
                 if (active) setServices(body.items);
             })
             .catch(() => {
-                if (active) setError('Could not load services.');
+                if (active)
+                    setError(
+                        intl.formatMessage({
+                            id: 'adminServices.error.load',
+                            defaultMessage: 'Could not load services.',
+                        }),
+                    );
             });
 
         return () => {
             active = false;
         };
-    }, []);
+    }, [intl]);
 
     async function handleSubmit(event) {
         event.preventDefault();
@@ -133,7 +143,13 @@ export default function ServicesPage() {
 
             if (!res.ok) {
                 const payload = await res.json().catch(() => ({}));
-                setError(payload.message || 'Saving failed.');
+                setError(
+                    payload.message ||
+                        intl.formatMessage({
+                            id: 'adminServices.error.save',
+                            defaultMessage: 'Saving failed.',
+                        }),
+                );
                 return;
             }
 
@@ -149,14 +165,27 @@ export default function ServicesPage() {
 
             setForm(null);
         } catch (_err) {
-            setError('Could not reach the server.');
+            setError(
+                intl.formatMessage({
+                    id: 'adminServices.error.network',
+                    defaultMessage: 'Could not reach the server.',
+                }),
+            );
         } finally {
             setSaving(false);
         }
     }
 
     async function handleDelete(service) {
-        if (!window.confirm(`Delete "${service.title}"?`)) return;
+        if (
+            !window.confirm(
+                intl.formatMessage(
+                    { id: 'adminServices.confirmDelete', defaultMessage: 'Delete "{title}"?' },
+                    { title: service.title },
+                ),
+            )
+        )
+            return;
 
         try {
             const res = await fetch(`/api/services/${service._id}`, {
@@ -165,13 +194,23 @@ export default function ServicesPage() {
             });
 
             if (!res.ok && res.status !== 204) {
-                setError('Deleting failed.');
+                setError(
+                    intl.formatMessage({
+                        id: 'adminServices.error.delete',
+                        defaultMessage: 'Deleting failed.',
+                    }),
+                );
                 return;
             }
 
             setServices((current) => current.filter((s) => s._id !== service._id));
         } catch (_err) {
-            setError('Could not reach the server.');
+            setError(
+                intl.formatMessage({
+                    id: 'adminServices.error.network',
+                    defaultMessage: 'Could not reach the server.',
+                }),
+            );
         }
     }
 
@@ -348,6 +387,7 @@ function ServiceCard({ service, admin, onEdit, onDelete }) {
 }
 
 function ServiceForm({ form, setForm, saving, onSubmit, onCancel }) {
+    const intl = useIntl();
     const set = (key, value) => setForm((current) => ({ ...current, [key]: value }));
     const setTranslation = (key, value) =>
         setForm((current) => ({
@@ -372,7 +412,10 @@ function ServiceForm({ form, setForm, saving, onSubmit, onCancel }) {
                 <button
                     type="button"
                     onClick={onCancel}
-                    aria-label="Close"
+                    aria-label={intl.formatMessage({
+                        id: 'adminServices.close',
+                        defaultMessage: 'Close',
+                    })}
                     className="cursor-pointer rounded-md border border-[var(--line)] p-1.5 text-[var(--muted)] transition hover:text-[var(--text)]"
                 >
                     <XMarkIcon className="h-4 w-4" />
@@ -380,7 +423,13 @@ function ServiceForm({ form, setForm, saving, onSubmit, onCancel }) {
             </div>
 
             <div className="grid gap-5 sm:grid-cols-2">
-                <Field label="Title" required>
+                <Field
+                    label={intl.formatMessage({
+                        id: 'adminServices.field.title',
+                        defaultMessage: 'Title',
+                    })}
+                    required
+                >
                     <input
                         value={form.title}
                         onChange={(e) => set('title', e.target.value)}
@@ -388,7 +437,12 @@ function ServiceForm({ form, setForm, saving, onSubmit, onCancel }) {
                     />
                 </Field>
 
-                <Field label="Category">
+                <Field
+                    label={intl.formatMessage({
+                        id: 'adminServices.field.category',
+                        defaultMessage: 'Category',
+                    })}
+                >
                     <select
                         value={form.category}
                         onChange={(e) => set('category', e.target.value)}
@@ -403,7 +457,13 @@ function ServiceForm({ form, setForm, saving, onSubmit, onCancel }) {
                 </Field>
             </div>
 
-            <Field label="Description" required>
+            <Field
+                label={intl.formatMessage({
+                    id: 'adminServices.field.description',
+                    defaultMessage: 'Description',
+                })}
+                required
+            >
                 <textarea
                     value={form.description}
                     onChange={(e) => set('description', e.target.value)}
@@ -412,7 +472,12 @@ function ServiceForm({ form, setForm, saving, onSubmit, onCancel }) {
                 />
             </Field>
 
-            <Field label="Deliverables (one per line)">
+            <Field
+                label={intl.formatMessage({
+                    id: 'adminServices.field.deliverables',
+                    defaultMessage: 'Deliverables (one per line)',
+                })}
+            >
                 <textarea
                     value={form.deliverables}
                     onChange={(e) => set('deliverables', e.target.value)}
@@ -422,7 +487,12 @@ function ServiceForm({ form, setForm, saving, onSubmit, onCancel }) {
             </Field>
 
             <div className="grid gap-5 sm:grid-cols-4">
-                <Field label="From (€)">
+                <Field
+                    label={intl.formatMessage({
+                        id: 'adminServices.field.from',
+                        defaultMessage: 'From (€)',
+                    })}
+                >
                     <input
                         type="number"
                         min="0"
@@ -432,7 +502,12 @@ function ServiceForm({ form, setForm, saving, onSubmit, onCancel }) {
                     />
                 </Field>
 
-                <Field label="Hourly rate (€)">
+                <Field
+                    label={intl.formatMessage({
+                        id: 'adminServices.field.hourly',
+                        defaultMessage: 'Hourly rate (€)',
+                    })}
+                >
                     <input
                         type="number"
                         min="0"
@@ -442,16 +517,29 @@ function ServiceForm({ form, setForm, saving, onSubmit, onCancel }) {
                     />
                 </Field>
 
-                <Field label="Duration">
+                <Field
+                    label={intl.formatMessage({
+                        id: 'adminServices.field.duration',
+                        defaultMessage: 'Duration',
+                    })}
+                >
                     <input
                         value={form.duration}
                         onChange={(e) => set('duration', e.target.value)}
-                        placeholder="2–4 weeks"
+                        placeholder={intl.formatMessage({
+                            id: 'adminServices.placeholder.duration',
+                            defaultMessage: '2–4 weeks',
+                        })}
                         className={INPUT}
                     />
                 </Field>
 
-                <Field label="Order">
+                <Field
+                    label={intl.formatMessage({
+                        id: 'adminServices.field.order',
+                        defaultMessage: 'Order',
+                    })}
+                >
                     <input
                         type="number"
                         value={form.order}
@@ -466,14 +554,24 @@ function ServiceForm({ form, setForm, saving, onSubmit, onCancel }) {
                     English version (shown on the English site; blank fields fall back to the German
                     text)
                 </legend>
-                <Field label="Title (English)">
+                <Field
+                    label={intl.formatMessage({
+                        id: 'adminServices.field.titleEn',
+                        defaultMessage: 'Title (English)',
+                    })}
+                >
                     <input
                         value={form.translation.title}
                         onChange={(e) => setTranslation('title', e.target.value)}
                         className={INPUT}
                     />
                 </Field>
-                <Field label="Description (English)">
+                <Field
+                    label={intl.formatMessage({
+                        id: 'adminServices.field.descriptionEn',
+                        defaultMessage: 'Description (English)',
+                    })}
+                >
                     <textarea
                         value={form.translation.description}
                         onChange={(e) => setTranslation('description', e.target.value)}
@@ -481,7 +579,12 @@ function ServiceForm({ form, setForm, saving, onSubmit, onCancel }) {
                         className={INPUT}
                     />
                 </Field>
-                <Field label="Deliverables (English, one per line)">
+                <Field
+                    label={intl.formatMessage({
+                        id: 'adminServices.field.deliverablesEn',
+                        defaultMessage: 'Deliverables (English, one per line)',
+                    })}
+                >
                     <textarea
                         value={form.translation.deliverables}
                         onChange={(e) => setTranslation('deliverables', e.target.value)}
@@ -489,11 +592,19 @@ function ServiceForm({ form, setForm, saving, onSubmit, onCancel }) {
                         className={`${INPUT} font-mono text-sm`}
                     />
                 </Field>
-                <Field label="Duration (English)">
+                <Field
+                    label={intl.formatMessage({
+                        id: 'adminServices.field.durationEn',
+                        defaultMessage: 'Duration (English)',
+                    })}
+                >
                     <input
                         value={form.translation.duration}
                         onChange={(e) => setTranslation('duration', e.target.value)}
-                        placeholder="2–4 weeks"
+                        placeholder={intl.formatMessage({
+                            id: 'adminServices.placeholder.duration',
+                            defaultMessage: '2–4 weeks',
+                        })}
                         className={INPUT}
                     />
                 </Field>
@@ -506,7 +617,7 @@ function ServiceForm({ form, setForm, saving, onSubmit, onCancel }) {
                     onChange={(e) => set('published', e.target.checked)}
                     className="h-4 w-4 rounded border-[var(--line)]"
                 />
-                Published
+                <FormattedMessage id="adminServices.published" defaultMessage="Published" />
             </label>
 
             <div className="flex gap-3 border-t border-[var(--line)] pt-5">
@@ -515,7 +626,12 @@ function ServiceForm({ form, setForm, saving, onSubmit, onCancel }) {
                     disabled={saving}
                     className="cursor-pointer rounded-md bg-[var(--text)] px-4 py-2 text-sm font-semibold text-[var(--bg)] transition hover:opacity-90 disabled:opacity-50"
                 >
-                    {saving ? 'Saving…' : 'Save'}
+                    {saving
+                        ? intl.formatMessage({
+                              id: 'adminServices.saving',
+                              defaultMessage: 'Saving…',
+                          })
+                        : intl.formatMessage({ id: 'adminServices.save', defaultMessage: 'Save' })}
                 </button>
 
                 <button
@@ -523,7 +639,7 @@ function ServiceForm({ form, setForm, saving, onSubmit, onCancel }) {
                     onClick={onCancel}
                     className="cursor-pointer rounded-md border border-[var(--line)] px-4 py-2 text-sm font-semibold text-[var(--text)] transition hover:border-[var(--accent)]"
                 >
-                    Cancel
+                    <FormattedMessage id="adminServices.cancel" defaultMessage="Cancel" />
                 </button>
             </div>
         </form>
