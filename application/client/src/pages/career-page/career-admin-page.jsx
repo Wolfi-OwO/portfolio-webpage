@@ -32,7 +32,16 @@ export default function CareerAdminPage() {
         fetch('/api/availability?track=career', { headers: authHeaders() })
             .then((res) => (res.ok ? res.json() : { items: [] }))
             .then((body) => active && setEntries(body.items))
-            .catch(() => active && setError('Could not load the career entries.'));
+            .catch(
+                () =>
+                    active &&
+                    setError(
+                        intl.formatMessage({
+                            id: 'adminCareer.error.load',
+                            defaultMessage: 'Could not load the career entries.',
+                        }),
+                    ),
+            );
         fetch('/api/technologies')
             .then((res) => (res.ok ? res.json() : { items: [] }))
             .then((body) => active && setTechnologies(body.items))
@@ -42,7 +51,7 @@ export default function CareerAdminPage() {
         return () => {
             active = false;
         };
-    }, []);
+    }, [intl]);
 
     async function handleSubmit(event) {
         event.preventDefault();
@@ -78,7 +87,13 @@ export default function CareerAdminPage() {
             );
             if (!res.ok) {
                 const payload = await res.json().catch(() => ({}));
-                setError(payload.message || 'Saving failed.');
+                setError(
+                    payload.message ||
+                        intl.formatMessage({
+                            id: 'adminCareer.error.save',
+                            defaultMessage: 'Saving failed.',
+                        }),
+                );
                 return;
             }
             // The save does not carry the files, which were changed on their own; keep what the form shows.
@@ -90,26 +105,49 @@ export default function CareerAdminPage() {
             );
             setForm(null);
         } catch {
-            setError('Could not reach the server.');
+            setError(
+                intl.formatMessage({
+                    id: 'adminCareer.error.network',
+                    defaultMessage: 'Could not reach the server.',
+                }),
+            );
         } finally {
             setSaving(false);
         }
     }
 
     async function handleDelete(entry) {
-        if (!window.confirm(`Delete "${entry.title}"?`)) return;
+        if (
+            !window.confirm(
+                intl.formatMessage(
+                    { id: 'adminCareer.confirmDelete', defaultMessage: 'Delete "{title}"?' },
+                    { title: entry.title },
+                ),
+            )
+        )
+            return;
         try {
             const res = await fetch(`/api/availability/${entry._id}`, {
                 method: 'DELETE',
                 headers: { ...authHeaders() },
             });
             if (!res.ok && res.status !== 204) {
-                setError('Deleting failed.');
+                setError(
+                    intl.formatMessage({
+                        id: 'adminCareer.error.delete',
+                        defaultMessage: 'Deleting failed.',
+                    }),
+                );
                 return;
             }
             setEntries((current) => current.filter((e) => e._id !== entry._id));
         } catch {
-            setError('Could not reach the server.');
+            setError(
+                intl.formatMessage({
+                    id: 'adminCareer.error.network',
+                    defaultMessage: 'Could not reach the server.',
+                }),
+            );
         }
     }
 

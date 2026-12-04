@@ -1,4 +1,5 @@
 import { useReducer } from 'react';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { Link, useNavigate } from '../../i18n/router-links.jsx';
 import {
     EyeIcon,
@@ -18,6 +19,7 @@ const inputCls = `${FIELD} py-3 pl-10 pr-4`;
 
 export default function AdminLoginPage() {
     useNoIndex();
+    const intl = useIntl();
     const navigate = useNavigate();
     const [state, dispatch] = useReducer(reducer, initialState);
     const { username, password, showPassword, error, submitting } = state;
@@ -33,7 +35,12 @@ export default function AdminLoginPage() {
                 const payload = await response.json().catch(() => ({}));
                 dispatch({
                     type: 'SUBMIT_ERROR',
-                    payload: payload.message || 'Invalid credentials.',
+                    payload:
+                        payload.message ||
+                        intl.formatMessage({
+                            id: 'adminLogin.error.invalid',
+                            defaultMessage: 'Invalid credentials.',
+                        }),
                 });
                 return;
             }
@@ -43,7 +50,13 @@ export default function AdminLoginPage() {
             dispatch({ type: 'SUBMIT_SUCCESS' });
             navigate('/');
         } catch (_err) {
-            dispatch({ type: 'SUBMIT_ERROR', payload: 'Could not reach the server. Try again.' });
+            dispatch({
+                type: 'SUBMIT_ERROR',
+                payload: intl.formatMessage({
+                    id: 'adminLogin.error.network',
+                    defaultMessage: 'Could not reach the server. Try again.',
+                }),
+            });
         }
     }
 
@@ -54,7 +67,13 @@ export default function AdminLoginPage() {
             dispatch({ type: 'SUBMIT_SUCCESS' });
             navigate('/');
         } catch (_err) {
-            dispatch({ type: 'SUBMIT_ERROR', payload: 'That passkey did not work.' });
+            dispatch({
+                type: 'SUBMIT_ERROR',
+                payload: intl.formatMessage({
+                    id: 'adminLogin.error.passkey',
+                    defaultMessage: 'That passkey did not work.',
+                }),
+            });
         }
     }
 
@@ -68,15 +87,18 @@ export default function AdminLoginPage() {
                         </div>
 
                         <p className="mt-5 font-mono text-xs uppercase tracking-[0.3em] text-[var(--muted)]">
-                            Admin area
+                            <FormattedMessage id="adminLogin.eyebrow" defaultMessage="Admin area" />
                         </p>
 
                         <h1 className="mt-2 text-3xl font-semibold tracking-tight text-[var(--text)]">
-                            Sign in
+                            <FormattedMessage id="adminLogin.title" defaultMessage="Sign in" />
                         </h1>
 
                         <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
-                            Authenticate to manage projects, technologies and monitors.
+                            <FormattedMessage
+                                id="adminLogin.lead"
+                                defaultMessage="Authenticate to manage projects, technologies and monitors."
+                            />
                         </p>
                     </div>
 
@@ -86,7 +108,10 @@ export default function AdminLoginPage() {
                                 htmlFor="username"
                                 className="block text-xs font-semibold uppercase tracking-[0.18em] text-[var(--muted)]"
                             >
-                                Username
+                                <FormattedMessage
+                                    id="adminLogin.username"
+                                    defaultMessage="Username"
+                                />
                             </label>
 
                             <div className="relative mt-2">
@@ -118,7 +143,10 @@ export default function AdminLoginPage() {
                                 htmlFor="password"
                                 className="block text-xs font-semibold uppercase tracking-[0.18em] text-[var(--muted)]"
                             >
-                                Password
+                                <FormattedMessage
+                                    id="adminLogin.password"
+                                    defaultMessage="Password"
+                                />
                             </label>
 
                             <div className="relative mt-2">
@@ -146,7 +174,17 @@ export default function AdminLoginPage() {
                                 <button
                                     type="button"
                                     onClick={() => dispatch({ type: 'TOGGLE_PASSWORD_VISIBILITY' })}
-                                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                                    aria-label={
+                                        showPassword
+                                            ? intl.formatMessage({
+                                                  id: 'adminLogin.hidePassword',
+                                                  defaultMessage: 'Hide password',
+                                              })
+                                            : intl.formatMessage({
+                                                  id: 'adminLogin.showPassword',
+                                                  defaultMessage: 'Show password',
+                                              })
+                                    }
                                     className="absolute inset-y-0 right-0 flex cursor-pointer items-center pr-3 text-[var(--muted)] transition hover:text-[var(--text)]"
                                 >
                                     {showPassword ? (
@@ -199,10 +237,13 @@ export default function AdminLoginPage() {
                                             d="M4 12a8 8 0 0 1 8-8v4a4 4 0 0 0-4 4H4Z"
                                         />
                                     </svg>
-                                    Signing in…
+                                    <FormattedMessage
+                                        id="adminLogin.signingIn"
+                                        defaultMessage="Signing in…"
+                                    />
                                 </span>
                             ) : (
-                                'Sign in'
+                                <FormattedMessage id="adminLogin.submit" defaultMessage="Sign in" />
                             )}
                         </button>
                     </form>
@@ -215,17 +256,23 @@ export default function AdminLoginPage() {
                             className="mt-3 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md border border-[var(--line)] px-6 py-3 text-sm font-semibold text-[var(--text)] transition hover:bg-[color-mix(in_srgb,var(--text)_6%,transparent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-60"
                         >
                             <KeyIcon className="h-5 w-5" aria-hidden="true" />
-                            Sign in with a passkey
+                            <FormattedMessage
+                                id="adminLogin.passkey"
+                                defaultMessage="Sign in with a passkey"
+                            />
                         </button>
                     )}
 
                     <p className="mt-6 text-center text-xs text-[var(--muted)]">
-                        Not an admin?{' '}
+                        <FormattedMessage id="adminLogin.notAdmin" defaultMessage="Not an admin?" />{' '}
                         <Link
                             to="/"
                             className="font-medium text-[var(--accent)] underline-offset-4 hover:underline"
                         >
-                            Back to homepage
+                            <FormattedMessage
+                                id="adminLogin.back"
+                                defaultMessage="Back to homepage"
+                            />
                         </Link>
                     </p>
                 </div>

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useReducer, useState } from 'react';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { initialState, reducer } from './projectsReducer.js';
 import { PencilSquareIcon, PlusIcon, TrashIcon, XMarkIcon } from '@heroicons/react/24/outline';
 import { authHeaders, isAdmin } from '../../utils/auth.js';
@@ -11,9 +12,14 @@ import { FIELD } from '../../components/field-classes.js';
 import { translationToPayload } from '../../utils/translation-form.js';
 
 export default function ProjectsPage() {
+    const intl = useIntl();
     usePageMeta(
-        'Projects',
-        'A selection of web applications, APIs, and UI-focused projects built with React, Node.js, and modern cloud technologies.',
+        intl.formatMessage({ id: 'adminProjects.meta.title', defaultMessage: 'Projects' }),
+        intl.formatMessage({
+            id: 'adminProjects.meta.description',
+            defaultMessage:
+                'A selection of web applications, APIs, and UI-focused projects built with React, Node.js, and modern cloud technologies.',
+        }),
     );
 
     const [state, dispatch] = useReducer(reducer, initialState);
@@ -54,7 +60,10 @@ export default function ProjectsPage() {
         if (!title || !description || !repositoryUrl) {
             dispatch({
                 type: 'SUBMIT_ERROR',
-                payload: 'Title, description and repository URL are required.',
+                payload: intl.formatMessage({
+                    id: 'adminProjects.error.required',
+                    defaultMessage: 'Title, description and repository URL are required.',
+                }),
             });
             return;
         }
@@ -123,12 +132,28 @@ export default function ProjectsPage() {
             dispatch({ type: isEdit ? 'UPDATE_PROJECT' : 'ADD_PROJECT', payload: saved });
             dispatch({ type: 'SUBMIT_SUCCESS' });
         } catch (err) {
-            dispatch({ type: 'SUBMIT_ERROR', payload: err.message || 'Submission failed.' });
+            dispatch({
+                type: 'SUBMIT_ERROR',
+                payload:
+                    err.message ||
+                    intl.formatMessage({
+                        id: 'adminProjects.error.submit',
+                        defaultMessage: 'Submission failed.',
+                    }),
+            });
         }
     }
 
     async function handleDelete(project) {
-        const confirmed = window.confirm(`Delete "${project.title}"? This cannot be undone.`);
+        const confirmed = window.confirm(
+            intl.formatMessage(
+                {
+                    id: 'adminProjects.confirmDelete',
+                    defaultMessage: 'Delete "{title}"? This cannot be undone.',
+                },
+                { title: project.title },
+            ),
+        );
         if (!confirmed) return;
 
         try {
@@ -139,13 +164,24 @@ export default function ProjectsPage() {
 
             if (!res.ok && res.status !== 204) {
                 const payload = await res.json().catch(() => ({}));
-                window.alert(payload.message || 'Failed to delete project.');
+                window.alert(
+                    payload.message ||
+                        intl.formatMessage({
+                            id: 'adminProjects.error.delete',
+                            defaultMessage: 'Failed to delete project.',
+                        }),
+                );
                 return;
             }
 
             dispatch({ type: 'REMOVE_PROJECT', payload: project._id });
         } catch (_err) {
-            window.alert('Could not reach the server.');
+            window.alert(
+                intl.formatMessage({
+                    id: 'adminProjects.error.network',
+                    defaultMessage: 'Could not reach the server.',
+                }),
+            );
         }
     }
 
@@ -170,11 +206,15 @@ export default function ProjectsPage() {
         <div className="animate-fade-up mx-auto w-full max-w-5xl space-y-8">
             <section className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
                 <div className="max-w-xl space-y-3">
-                    <h1 className="text-4xl font-extrabold text-[var(--text)]">Projects</h1>
+                    <h1 className="text-4xl font-extrabold text-[var(--text)]">
+                        <FormattedMessage id="adminProjects.title" defaultMessage="Projects" />
+                    </h1>
 
                     <p className="leading-7 text-[var(--muted)]">
-                        In recent years, I have worked on multiple software engineering projects
-                        ranging from web applications to backend systems and UI-focused platforms.
+                        <FormattedMessage
+                            id="adminProjects.lead"
+                            defaultMessage="In recent years, I have worked on multiple software engineering projects ranging from web applications to backend systems and UI-focused platforms."
+                        />
                     </p>
                 </div>
 
@@ -185,7 +225,7 @@ export default function ProjectsPage() {
                         className="inline-flex cursor-pointer items-center gap-2 self-start rounded-lg bg-[var(--text)] px-4 py-2 text-sm font-semibold text-[var(--bg)] transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                     >
                         <PlusIcon className="h-4 w-4" />
-                        New Project
+                        <FormattedMessage id="adminProjects.new" defaultMessage="New Project" />
                     </button>
                 )}
             </section>
@@ -207,8 +247,17 @@ export default function ProjectsPage() {
                                     <>
                                         <button
                                             type="button"
-                                            aria-label={`Edit ${project.title}`}
-                                            title="Edit"
+                                            aria-label={intl.formatMessage(
+                                                {
+                                                    id: 'adminProjects.editLabel',
+                                                    defaultMessage: 'Edit {title}',
+                                                },
+                                                { title: project.title },
+                                            )}
+                                            title={intl.formatMessage({
+                                                id: 'adminProjects.edit',
+                                                defaultMessage: 'Edit',
+                                            })}
                                             onClick={() =>
                                                 dispatch({
                                                     type: 'OPEN_FORM_EDIT',
@@ -221,8 +270,17 @@ export default function ProjectsPage() {
                                         <button
                                             type="button"
                                             className="danger"
-                                            aria-label={`Delete ${project.title}`}
-                                            title="Delete"
+                                            aria-label={intl.formatMessage(
+                                                {
+                                                    id: 'adminProjects.deleteLabel',
+                                                    defaultMessage: 'Delete {title}',
+                                                },
+                                                { title: project.title },
+                                            )}
+                                            title={intl.formatMessage({
+                                                id: 'adminProjects.delete',
+                                                defaultMessage: 'Delete',
+                                            })}
                                             onClick={() => handleDelete(project)}
                                         >
                                             <TrashIcon className="h-4 w-4" />
@@ -239,6 +297,7 @@ export default function ProjectsPage() {
 }
 
 function ProjectForm({ state, dispatch, onSubmit }) {
+    const intl = useIntl();
     const { form, technologies, submitting, error, formMode } = state;
     const query = form.techQuery.trim();
     const isEdit = formMode === 'edit';
@@ -271,19 +330,36 @@ function ProjectForm({ state, dispatch, onSubmit }) {
                 <div className="flex items-start justify-between gap-4">
                     <div>
                         <p className="text-xs uppercase tracking-[0.24em] text-[var(--muted)]">
-                            {isEdit ? 'Edit Project' : 'New Project'}
+                            {isEdit
+                                ? intl.formatMessage({
+                                      id: 'adminProjects.form.editEyebrow',
+                                      defaultMessage: 'Edit Project',
+                                  })
+                                : intl.formatMessage({
+                                      id: 'adminProjects.new',
+                                      defaultMessage: 'New Project',
+                                  })}
                         </p>
                         <h2 className="mt-1 text-2xl font-semibold tracking-tight text-[var(--text)]">
                             {isEdit
-                                ? 'Update an existing project'
-                                : 'Add a project to the portfolio'}
+                                ? intl.formatMessage({
+                                      id: 'adminProjects.form.editTitle',
+                                      defaultMessage: 'Update an existing project',
+                                  })
+                                : intl.formatMessage({
+                                      id: 'adminProjects.form.newTitle',
+                                      defaultMessage: 'Add a project to the portfolio',
+                                  })}
                         </h2>
                     </div>
 
                     <button
                         type="button"
                         onClick={() => dispatch({ type: 'CLOSE_FORM' })}
-                        aria-label="Close form"
+                        aria-label={intl.formatMessage({
+                            id: 'adminProjects.form.close',
+                            defaultMessage: 'Close form',
+                        })}
                         className="cursor-pointer rounded-full p-2 text-[var(--muted)] transition hover:bg-[var(--bg)] hover:text-[var(--text)]"
                     >
                         <XMarkIcon className="h-5 w-5" />
@@ -292,18 +368,33 @@ function ProjectForm({ state, dispatch, onSubmit }) {
 
                 <form className="mt-6 space-y-5" onSubmit={onSubmit} noValidate>
                     <div className="grid gap-4 sm:grid-cols-2">
-                        <Field label="Title" required>
+                        <Field
+                            label={intl.formatMessage({
+                                id: 'adminProjects.field.title',
+                                defaultMessage: 'Title',
+                            })}
+                            required
+                        >
                             <input
                                 type="text"
                                 value={form.title}
                                 onChange={(e) => setField('title', e.target.value)}
                                 className={inputClass}
-                                placeholder="My awesome project"
+                                placeholder={intl.formatMessage({
+                                    id: 'adminProjects.placeholder.title',
+                                    defaultMessage: 'My awesome project',
+                                })}
                                 required
                             />
                         </Field>
 
-                        <Field label="Repository URL" required>
+                        <Field
+                            label={intl.formatMessage({
+                                id: 'adminProjects.field.repo',
+                                defaultMessage: 'Repository URL',
+                            })}
+                            required
+                        >
                             <input
                                 type="url"
                                 value={form.repositoryUrl}
@@ -315,38 +406,66 @@ function ProjectForm({ state, dispatch, onSubmit }) {
                         </Field>
                     </div>
 
-                    <Field label="Description" required>
+                    <Field
+                        label={intl.formatMessage({
+                            id: 'adminProjects.field.description',
+                            defaultMessage: 'Description',
+                        })}
+                        required
+                    >
                         <textarea
                             value={form.description}
                             onChange={(e) => setField('description', e.target.value)}
                             className={`${inputClass} min-h-[6rem] resize-y`}
-                            placeholder="Briefly describe what this project does."
+                            placeholder={intl.formatMessage({
+                                id: 'adminProjects.placeholder.description',
+                                defaultMessage: 'Briefly describe what this project does.',
+                            })}
                             required
                         />
                     </Field>
 
-                    <Field label="Description (German, shown on the German site)">
+                    <Field
+                        label={intl.formatMessage({
+                            id: 'adminProjects.field.descriptionDe',
+                            defaultMessage: 'Description (German, shown on the German site)',
+                        })}
+                    >
                         <textarea
                             value={form.translationDescription ?? ''}
                             onChange={(e) => setField('translationDescription', e.target.value)}
                             className={`${inputClass} min-h-[6rem] resize-y`}
-                            placeholder="Leave blank to show the English description."
+                            placeholder={intl.formatMessage({
+                                id: 'adminProjects.placeholder.descriptionDe',
+                                defaultMessage: 'Leave blank to show the English description.',
+                            })}
                         />
                     </Field>
 
-                    <Field label="Live demo URL">
+                    <Field
+                        label={intl.formatMessage({
+                            id: 'adminProjects.field.demo',
+                            defaultMessage: 'Live demo URL',
+                        })}
+                    >
                         <input
                             type="url"
                             value={form.livedemo}
                             onChange={(e) => setField('livedemo', e.target.value)}
                             className={inputClass}
-                            placeholder="https://example.com (optional)"
+                            placeholder={intl.formatMessage({
+                                id: 'adminProjects.placeholder.demo',
+                                defaultMessage: 'https://example.com (optional)',
+                            })}
                         />
                     </Field>
 
                     <div>
                         <p className="block text-xs font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">
-                            Technologies
+                            <FormattedMessage
+                                id="adminProjects.technologies"
+                                defaultMessage="Technologies"
+                            />
                         </p>
 
                         {form.selectedTechnologies.length > 0 && (
@@ -373,7 +492,13 @@ function ProjectForm({ state, dispatch, onSubmit }) {
                                                         payload: index,
                                                     })
                                                 }
-                                                aria-label={`Remove ${t.tech}`}
+                                                aria-label={intl.formatMessage(
+                                                    {
+                                                        id: 'adminProjects.removeTech',
+                                                        defaultMessage: 'Remove {name}',
+                                                    },
+                                                    { name: t.tech },
+                                                )}
                                                 className="ml-1 inline-flex cursor-pointer items-center justify-center rounded-full hover:bg-black/10"
                                             >
                                                 <XMarkIcon className="h-3.5 w-3.5" />
@@ -398,7 +523,10 @@ function ProjectForm({ state, dispatch, onSubmit }) {
                                 value={form.techQuery}
                                 onChange={(e) => setField('techQuery', e.target.value)}
                                 className={inputClass}
-                                placeholder="Search or create a technology..."
+                                placeholder={intl.formatMessage({
+                                    id: 'adminProjects.placeholder.tech',
+                                    defaultMessage: 'Search or create a technology...',
+                                })}
                             />
 
                             {techOpen && (filtered.length > 0 || (query && !exactMatchExists)) && (
@@ -428,7 +556,10 @@ function ProjectForm({ state, dispatch, onSubmit }) {
                                                     {tech.tech}
                                                 </span>
                                                 <span className="text-xs text-[var(--muted)]">
-                                                    add
+                                                    <FormattedMessage
+                                                        id="adminProjects.addTech"
+                                                        defaultMessage="add"
+                                                    />
                                                 </span>
                                             </button>
                                         );
@@ -473,7 +604,7 @@ function ProjectForm({ state, dispatch, onSubmit }) {
                             onClick={() => dispatch({ type: 'CLOSE_FORM' })}
                             className="inline-flex cursor-pointer items-center justify-center rounded-full border border-[var(--line)] bg-[var(--surface)] px-5 py-2.5 text-sm font-semibold text-[var(--text)] transition hover:border-[var(--accent)]"
                         >
-                            Cancel
+                            <FormattedMessage id="adminProjects.cancel" defaultMessage="Cancel" />
                         </button>
 
                         <button
@@ -483,11 +614,23 @@ function ProjectForm({ state, dispatch, onSubmit }) {
                         >
                             {submitting
                                 ? isEdit
-                                    ? 'Updating…'
-                                    : 'Saving…'
+                                    ? intl.formatMessage({
+                                          id: 'adminProjects.updating',
+                                          defaultMessage: 'Updating…',
+                                      })
+                                    : intl.formatMessage({
+                                          id: 'adminProjects.saving',
+                                          defaultMessage: 'Saving…',
+                                      })
                                 : isEdit
-                                  ? 'Save Changes'
-                                  : 'Create Project'}
+                                  ? intl.formatMessage({
+                                        id: 'adminProjects.saveChanges',
+                                        defaultMessage: 'Save Changes',
+                                    })
+                                  : intl.formatMessage({
+                                        id: 'adminProjects.create',
+                                        defaultMessage: 'Create Project',
+                                    })}
                         </button>
                     </div>
                 </form>
@@ -497,11 +640,17 @@ function ProjectForm({ state, dispatch, onSubmit }) {
 }
 
 function NewTechRow({ query, color, onColorChange, onCreate }) {
+    const intl = useIntl();
     const previewProps = chipProps(color);
 
     return (
         <div className="border-t border-[var(--line)] p-3">
-            <p className="text-xs text-[var(--muted)]">Create new technology</p>
+            <p className="text-xs text-[var(--muted)]">
+                {intl.formatMessage({
+                    id: 'adminProjects.newTech',
+                    defaultMessage: 'Create new technology',
+                })}
+            </p>
 
             <div className="mt-3 flex flex-wrap items-center gap-2">
                 <span
@@ -517,7 +666,11 @@ function NewTechRow({ query, color, onColorChange, onCreate }) {
                     className="ml-auto inline-flex cursor-pointer items-center gap-1 rounded-full bg-[var(--text)] px-3 py-1 text-xs font-semibold text-[var(--bg)] transition hover:opacity-90"
                 >
                     <PlusIcon className="h-3.5 w-3.5" />
-                    Create "{query}"
+                    <FormattedMessage
+                        id="adminProjects.createTech"
+                        defaultMessage={'Create "{query}"'}
+                        values={{ query }}
+                    />
                 </button>
             </div>
 

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { Link, useNavigate } from '../../i18n/router-links.jsx';
 import { KeyIcon, TrashIcon } from '@heroicons/react/24/outline';
 import { isAdmin } from '../../utils/auth.js';
@@ -14,11 +15,14 @@ import { useNoIndex } from '../../hooks/useNoIndex.js';
 const BUTTON =
     'inline-flex cursor-pointer items-center justify-center gap-2 rounded-md border border-[var(--line)] px-4 py-2.5 text-sm font-semibold text-[var(--text)] transition hover:bg-[color-mix(in_srgb,var(--text)_6%,transparent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-60';
 
-const formatDate = (iso) => (iso ? new Date(iso).toLocaleDateString() : 'never');
-
 export default function AdminPasskeysPage() {
     useNoIndex();
+    const intl = useIntl();
     const navigate = useNavigate();
+    const formatDate = (iso) =>
+        iso
+            ? new Date(iso).toLocaleDateString(intl.locale)
+            : intl.formatMessage({ id: 'adminPasskeys.never', defaultMessage: 'never' });
     const [passkeys, setPasskeys] = useState([]);
     const [name, setName] = useState('');
     const [error, setError] = useState('');
@@ -57,7 +61,13 @@ export default function AdminPasskeysPage() {
         } catch (err) {
             // The browser's own cancel is not an error worth showing.
             if (err?.name !== 'NotAllowedError')
-                setError(err.message || 'Could not add the passkey.');
+                setError(
+                    err.message ||
+                        intl.formatMessage({
+                            id: 'adminPasskeys.error.add',
+                            defaultMessage: 'Could not add the passkey.',
+                        }),
+                );
         } finally {
             setBusy(false);
         }
@@ -76,19 +86,26 @@ export default function AdminPasskeysPage() {
     return (
         <div className="mx-auto w-full max-w-xl px-6 py-10 lg:py-14">
             <p className="font-mono text-xs uppercase tracking-[0.3em] text-[var(--muted)]">
-                Admin area
+                <FormattedMessage id="adminPasskeys.eyebrow" defaultMessage="Admin area" />
             </p>
             <h1 className="mt-2 text-3xl font-semibold tracking-tight text-[var(--text)]">
-                Passkeys
+                <FormattedMessage id="adminPasskeys.title" defaultMessage="Passkeys" />
             </h1>
             <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
-                A passkey signs in without the password. Keep the password too, it is the way back
-                if a device is lost.
+                <FormattedMessage
+                    id="adminPasskeys.lead"
+                    defaultMessage="A passkey signs in without the password. Keep the password too, it is the way back if a device is lost."
+                />
             </p>
 
             <ul className="mt-8 divide-y divide-[var(--line)] rounded-xl border border-[var(--line)] bg-[var(--surface)]">
                 {passkeys.length === 0 && (
-                    <li className="px-5 py-4 text-sm text-[var(--muted)]">No passkeys yet.</li>
+                    <li className="px-5 py-4 text-sm text-[var(--muted)]">
+                        <FormattedMessage
+                            id="adminPasskeys.empty"
+                            defaultMessage="No passkeys yet."
+                        />
+                    </li>
                 )}
                 {passkeys.map((p) => (
                     <li key={p.id} className="flex items-center gap-3 px-5 py-4">
@@ -101,15 +118,34 @@ export default function AdminPasskeysPage() {
                                 {p.name}
                             </p>
                             <p className="text-xs text-[var(--muted)]">
-                                Added {formatDate(p.createdAt)} · last used{' '}
-                                {formatDate(p.lastUsedAt)}
-                                {p.backedUp ? ' · synced' : ''}
+                                {intl.formatMessage(
+                                    {
+                                        id: 'adminPasskeys.meta',
+                                        defaultMessage: 'Added {added} · last used {used}',
+                                    },
+                                    {
+                                        added: formatDate(p.createdAt),
+                                        used: formatDate(p.lastUsedAt),
+                                    },
+                                )}
+                                {p.backedUp
+                                    ? intl.formatMessage({
+                                          id: 'adminPasskeys.synced',
+                                          defaultMessage: ' · synced',
+                                      })
+                                    : ''}
                             </p>
                         </div>
                         <button
                             type="button"
                             onClick={() => handleRemove(p.id)}
-                            aria-label={`Remove ${p.name}`}
+                            aria-label={intl.formatMessage(
+                                {
+                                    id: 'adminPasskeys.remove',
+                                    defaultMessage: 'Remove {name}',
+                                },
+                                { name: p.name },
+                            )}
                             className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-md text-[var(--muted)] transition hover:text-[var(--down)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                         >
                             <TrashIcon className="h-5 w-5" aria-hidden="true" />
@@ -121,24 +157,33 @@ export default function AdminPasskeysPage() {
             {passkeysSupported() ? (
                 <form className="mt-6 flex gap-3" onSubmit={handleAdd}>
                     <label htmlFor="passkey-name" className="sr-only">
-                        Name for the new passkey
+                        <FormattedMessage
+                            id="adminPasskeys.nameLabel"
+                            defaultMessage="Name for the new passkey"
+                        />
                     </label>
                     <input
                         id="passkey-name"
                         value={name}
                         onChange={(event) => setName(event.target.value)}
                         maxLength={60}
-                        placeholder="Laptop, phone, security key"
+                        placeholder={intl.formatMessage({
+                            id: 'adminPasskeys.namePlaceholder',
+                            defaultMessage: 'Laptop, phone, security key',
+                        })}
                         className={`${FIELD} flex-1 px-4 py-2.5`}
                     />
                     <button type="submit" disabled={busy} className={BUTTON}>
                         <KeyIcon className="h-5 w-5" aria-hidden="true" />
-                        Add passkey
+                        <FormattedMessage id="adminPasskeys.add" defaultMessage="Add passkey" />
                     </button>
                 </form>
             ) : (
                 <p className="mt-6 text-sm text-[var(--muted)]">
-                    This browser cannot create passkeys.
+                    <FormattedMessage
+                        id="adminPasskeys.unsupported"
+                        defaultMessage="This browser cannot create passkeys."
+                    />
                 </p>
             )}
 
@@ -160,7 +205,7 @@ export default function AdminPasskeysPage() {
                     to="/"
                     className="font-medium text-[var(--accent)] underline-offset-4 hover:underline"
                 >
-                    Back to homepage
+                    <FormattedMessage id="adminPasskeys.back" defaultMessage="Back to homepage" />
                 </Link>
             </p>
         </div>
