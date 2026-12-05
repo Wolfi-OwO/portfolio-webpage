@@ -697,9 +697,24 @@ function BuildInfo({ info }) {
         </span>
     );
 
-    if (!info.repositoryUrl) return chip;
+    const withMode = (node) =>
+        info.testMode ? (
+            <span className="inline-flex items-center gap-2">
+                <span
+                    title="Sign-in is off: everyone is the test user."
+                    className="inline-flex items-center rounded-lg border border-[var(--accent)] px-2.5 py-1 font-mono text-xs font-semibold uppercase tracking-wide text-[var(--accent)]"
+                >
+                    Test mode
+                </span>
+                {node}
+            </span>
+        ) : (
+            node
+        );
 
-    return (
+    if (!info.repositoryUrl) return withMode(chip);
+
+    return withMode(
         <a
             href={info.repositoryUrl}
             target="_blank"
@@ -707,6 +722,6 @@ function BuildInfo({ info }) {
             className="group inline-flex rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
         >
             {chip}
-        </a>
+        </a>,
     );
 }

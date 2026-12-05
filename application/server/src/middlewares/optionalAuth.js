@@ -1,4 +1,5 @@
 import jwt from 'jsonwebtoken';
+import { TEST_USER, isTestMode } from '../utils/test-mode.js';
 
 /**
  * Identifies an admin caller without ever rejecting the request.
@@ -14,6 +15,10 @@ import jwt from 'jsonwebtoken';
  * @param {import('express').NextFunction} next
  */
 function optionalAuth(req, res, next) {
+    if (isTestMode()) {
+        req.user = TEST_USER;
+        return next();
+    }
     const token = req.header('Authorization')?.split(' ')[1]; // Extracts token from "Bearer <token>"
 
     if (!token) {

@@ -1,5 +1,6 @@
 import jwt from 'jsonwebtoken';
 import { Unauthorized } from './error-handlers.js';
+import { TEST_USER, isTestMode } from '../utils/test-mode.js';
 
 /**
  * Builds a guard that accepts only tokens carrying the given role.
@@ -15,6 +16,11 @@ import { Unauthorized } from './error-handlers.js';
  */
 function requireRole(role) {
     return (req, res, next) => {
+        // Only the admin guard is opened: the secret page keeps its own gate.
+        if (isTestMode() && role === 'admin') {
+            req.user = TEST_USER;
+            return next();
+        }
         const token = req.header('Authorization')?.split(' ')[1]; // Extracts token from "Bearer <token>"
 
         if (!token) {
