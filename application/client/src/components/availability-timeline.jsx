@@ -3,6 +3,8 @@ import { Link } from '../i18n/router-links.jsx';
 import { FormattedDate, FormattedMessage, useIntl } from 'react-intl';
 import { PencilSquareIcon, PlusIcon, TrashIcon, XMarkIcon } from '@heroicons/react/24/outline';
 import { authHeaders, isAdmin } from '../utils/auth.js';
+import { FormField } from './form-field.jsx';
+import { toDateInput } from '../utils/date-input.js';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -48,12 +50,6 @@ const EMPTY_FORM = {
     kind: 'work',
     published: true,
 };
-
-/** yyyy-mm-dd, the only format <input type="date"> accepts. */
-function toDateInput(value) {
-    if (!value) return '';
-    return new Date(value).toISOString().slice(0, 10);
-}
 
 function toForm(entry) {
     return {
@@ -535,15 +531,15 @@ function EntryForm({ form, setForm, saving, onSubmit, onCancel }) {
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
-                <Field label="Title" required>
+                <FormField label="Title" required>
                     <input
                         value={form.title}
                         onChange={(e) => set('title', e.target.value)}
                         className={INPUT}
                     />
-                </Field>
+                </FormField>
 
-                <Field label="Kind">
+                <FormField label="Kind">
                     <select
                         value={form.kind}
                         onChange={(e) => set('kind', e.target.value)}
@@ -555,35 +551,35 @@ function EntryForm({ form, setForm, saving, onSubmit, onCancel }) {
                             </option>
                         ))}
                     </select>
-                </Field>
+                </FormField>
             </div>
 
-            <Field label="Description">
+            <FormField label="Description">
                 <input
                     value={form.description}
                     onChange={(e) => set('description', e.target.value)}
                     className={INPUT}
                 />
-            </Field>
+            </FormField>
 
             <div className="grid gap-4 sm:grid-cols-2">
-                <Field label="Start" required>
+                <FormField label="Start" required>
                     <input
                         type="date"
                         value={form.startDate}
                         onChange={(e) => set('startDate', e.target.value)}
                         className={INPUT}
                     />
-                </Field>
+                </FormField>
 
-                <Field label="End (empty = open-ended)">
+                <FormField label="End (empty = open-ended)">
                     <input
                         type="date"
                         value={form.endDate}
                         onChange={(e) => set('endDate', e.target.value)}
                         className={INPUT}
                     />
-                </Field>
+                </FormField>
             </div>
 
             <label className="flex items-center gap-2 text-sm text-[var(--text)]">
@@ -614,17 +610,5 @@ function EntryForm({ form, setForm, saving, onSubmit, onCancel }) {
                 </button>
             </div>
         </form>
-    );
-}
-
-function Field({ label, required, children }) {
-    return (
-        <label className="block">
-            <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
-                {label}
-                {required && <span className="text-[var(--down)]"> *</span>}
-            </span>
-            {children}
-        </label>
     );
 }

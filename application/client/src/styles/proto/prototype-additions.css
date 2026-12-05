@@ -1,0 +1,157 @@
+/* react prototype additions */
+.pw .yt-preview {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.pw .yt-preview img {
+    width: 84px;
+    height: 84px;
+    object-fit: cover;
+    border-radius: 14px;
+    transform: none;
+}
+.pw .cover {
+    overflow: hidden;
+}
+.pw .cover.big {
+    min-width: 120px;
+}
+
+.pw .heat-grid.go i {
+    opacity: 1;
+    transform: none;
+}
+
+/* loading screen: the live app's, as it is (bg var(--bg), mono sm, blinking caret, hold, fade) */
+.pw .b-accent {
+    color: var(--accent);
+}
+.pw .b-muted {
+    color: var(--muted);
+}
+.pw .b-text {
+    color: var(--text);
+}
+.pw .b-line {
+    color: var(--line);
+}
+.pw .b-live {
+    color: var(--live);
+}
+@keyframes caret-blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* ---------- status: standalone, ruled, no cards ---------- */
+.pw .s-ok {
+    background: #5cb85c;
+}
+.pw .s-minor {
+    background: #7a3535;
+}
+.pw .s-major {
+    background: #a8453f;
+}
+.pw .s-critical {
+    background: #e5675b;
+}
+.pw .s-none {
+    background: #1e2a44;
+}
+.pw .g {
+    color: #5cb85c;
+}
+.pw .a {
+    color: #d9a53a;
+}
+
+/* even grid instead of columns: every tile gets the same image height, the last row fills the width */
+
+/* status: scaled down, the first pass was far too large */
+/* smaller overall: base type down a step, gallery capped and kept to one tile size */
+
+.pw .tech .tico {
+    width: 20px;
+    height: 20px;
+    flex: none;
+}
+/* brand marks that are too dark / too light for the current mode follow the text colour */
+.pw .tech .tico[fill='#000000'] {
+    fill: var(--text);
+}
+.pw .s-none {
+    background: #cfd6e4;
+}
+.pw .s-minor {
+    background: #c9807a;
+}
+.pw .s-major {
+    background: #c05a50;
+}
+
+/* Liked-songs statistics (needs /api/music) */
+
+/* Editor buttons on a project card (shown to the signed-in owner only). */
+.pw .proj .pbody {
+    position: relative;
+}
+.pw .pactions {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 2;
+    display: flex;
+    gap: 6px;
+}
+.pw .pactions button {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    transition:
+        border-color 120ms linear,
+        color 120ms linear;
+}
+.pw .pactions button:hover,
+.pw .pactions button:focus-visible {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+.pw .pactions button.danger:hover,
+.pw .pactions button.danger:focus-visible {
+    border-color: var(--down);
+    color: var(--down);
+}
+.pw .pactions + h3 {
+    padding-right: 88px;
+}
+
+/* Running text stays at a readable line length on wide screens. */
+.pw .page-h .lead,
+.pw .page-h p {
+    max-width: 66ch;
+}
+
+/* No last line with a single word on it. */
+.pw p,
+.pw .lead,
+.pw li {
+    text-wrap: pretty;
+}
+.pw h1,
+.pw h2,
+.pw h3 {
+    text-wrap: balance;
+}
+.pw .svc-note {
+    max-width: 62ch;
+    margin: 32px 0 0;
+}

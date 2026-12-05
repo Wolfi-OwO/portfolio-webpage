@@ -1,0 +1,303 @@
+/* ---- home hero: a statement on the left, what is running right now on the right ---- */
+.pw .hero2 {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: center;
+    padding: clamp(32px, 6vw, 72px) 0 clamp(40px, 6vw, 80px);
+}
+.pw .hero2 .who {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.45;
+}
+.pw .hero2 .who img {
+    width: 76px;
+    height: 76px;
+    flex: none;
+    border-radius: 14px;
+    object-fit: cover;
+    object-position: 50% 60%;
+}
+.pw .hero2 h1 {
+    font-family: 'Newsreader', Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(2.3rem, 4.4vw, 4.2rem);
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    margin: 0 0 24px;
+    text-wrap: balance;
+}
+.pw .hero2 h1 em {
+    font-style: italic;
+    color: var(--accent);
+    text-decoration: none;
+}
+.pw .hero2 .lead {
+    max-width: 52ch;
+    margin: 0 0 28px;
+}
+.pw .hero2-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 26px;
+    font-weight: 600;
+}
+.pw .hero2-links a {
+    color: var(--text);
+    text-decoration: none;
+    padding-bottom: 2px;
+    border-bottom: 1px solid var(--line);
+    transition: border-color 0.2s;
+}
+.pw .hero2-links a:first-child {
+    border-bottom-color: var(--accent);
+}
+.pw .hero2-links a:hover {
+    border-bottom-color: var(--text);
+}
+.pw .now {
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.78rem;
+    min-width: 0;
+}
+.pw .now-h,
+.pw .now-f {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    color: var(--muted);
+}
+.pw .now-h {
+    border-bottom: 1px solid var(--line);
+}
+.pw .now-f a {
+    color: var(--muted);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.pw .now-f {
+    border-top: 1px solid var(--line);
+    font-size: 0.7rem;
+    line-height: 1.5;
+}
+.pw .now ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.pw .now li {
+    display: grid;
+    grid-template-columns: 8px minmax(0, 1fr) auto;
+    grid-template-areas: 'dot name num' 'dot desc num';
+    column-gap: 14px;
+    row-gap: 2px;
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--line);
+    align-items: center;
+}
+.pw .now li:last-child {
+    border-bottom: 0;
+}
+.pw .now-dot {
+    grid-area: dot;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--muted);
+}
+.pw .now-dot.ok {
+    background: var(--live);
+}
+.pw .now-dot.bad {
+    background: #e5484d;
+}
+.pw .now li b {
+    grid-area: name;
+    font-weight: 500;
+    color: var(--text);
+}
+.pw .now-d {
+    grid-area: desc;
+    color: var(--muted);
+    font-size: 0.72rem;
+}
+.pw .now-n {
+    grid-area: num;
+    color: var(--muted);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+@media (max-width: 900px) {
+    .pw .hero2 {
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 480px) {
+    .pw .now-h span:last-child {
+        display: none;
+    }
+    .pw .hero2 .who img {
+        width: 60px;
+        height: 60px;
+    }
+}
+.pw .now-slot {
+    min-height: 26rem;
+}
+@media (max-width: 900px) {
+    .pw .now-slot {
+        min-height: 0;
+    }
+}
+/* The featured cards arrive from the API after first paint; holding their height keeps the
+   sections below from jumping when they appear. */
+@media (min-width: 901px) {
+    .pw .pgrid.bento {
+        min-height: 31rem;
+    }
+}
+
+/* ---- case studies ---- */
+.pw .cs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 16px;
+}
+.pw .cs-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 24px;
+}
+.pw .cs-card h2 {
+    font-size: 1.6rem;
+    line-height: 1.1;
+}
+.pw .cs-card p:not(.kicker) {
+    color: var(--muted);
+    line-height: 1.55;
+}
+.pw .cs-card .btn {
+    margin-top: auto;
+}
+.pw .cs-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.pw .cs-back {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    margin-bottom: 8px;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 200ms var(--ease, ease);
+}
+.pw .cs-back:hover {
+    color: var(--text);
+}
+.pw .cs-section {
+    max-width: 960px;
+    margin-top: 48px;
+}
+.pw .cs-section h2 {
+    margin-bottom: 16px;
+    font-size: 1.6rem;
+    line-height: 1.15;
+}
+.pw .cs-prose {
+    max-width: 68ch;
+    font-size: 1.05rem;
+    line-height: 1.65;
+}
+.pw .cs-decisions {
+    display: grid;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.pw .cs-decisions .card {
+    padding: 20px 24px;
+}
+.pw .cs-decisions h3 {
+    margin: 4px 0 8px;
+    font-size: 1.15rem;
+}
+.pw .cs-decisions p {
+    max-width: 68ch;
+    color: var(--muted);
+    line-height: 1.6;
+}
+.pw .cs-num {
+    font-family: ui-monospace, monospace;
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+.pw .cs-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+@media (min-width: 900px) {
+    .pw .cs-decisions {
+        grid-template-columns: 1fr 1fr;
+    }
+    .pw .cs-decisions li:first-child {
+        grid-column: 1 / -1;
+    }
+}
+
+/* ---- attachments under a career entry ---- */
+.pw .cp-files {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+}
+.pw .cp-files a {
+    display: inline-flex;
+    max-width: 100%;
+    min-height: 36px;
+    align-items: center;
+    gap: 8px;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--text);
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition:
+        border-color 200ms ease,
+        color 200ms ease;
+}
+.pw .cp-files a:hover,
+.pw .cp-files a:focus-visible {
+    border-color: var(--accent);
+}
+.pw .cp-files a span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.pw .cp-files small {
+    flex: none;
+    color: var(--muted);
+    font-size: 0.75rem;
+}

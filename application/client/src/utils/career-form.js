@@ -1,5 +1,6 @@
 // Form state helpers shared by the timeline editor and the inline editing on the career chart.
 import { translationToForm, translationToPayload } from './translation-form.js';
+import { toDateInput } from './date-input.js';
 
 // Entries are written in German; the English version is edited alongside.
 export const TRANSLATION_FIELDS = [
@@ -22,12 +23,6 @@ export const EMPTY_FORM = {
     tags: [],
     translation: translationToForm(undefined, 'en', TRANSLATION_FIELDS),
 };
-
-/** yyyy-mm-dd, the only format <input type="date"> accepts. */
-function toDateInput(value) {
-    if (!value) return '';
-    return new Date(value).toISOString().slice(0, 10);
-}
 
 export function toForm(entry) {
     return {

@@ -1,0 +1,310 @@
+/* v2 — Editorial base (A) turned dark: rounder, smaller type, loud orange, full-bleed header/footer, more motion. */
+.pw {
+    --r: 28px;
+    --r-s: 18px;
+    --btn-r: 999px;
+    --cell-r: 4px;
+    --grid: 0;
+    --float: none;
+}
+/* palettes — dark default; light is the shared paper variant */
+
+/* full-bleed header and footer, flush to the viewport edges */
+.pw .page {
+    max-width: 1040px;
+    padding: 96px 24px 96px;
+    gap: 76px;
+}
+.pw nav a {
+    font-size: 0.8rem;
+    padding: 8px 16px;
+}
+.pw .brand {
+    font-family: Schibsted Grotesk;
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+.pw .tools {
+    gap: 8px;
+}
+.pw .tool {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--text);
+    transition: 0.25s;
+    position: relative;
+}
+.pw .tool svg {
+    width: 22px;
+    height: 22px;
+}
+.pw .tool:hover {
+    background: var(--accent);
+    color: var(--on-accent);
+    border-color: var(--accent);
+    transform: rotate(18deg);
+}
+.pw #lang {
+    width: auto;
+    border-radius: 999px;
+    padding: 0 14px 0 11px;
+    gap: 7px;
+    grid-auto-flow: column;
+}
+.pw #lang b {
+    font-size: 0.78rem;
+    font-family: 'JetBrains Mono';
+}
+/* type, scaled down */
+.pw h1 {
+    font-size: clamp(2.4rem, 1rem + 5.4vw, 5.6rem);
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+}
+.pw .page-h h1 {
+    font-size: clamp(2.1rem, 0.9rem + 3.4vw, 3.9rem);
+}
+.pw h3 {
+    font-size: 1.08rem;
+}
+.pw .lead {
+    font-size: 1rem;
+}
+.pw .lead.big {
+    font-size: 1.2rem;
+}
+.pw .sec-label {
+    font-size: 0.72rem;
+    border: 0;
+    padding: 0;
+}
+
+.pw .stat b {
+    font-size: 2.3rem;
+}
+.pw .kicker {
+    background: color-mix(in srgb, var(--accent) 18%, transparent);
+    color: var(--accent);
+    padding: 4px 14px;
+    border-radius: 999px;
+    align-self: flex-start;
+}
+/* hero */
+
+.pw .ln {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+}
+.pw .ln > span {
+    display: inline-block;
+    animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: var(--d, 0ms);
+}
+@keyframes rise {
+    from {
+        transform: translateY(105%) rotate(2deg);
+    }
+}
+
+.pw .ph {
+    background: linear-gradient(
+        160deg,
+        var(--accent),
+        color-mix(in srgb, var(--accent) 30%, var(--surface-2))
+    );
+    display: grid;
+    place-items: center;
+    font-family: 'JetBrains Mono';
+    font-size: 0.72rem;
+    color: var(--on-accent);
+    animation: float 6s ease-in-out infinite;
+}
+@keyframes float {
+    50% {
+        transform: translateY(-8px) rotate(1.2deg);
+    }
+}
+.pw .badge {
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 0.72rem;
+}
+.pw .badge i {
+    animation: pulse 2s infinite;
+}
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 color-mix(in srgb, var(--live) 50%, transparent);
+    }
+    100% {
+        box-shadow: 0 0 0 10px transparent;
+    }
+}
+/* cards */
+.pw .card {
+    border-radius: var(--r);
+    padding: 26px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+}
+.pw .proj:hover,
+.pw .ch:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent);
+}
+.pw .proj-shot {
+    height: 130px;
+    border-radius: calc(var(--r) - 8px);
+    background: linear-gradient(
+        135deg,
+        var(--accent),
+        color-mix(in srgb, var(--accent) 25%, var(--surface-2))
+    );
+    color: var(--on-accent);
+    font-size: 2.4rem;
+    letter-spacing: -0.05em;
+    place-items: end start;
+    padding: 12px 18px;
+    position: relative;
+    overflow: hidden;
+}
+.pw .proj-shot::after {
+    content: '';
+    position: absolute;
+    right: -30px;
+    top: -30px;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: rgb(255 255 255/0.18);
+    transition: transform 0.5s;
+}
+.pw .proj:hover .proj-shot::after {
+    transform: scale(1.7);
+}
+.pw .tag {
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 999px;
+}
+.pw .btn {
+    font-size: 0.82rem;
+    padding: 13px 24px;
+}
+.pw .btn.ghost {
+    box-shadow: none;
+}
+.pw .btn:hover {
+    transform: translateY(-2px) scale(1.03);
+}
+.pw .links a {
+    transition: 0.2s;
+}
+.pw .links a:hover {
+    letter-spacing: 0.02em;
+}
+
+.pw .tech {
+    border-radius: 999px;
+    padding: 12px 18px;
+    transition: 0.25s;
+}
+.pw .tech:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+}
+.pw .crow {
+    border-top: 1px solid var(--line);
+}
+.pw .crow b {
+    font-size: 1.15rem;
+}
+.pw .avail,
+.pw .heat,
+.pw .inc,
+.pw .svc-list,
+.pw .form,
+.pw .prose {
+    border-radius: var(--r);
+}
+.pw input,
+.pw textarea {
+    border-radius: 16px;
+}
+/* ticker */
+.pw .ticker {
+    overflow: hidden;
+    margin: -20px -24px;
+    padding: 16px 0;
+    background: var(--accent);
+    color: var(--on-accent);
+    border-radius: 999px;
+    -webkit-mask-image: none;
+}
+.pw .ticker div {
+    display: flex;
+    gap: 36px;
+    width: max-content;
+    animation: tick 40s linear infinite;
+    font-family: 'JetBrains Mono';
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+.pw .ticker span::after {
+    content: '✦';
+    margin-left: 36px;
+    opacity: 0.6;
+}
+@keyframes tick {
+    to {
+        transform: translateX(-50%);
+    }
+}
+/* scroll reveal + heatmap cascade */
+.pw [data-r] {
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+        opacity 0.7s ease var(--rd, 0ms),
+        transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) var(--rd, 0ms);
+}
+.pw [data-r].in {
+    opacity: 1;
+    transform: none;
+}
+.pw .page > * {
+    animation: none;
+}
+.pw .heat-grid i {
+    opacity: 0;
+    transform: scale(0.3);
+    transition: 0.4s calc(var(--i) * 3ms);
+}
+.pw .heat.in .heat-grid i {
+    opacity: 1;
+    transform: none;
+}
+.pw .ubars i {
+    transform-origin: bottom;
+    transform: scaleY(0.2);
+    transition: 0.5s calc(var(--rd, 0ms));
+}
+.pw .in .ubars i {
+    transform: none;
+}
+.pw .tl .now .dot {
+    animation: pulse 2s infinite;
+}
+/* variant spins */
+.pw .boot {
+    font-size: 0.9rem;
+}
