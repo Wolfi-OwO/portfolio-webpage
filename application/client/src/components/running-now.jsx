@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
 // What is running right now, read from the same /api/status the status page uses. It is the
-// proof for the headline, so it shows measured numbers (30-day uptime, median response time)
+// proof for the headline, so it shows measured numbers (30-day uptime, mean response time)
 // and nothing is invented: when the request fails the block is left out entirely.
 const LABEL = {
     Burrow: 'private file drive',
@@ -20,7 +20,7 @@ const ORDER = [
     'ML Visualizer',
 ];
 
-function median(group) {
+function meanLatency(group) {
     const v = group.monitors.map((m) => m.latencyMs).filter((n) => Number.isFinite(n));
     return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : null;
 }
@@ -71,7 +71,7 @@ export default function RunningNow() {
                         <span className="now-d">{LABEL[g.name] ?? ''}</span>
                         <span className="now-n">
                             {g.uptime?.d30 != null ? `${g.uptime.d30}%` : ''}
-                            {median(g) != null ? ` · ${median(g)} ms` : ''}
+                            {meanLatency(g) != null ? ` · ${meanLatency(g)} ms` : ''}
                         </span>
                     </li>
                 ))}

@@ -11,6 +11,7 @@ import { authHeaders, isAdmin } from '../../utils/auth.js';
 import { usePageMeta } from '../../hooks/usePageMeta.js';
 import { IDENTITY } from '../../utils/identity.js';
 import { translationToForm, translationToPayload } from '../../utils/translation-form.js';
+import { FormField } from '../../components/form-field.jsx';
 
 // A service is written in German; the English version is edited alongside it.
 const TRANSLATION_FIELDS = [
@@ -423,7 +424,7 @@ function ServiceForm({ form, setForm, saving, onSubmit, onCancel }) {
             </div>
 
             <div className="grid gap-5 sm:grid-cols-2">
-                <Field
+                <FormField
                     label={intl.formatMessage({
                         id: 'adminServices.field.title',
                         defaultMessage: 'Title',
@@ -435,9 +436,9 @@ function ServiceForm({ form, setForm, saving, onSubmit, onCancel }) {
                         onChange={(e) => set('title', e.target.value)}
                         className={INPUT}
                     />
-                </Field>
+                </FormField>
 
-                <Field
+                <FormField
                     label={intl.formatMessage({
                         id: 'adminServices.field.category',
                         defaultMessage: 'Category',
@@ -454,10 +455,10 @@ function ServiceForm({ form, setForm, saving, onSubmit, onCancel }) {
                             </option>
                         ))}
                     </select>
-                </Field>
+                </FormField>
             </div>
 
-            <Field
+            <FormField
                 label={intl.formatMessage({
                     id: 'adminServices.field.description',
                     defaultMessage: 'Description',
@@ -470,9 +471,9 @@ function ServiceForm({ form, setForm, saving, onSubmit, onCancel }) {
                     rows={3}
                     className={INPUT}
                 />
-            </Field>
+            </FormField>
 
-            <Field
+            <FormField
                 label={intl.formatMessage({
                     id: 'adminServices.field.deliverables',
                     defaultMessage: 'Deliverables (one per line)',
@@ -484,10 +485,10 @@ function ServiceForm({ form, setForm, saving, onSubmit, onCancel }) {
                     rows={4}
                     className={`${INPUT} font-mono text-sm`}
                 />
-            </Field>
+            </FormField>
 
             <div className="grid gap-5 sm:grid-cols-4">
-                <Field
+                <FormField
                     label={intl.formatMessage({
                         id: 'adminServices.field.from',
                         defaultMessage: 'From (€)',
@@ -500,9 +501,9 @@ function ServiceForm({ form, setForm, saving, onSubmit, onCancel }) {
                         onChange={(e) => set('priceFrom', e.target.value)}
                         className={INPUT}
                     />
-                </Field>
+                </FormField>
 
-                <Field
+                <FormField
                     label={intl.formatMessage({
                         id: 'adminServices.field.hourly',
                         defaultMessage: 'Hourly rate (€)',
@@ -515,9 +516,9 @@ function ServiceForm({ form, setForm, saving, onSubmit, onCancel }) {
                         onChange={(e) => set('hourlyRate', e.target.value)}
                         className={INPUT}
                     />
-                </Field>
+                </FormField>
 
-                <Field
+                <FormField
                     label={intl.formatMessage({
                         id: 'adminServices.field.duration',
                         defaultMessage: 'Duration',
@@ -532,9 +533,9 @@ function ServiceForm({ form, setForm, saving, onSubmit, onCancel }) {
                         })}
                         className={INPUT}
                     />
-                </Field>
+                </FormField>
 
-                <Field
+                <FormField
                     label={intl.formatMessage({
                         id: 'adminServices.field.order',
                         defaultMessage: 'Order',
@@ -546,7 +547,7 @@ function ServiceForm({ form, setForm, saving, onSubmit, onCancel }) {
                         onChange={(e) => set('order', e.target.value)}
                         className={INPUT}
                     />
-                </Field>
+                </FormField>
             </div>
 
             <fieldset className="space-y-5 rounded-lg border border-[var(--line)] p-4">
@@ -554,7 +555,7 @@ function ServiceForm({ form, setForm, saving, onSubmit, onCancel }) {
                     English version (shown on the English site; blank fields fall back to the German
                     text)
                 </legend>
-                <Field
+                <FormField
                     label={intl.formatMessage({
                         id: 'adminServices.field.titleEn',
                         defaultMessage: 'Title (English)',
@@ -565,8 +566,8 @@ function ServiceForm({ form, setForm, saving, onSubmit, onCancel }) {
                         onChange={(e) => setTranslation('title', e.target.value)}
                         className={INPUT}
                     />
-                </Field>
-                <Field
+                </FormField>
+                <FormField
                     label={intl.formatMessage({
                         id: 'adminServices.field.descriptionEn',
                         defaultMessage: 'Description (English)',
@@ -578,8 +579,8 @@ function ServiceForm({ form, setForm, saving, onSubmit, onCancel }) {
                         rows={3}
                         className={INPUT}
                     />
-                </Field>
-                <Field
+                </FormField>
+                <FormField
                     label={intl.formatMessage({
                         id: 'adminServices.field.deliverablesEn',
                         defaultMessage: 'Deliverables (English, one per line)',
@@ -591,8 +592,8 @@ function ServiceForm({ form, setForm, saving, onSubmit, onCancel }) {
                         rows={4}
                         className={`${INPUT} font-mono text-sm`}
                     />
-                </Field>
-                <Field
+                </FormField>
+                <FormField
                     label={intl.formatMessage({
                         id: 'adminServices.field.durationEn',
                         defaultMessage: 'Duration (English)',
@@ -607,7 +608,7 @@ function ServiceForm({ form, setForm, saving, onSubmit, onCancel }) {
                         })}
                         className={INPUT}
                     />
-                </Field>
+                </FormField>
             </fieldset>
 
             <label className="flex items-center gap-2 text-sm text-[var(--text)]">
@@ -648,15 +649,3 @@ function ServiceForm({ form, setForm, saving, onSubmit, onCancel }) {
 
 const INPUT =
     'w-full rounded-md border border-[var(--line)] bg-[var(--bg)] px-3 py-2 text-sm text-[var(--text)] outline-none transition focus:border-[var(--accent)]';
-
-function Field({ label, required, children }) {
-    return (
-        <label className="block">
-            <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
-                {label}
-                {required && <span className="text-[var(--down)]"> *</span>}
-            </span>
-            {children}
-        </label>
-    );
-}

@@ -1,0 +1,376 @@
+/* v3 — A's own look kept (vermilion #e8431a / #ff6a3d on dark, flat blocks, hairlines, numbered sections, underlined em),
+   plus: dark grounds, smaller type, bigger icons, rounder, more motion, flush full-width header/footer. */
+.pw {
+    --r: 22px;
+    --r-s: 14px;
+}
+
+/* A's headline treatment: accent text, thick underline — not a filled block */
+.pw h1 em {
+    font-style: normal;
+    background: none;
+    color: inherit;
+    text-decoration-color: var(--accent);
+    padding: 0;
+    border-radius: 0;
+    transform: none;
+    display: inline;
+    text-decoration: underline;
+    text-decoration-thickness: 0.07em;
+    text-underline-offset: 0.12em;
+}
+/* A's section numerals and hairlines */
+
+.pw .sec-label {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 12px;
+    font-size: 0.74rem;
+}
+.pw .kicker {
+    background: none;
+    padding: 0;
+    border-radius: 0;
+}
+/* A's flat project tiles: big numeral, no gradient, no bubble */
+.pw .proj-shot {
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 2.8rem;
+    letter-spacing: -0.05em;
+    border-radius: calc(var(--r) - 8px);
+}
+.pw .proj-shot::after {
+    display: none;
+}
+.pw .proj:hover .proj-shot {
+    color: var(--accent);
+}
+.pw .proj:hover,
+.pw .ch:hover {
+    box-shadow: none;
+    border-color: var(--accent);
+}
+.pw .tag {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--muted);
+}
+/* A's inverted closing block: ink/cream, one accent button */
+
+.pw .btn {
+    box-shadow: none;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 0.76rem;
+}
+.pw .btn.ghost {
+    color: var(--text);
+}
+/* quiet ticker: hairline strip, mono, accent stars — A's mono label voice */
+.pw .ticker {
+    background: none;
+    color: var(--muted);
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    margin: 0;
+    padding: 14px 0;
+}
+.pw .ticker div {
+    font-size: 0.78rem;
+    font-weight: 500;
+}
+.pw .ticker span::after {
+    color: var(--accent);
+    opacity: 1;
+}
+/* portrait: A's hatched placeholder, now arched */
+.pw .ph {
+    background: repeating-linear-gradient(135deg, var(--surface-2) 0 10px, var(--bg) 10px 20px);
+    color: var(--muted);
+}
+.pw .tech .sw {
+    background: var(--accent);
+}
+.pw .tech:nth-child(3n) .sw {
+    background: var(--live);
+}
+.pw .tool:hover {
+    background: var(--accent);
+}
+.pw .badge i {
+    background: var(--live);
+}
+/* variant spins */
+/* hero headline: second reduction, 90px -> ~58px at 1440 */
+
+/* "at a glance" facts replace the tech strip: real numbers, quiet until you look */
+.pw .ticker {
+    display: none;
+}
+.pw .glance {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
+.pw .glance .g {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    transition: 0.25s;
+}
+.pw .glance .g:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+}
+.pw .glance b {
+    font-size: 2rem;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    color: var(--text);
+}
+.pw .glance .g:first-child b {
+    color: var(--accent);
+}
+.pw .glance span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+@media (max-width: 760px) {
+    .pw .glance {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* project cards: real screenshot in a browser frame, aligned action row */
+.pw .shot {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+}
+.pw .chrome {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
+}
+.pw .chrome i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--line);
+    flex: none;
+}
+.pw .chrome span {
+    margin-left: 8px;
+    font:
+        500 0.72rem 'JetBrains Mono',
+        monospace;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.pw .shot img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    object-position: top;
+    transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.pw .proj:hover .shot img {
+    transform: scale(1.04);
+}
+.pw .ph2-body {
+    aspect-ratio: 16/9;
+    display: grid;
+    place-items: center;
+    background: repeating-linear-gradient(
+        135deg,
+        var(--surface-2) 0 10px,
+        var(--surface) 10px 20px
+    );
+}
+.pw .ph2-body b {
+    font-size: 2.6rem;
+    letter-spacing: -0.05em;
+    color: var(--accent);
+}
+.pw .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 6px;
+}
+.pw .btn.sm {
+    padding: 10px 18px;
+    font-size: 0.72rem;
+    gap: 6px;
+    line-height: 1;
+    white-space: nowrap;
+    box-shadow: none;
+}
+.pw .btn.sm span {
+    display: inline-block;
+    line-height: 1;
+    font-size: 1em;
+    transform: translateY(-1px);
+}
+.pw .links a:hover {
+    letter-spacing: 0.06em;
+}
+.pw .proj-shot {
+    display: none;
+}
+/* heatmap — long scrollable history like the real component */
+.pw .heat {
+    position: relative;
+}
+.pw .heat-scroll {
+    overflow-x: auto;
+    padding: 16px 0 8px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+}
+.pw .heat-inner {
+    width: max-content;
+}
+.pw .heat-months {
+    display: grid;
+    grid-template-columns: repeat(156, 10px);
+    column-gap: 3px;
+    min-width: 0;
+    margin-bottom: 8px;
+    font-size: 0.72rem;
+    white-space: nowrap;
+}
+.pw .heat-months span {
+    overflow: visible;
+}
+.pw .heat-grid {
+    display: grid;
+    grid-template-rows: repeat(7, 10px);
+    grid-auto-flow: column;
+    grid-auto-columns: 10px;
+    gap: 3px;
+    min-width: 0;
+}
+.pw .heat-grid i,
+.pw .heat-foot i {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+}
+.pw .heat-grid i[data-n] {
+    cursor: pointer;
+    transition:
+        opacity 0.4s calc(var(--i) * 4ms),
+        transform 0.4s calc(var(--i) * 4ms),
+        box-shadow 0.15s;
+}
+.pw .heat-grid i[data-n]:hover,
+.pw .heat-grid i[data-n]:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 1px;
+    transform: scale(1.25);
+    z-index: 2;
+    position: relative;
+}
+.pw .srcs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 16px;
+}
+.pw .src {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 12px 16px;
+    transition: 0.2s;
+}
+.pw .src:hover {
+    border-color: var(--accent);
+}
+.pw .src span {
+    margin-left: auto;
+    font-size: 0.72rem;
+}
+.pw .live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--live);
+    flex: none;
+}
+/* variant I bento: the inverted card now holds a screenshot, keep its frame readable */
+@media (max-width: 760px) {
+    .pw .srcs {
+        grid-template-columns: 1fr;
+    }
+}
+
+.pw .glance {
+    display: none;
+}
+
+.pw .sec-label {
+    font-family:
+        Schibsted Grotesk,
+        sans-serif;
+    text-transform: none;
+    letter-spacing: -0.03em;
+    font-size: clamp(1.4rem, 1rem + 1.2vw, 1.9rem);
+    font-weight: 800;
+    color: var(--text);
+    border: 0;
+    padding: 0;
+    gap: 14px;
+    align-items: center;
+    margin-bottom: 26px;
+}
+.pw .sec-label::before {
+    content: '';
+    width: 6px;
+    height: 1.15em;
+    border-radius: 6px;
+    background: var(--accent);
+    flex: none;
+}
+
+/* closing block: A's vermilion, smaller */
+
+/* screenshots and placeholders never dominate a card */
+.pw .shot img,
+.pw .ph2-body {
+    aspect-ratio: 16/10;
+    max-height: 230px;
+}
+/* brand in the corner */
+.pw .brand {
+    gap: 10px;
+    font-size: 1.02rem;
+    white-space: nowrap;
+}
+.pw .dotlogo {
+    width: 22px;
+    height: 22px;
+    border-radius: 50% 50% 50% 6px;
+    background: var(--accent);
+    display: inline-block;
+    flex: none;
+}

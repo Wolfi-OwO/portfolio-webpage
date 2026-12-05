@@ -15,6 +15,7 @@ import { chipProps } from '../utils/tech-color.js';
 import { authHeaders, isAdmin } from '../utils/auth.js';
 import { badgeState } from '../utils/availability.js';
 import AvailabilityBadge from './availability-badge.jsx';
+import { FormField } from './form-field.jsx';
 
 // The career track only ever shows as one of these two lanes — 'military',
 // 'available' and 'unavailable' are availability-only kinds on the same enum
@@ -570,18 +571,6 @@ function CareerEntry({ entry, admin, onEdit, onDelete }) {
 const INPUT =
     'w-full rounded-md border border-[var(--line)] bg-[var(--bg)] px-3 py-2 text-sm text-[var(--text)] outline-none transition focus:border-[var(--accent)]';
 
-function Field({ label, required, children }) {
-    return (
-        <label className="block">
-            <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
-                {label}
-                {required && <span className="text-[var(--down)]"> *</span>}
-            </span>
-            {children}
-        </label>
-    );
-}
-
 export function CareerEntryForm({ form, setForm, saving, technologies, onSubmit, onCancel }) {
     const set = (key, value) => setForm((current) => ({ ...current, [key]: value }));
     const setTranslation = (key, value) =>
@@ -615,15 +604,15 @@ export function CareerEntryForm({ form, setForm, saving, technologies, onSubmit,
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
-                <Field label="Title" required>
+                <FormField label="Title" required>
                     <input
                         value={form.title}
                         onChange={(e) => set('title', e.target.value)}
                         className={INPUT}
                     />
-                </Field>
+                </FormField>
 
-                <Field label="Kind">
+                <FormField label="Kind">
                     <select
                         value={form.kind}
                         onChange={(e) => set('kind', e.target.value)}
@@ -635,56 +624,56 @@ export function CareerEntryForm({ form, setForm, saving, technologies, onSubmit,
                             </option>
                         ))}
                     </select>
-                </Field>
+                </FormField>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
-                <Field label="Organisation">
+                <FormField label="Organisation">
                     <input
                         value={form.organisation}
                         onChange={(e) => set('organisation', e.target.value)}
                         className={INPUT}
                     />
-                </Field>
+                </FormField>
 
-                <Field label="Location">
+                <FormField label="Location">
                     <input
                         value={form.location}
                         onChange={(e) => set('location', e.target.value)}
                         className={INPUT}
                     />
-                </Field>
+                </FormField>
             </div>
 
-            <Field label="Description">
+            <FormField label="Description">
                 <input
                     value={form.description}
                     onChange={(e) => set('description', e.target.value)}
                     className={INPUT}
                 />
-            </Field>
+            </FormField>
 
             <div className="grid gap-4 sm:grid-cols-2">
-                <Field label="Start" required>
+                <FormField label="Start" required>
                     <input
                         type="date"
                         value={form.startDate}
                         onChange={(e) => set('startDate', e.target.value)}
                         className={INPUT}
                     />
-                </Field>
+                </FormField>
 
-                <Field label="End (empty = ongoing)">
+                <FormField label="End (empty = ongoing)">
                     <input
                         type="date"
                         value={form.endDate}
                         onChange={(e) => set('endDate', e.target.value)}
                         className={INPUT}
                     />
-                </Field>
+                </FormField>
             </div>
 
-            <Field label="Tags">
+            <FormField label="Tags">
                 <select
                     multiple
                     value={form.tags}
@@ -702,7 +691,7 @@ export function CareerEntryForm({ form, setForm, saving, technologies, onSubmit,
                         </option>
                     ))}
                 </select>
-            </Field>
+            </FormField>
 
             <fieldset className="space-y-4 rounded-lg border border-[var(--line)] p-4">
                 <legend className="px-2 text-sm font-semibold text-[var(--text)]">
@@ -710,35 +699,35 @@ export function CareerEntryForm({ form, setForm, saving, technologies, onSubmit,
                     text)
                 </legend>
                 <div className="grid gap-4 sm:grid-cols-2">
-                    <Field label="Title (English)">
+                    <FormField label="Title (English)">
                         <input
                             value={form.translation?.title ?? ''}
                             onChange={(e) => setTranslation('title', e.target.value)}
                             className={INPUT}
                         />
-                    </Field>
-                    <Field label="Organisation (English)">
+                    </FormField>
+                    <FormField label="Organisation (English)">
                         <input
                             value={form.translation?.organisation ?? ''}
                             onChange={(e) => setTranslation('organisation', e.target.value)}
                             className={INPUT}
                         />
-                    </Field>
+                    </FormField>
                 </div>
-                <Field label="Description (English)">
+                <FormField label="Description (English)">
                     <input
                         value={form.translation?.description ?? ''}
                         onChange={(e) => setTranslation('description', e.target.value)}
                         className={INPUT}
                     />
-                </Field>
-                <Field label="Location (English)">
+                </FormField>
+                <FormField label="Location (English)">
                     <input
                         value={form.translation?.location ?? ''}
                         onChange={(e) => setTranslation('location', e.target.value)}
                         className={INPUT}
                     />
-                </Field>
+                </FormField>
             </fieldset>
 
             <label className="flex items-center gap-2 text-sm text-[var(--text)]">

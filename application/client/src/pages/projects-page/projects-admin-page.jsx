@@ -10,6 +10,7 @@ import TailwindColorPicker from '../../components/TailwindColorPicker.jsx';
 import { usePageMeta } from '../../hooks/usePageMeta.js';
 import { FIELD } from '../../components/field-classes.js';
 import { translationToPayload } from '../../utils/translation-form.js';
+import { FormField } from '../../components/form-field.jsx';
 
 export default function ProjectsPage() {
     const intl = useIntl();
@@ -368,7 +369,7 @@ function ProjectForm({ state, dispatch, onSubmit }) {
 
                 <form className="mt-6 space-y-5" onSubmit={onSubmit} noValidate>
                     <div className="grid gap-4 sm:grid-cols-2">
-                        <Field
+                        <FormField
                             label={intl.formatMessage({
                                 id: 'adminProjects.field.title',
                                 defaultMessage: 'Title',
@@ -386,9 +387,9 @@ function ProjectForm({ state, dispatch, onSubmit }) {
                                 })}
                                 required
                             />
-                        </Field>
+                        </FormField>
 
-                        <Field
+                        <FormField
                             label={intl.formatMessage({
                                 id: 'adminProjects.field.repo',
                                 defaultMessage: 'Repository URL',
@@ -403,10 +404,10 @@ function ProjectForm({ state, dispatch, onSubmit }) {
                                 placeholder="https://github.com/user/repo"
                                 required
                             />
-                        </Field>
+                        </FormField>
                     </div>
 
-                    <Field
+                    <FormField
                         label={intl.formatMessage({
                             id: 'adminProjects.field.description',
                             defaultMessage: 'Description',
@@ -423,9 +424,9 @@ function ProjectForm({ state, dispatch, onSubmit }) {
                             })}
                             required
                         />
-                    </Field>
+                    </FormField>
 
-                    <Field
+                    <FormField
                         label={intl.formatMessage({
                             id: 'adminProjects.field.descriptionDe',
                             defaultMessage: 'Description (German, shown on the German site)',
@@ -440,9 +441,9 @@ function ProjectForm({ state, dispatch, onSubmit }) {
                                 defaultMessage: 'Leave blank to show the English description.',
                             })}
                         />
-                    </Field>
+                    </FormField>
 
-                    <Field
+                    <FormField
                         label={intl.formatMessage({
                             id: 'adminProjects.field.demo',
                             defaultMessage: 'Live demo URL',
@@ -458,7 +459,7 @@ function ProjectForm({ state, dispatch, onSubmit }) {
                                 defaultMessage: 'https://example.com (optional)',
                             })}
                         />
-                    </Field>
+                    </FormField>
 
                     <div>
                         <p className="block text-xs font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">
@@ -685,15 +686,3 @@ function NewTechRow({ query, color, onColorChange, onCreate }) {
 }
 
 const inputClass = `${FIELD} mt-2 px-4 py-2.5`;
-
-function Field({ label, required, children }) {
-    return (
-        <label className="block">
-            <span className="block text-xs font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">
-                {label}
-                {required && <span className="ml-1 text-[var(--down)]">*</span>}
-            </span>
-            {children}
-        </label>
-    );
-}
