@@ -76,6 +76,13 @@ if (
     process.exit(1);
 }
 
+if (process.env.NODE_ENV === 'production' && process.env.TEST_MODE === 'true') {
+    logger.error(
+        'Backend - TEST_MODE=true is not allowed in production: it switches sign-in off; refusing to start.',
+    );
+    process.exit(1);
+}
+
 const app = express();
 
 // Exactly one proxy hop sits in front of this app: Caddy (portfolio-caddy-1 ->

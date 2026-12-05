@@ -10,6 +10,7 @@ import {
     removePasskey,
 } from '../handlers/passkey-handlers.js';
 import { authMiddleware } from '../middlewares/authMiddleware.js';
+import { refuseInTestMode } from '../utils/test-mode.js';
 
 const authRouter = express.Router();
 
@@ -29,10 +30,10 @@ const manageLimiter = rateLimit({
     legacyHeaders: false,
 });
 
-authRouter.post('/login', loginLimiter, login);
+authRouter.post('/login', refuseInTestMode, loginLimiter, login);
 authRouter.post('/unlock', loginLimiter, unlock);
-authRouter.post('/passkey/options', loginLimiter, loginOptions);
-authRouter.post('/passkey/login', loginLimiter, finishLogin);
+authRouter.post('/passkey/options', refuseInTestMode, loginLimiter, loginOptions);
+authRouter.post('/passkey/login', refuseInTestMode, loginLimiter, finishLogin);
 authRouter.get('/passkeys', manageLimiter, authMiddleware, listPasskeys);
 authRouter.post('/passkeys/register/options', manageLimiter, authMiddleware, registrationOptions);
 authRouter.post('/passkeys/register', manageLimiter, authMiddleware, finishRegistration);
