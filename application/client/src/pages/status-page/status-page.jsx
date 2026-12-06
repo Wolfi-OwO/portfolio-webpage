@@ -279,7 +279,7 @@ export default function StatusPage() {
                         <CircleStackIcon className="h-3.5 w-3.5 shrink-0" />
                         <FormattedMessage
                             id="status.range.unsupported"
-                            defaultMessage="Date ranges need the Metrion source — showing the default view instead."
+                            defaultMessage="Date ranges need the Metrion source, showing the default view instead."
                         />
                     </p>
                 )}

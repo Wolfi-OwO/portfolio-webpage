@@ -114,11 +114,7 @@
 }
 
 .pw .ph {
-    background: linear-gradient(
-        160deg,
-        var(--accent),
-        color-mix(in srgb, var(--accent) 30%, var(--surface-2))
-    );
+    background: color-mix(in srgb, var(--accent) 62%, var(--surface-2));
     display: grid;
     place-items: center;
     font-family: 'JetBrains Mono';
@@ -162,11 +158,7 @@
 .pw .proj-shot {
     height: 130px;
     border-radius: calc(var(--r) - 8px);
-    background: linear-gradient(
-        135deg,
-        var(--accent),
-        color-mix(in srgb, var(--accent) 25%, var(--surface-2))
-    );
+    background: color-mix(in srgb, var(--accent) 70%, var(--surface-2));
     color: var(--on-accent);
     font-size: 2.4rem;
     letter-spacing: -0.05em;

@@ -305,7 +305,7 @@ export default function AvailabilityTimeline({
                 <p className="mt-4 leading-7 text-[var(--muted)]">
                     <FormattedMessage
                         id="availability.intro"
-                        defaultMessage="I am open to work, but I want to be straight about the timing: I am on an internship until the end of September, and from October I do my six months with the Austrian Armed Forces. Smaller freelance jobs are possible alongside both — anything larger realistically starts in April 2027."
+                        defaultMessage="I am open to work, but I want to be straight about the timing: I am on an internship until the end of September, and from October I do my six months with the Austrian Armed Forces. Smaller freelance jobs are possible alongside both, anything larger realistically starts in April 2027."
                     />
                 </p>
             )}
