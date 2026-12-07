@@ -34,6 +34,7 @@ import { secretRouter } from './routes/secret-route.js';
 import { contactRouter } from './routes/contact-route.js';
 import { errorHandler, NotFound } from './middlewares/error-handlers.js';
 import { publicCache } from './middlewares/cache.js';
+import { staticFileLimiter } from './middlewares/static-file-limit.js';
 import { apiRootLinks } from './utils/hateoas.js';
 import { KNOWN_CLIENT_ROUTES } from './client-routes.js';
 import { servePublicPage } from './seo/serve.js';
@@ -161,7 +162,7 @@ app.use(
 );
 
 // RFC 9116. express.static skips dot-directories, so this one file is served by hand.
-app.get('/.well-known/security.txt', (_req, res, next) => {
+app.get('/.well-known/security.txt', staticFileLimiter, (_req, res, next) => {
     res.type('text/plain').sendFile(
         path.join(CLIENT_DIST, '.well-known', 'security.txt'),
         { dotfiles: 'allow' },
