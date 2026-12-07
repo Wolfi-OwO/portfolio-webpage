@@ -559,6 +559,7 @@ export default function DefaultLayout() {
                 it is the only scroll container (lg). Top padding is now ordinary page
                 spacing (the header is in flow), not the old 96px clearance. */}
             <main
+                id="main"
                 ref={scrollRef}
                 tabIndex={-1}
                 className="app-scroll relative z-10 flex-1 px-4 pb-16 pt-8 outline-none sm:px-6 md:pt-10 lg:overflow-y-auto lg:px-8"
