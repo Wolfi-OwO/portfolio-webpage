@@ -579,6 +579,7 @@
     gap: 14px;
 }
 .pw .stat b {
+    font-variant-numeric: tabular-nums;
     font-size: 2rem;
     display: block;
     letter-spacing: -0.03em;

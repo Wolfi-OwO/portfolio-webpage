@@ -240,6 +240,10 @@
     border-radius: 999px;
     -webkit-mask-image: none;
 }
+.pw .ticker:hover div,
+.pw .ticker:focus-within div {
+    animation-play-state: paused;
+}
 .pw .ticker div {
     display: flex;
     gap: 36px;
