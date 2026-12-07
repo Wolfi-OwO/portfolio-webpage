@@ -230,12 +230,8 @@
 .pw .ch-item:focus-within .ch-line {
     height: 14px;
     top: -3px;
+    /* the line gets taller and brighter; a coloured glow on top read as a template effect */
     filter: brightness(1.25);
-    box-shadow: 0 0 18px 2px var(--accent);
-}
-.pw .ch-work .ch-item:hover .ch-line,
-.pw .ch-work .ch-item:focus-within .ch-line {
-    box-shadow: 0 0 18px 2px var(--live);
 }
 .pw .ch-item:hover .ch-lab,
 .pw .ch-item:focus-within .ch-lab {
