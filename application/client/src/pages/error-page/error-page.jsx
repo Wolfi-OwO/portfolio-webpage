@@ -1,4 +1,4 @@
-import { isRouteErrorResponse, useRouteError } from 'react-router-dom';
+import { isRouteErrorResponse, useLocation, useRouteError } from 'react-router-dom';
 import { FormattedMessage, useIntl } from 'react-intl';
 import { NavLink } from '../../i18n/router-links.jsx';
 import { usePageMeta } from '../../hooks/usePageMeta.js';
@@ -29,8 +29,9 @@ const COPY = {
     },
 };
 
-function ErrorLayout({ label, heading, body }) {
+function ErrorLayout({ label, heading, body, status }) {
     usePageMeta(heading);
+    const { pathname } = useLocation();
 
     return (
         <div className="flex h-screen w-screen flex-col items-center justify-center bg-[var(--bg)] px-6 text-center text-[var(--text)]">
@@ -42,7 +43,14 @@ function ErrorLayout({ label, heading, body }) {
             <p className="mt-6 text-pretty text-xl font-medium leading-8 text-[var(--muted)]">
                 {body}
             </p>
-            <div className="mt-10 flex items-center justify-center gap-x-6">
+            {/* The request as a server log would print it: this site is a developer's, and the line says
+                exactly what went wrong without another sentence of apology. */}
+            <p className="mt-8 max-w-full overflow-hidden rounded-md border border-[var(--line)] bg-[var(--surface)] px-4 py-2 font-mono text-sm text-[var(--muted)]">
+                <span>GET </span>
+                <span className="break-all text-[var(--text)]">{pathname}</span>
+                <span className="ml-3 text-[var(--down)]">{status}</span>
+            </p>
+            <div className="mt-8 flex items-center justify-center gap-x-6">
                 <NavLink
                     to={'/'}
                     className="rounded-md bg-[var(--text)] px-3.5 py-2.5 text-sm font-semibold text-[var(--bg)] transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]"
@@ -65,6 +73,7 @@ export default function ErrorPage() {
             label={copy.label}
             heading={intl.formatMessage(copy.heading)}
             body={intl.formatMessage(copy.body)}
+            status={is404 ? '404 Not Found' : '500 Internal Server Error'}
         />
     );
 }
