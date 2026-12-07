@@ -160,6 +160,17 @@ app.use(
     }),
 );
 
+// RFC 9116. express.static skips dot-directories, so this one file is served by hand.
+app.get('/.well-known/security.txt', (_req, res, next) => {
+    res.type('text/plain').sendFile(
+        path.join(CLIENT_DIST, '.well-known', 'security.txt'),
+        { dotfiles: 'allow' },
+        (error) => {
+            if (error) next();
+        },
+    );
+});
+
 // setup routes
 // Public read-only data: see middlewares/cache.js for why and for what is left out.
 app.use(
