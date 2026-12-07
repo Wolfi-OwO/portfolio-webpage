@@ -1,3 +1,4 @@
+import { Query } from '@lucasmarkes/hairline/react';
 import { isRouteErrorResponse, useLocation, useRouteError } from 'react-router-dom';
 import { FormattedMessage, useIntl } from 'react-intl';
 import { NavLink } from '../../i18n/router-links.jsx';
@@ -29,7 +30,7 @@ const COPY = {
     },
 };
 
-function ErrorLayout({ label, heading, body, status }) {
+function ErrorLayout({ label, heading, body, status, is404 }) {
     usePageMeta(heading);
     const { pathname } = useLocation();
 
@@ -38,6 +39,12 @@ function ErrorLayout({ label, heading, body, status }) {
             {/* --down is the token the rest of the app reserves for a real
                 down/error state (see index.css) -- this page is exactly that,
                 so it earns the color instead of the neutral --accent. */}
+            {/* A question mark with a loose ball: the page asked for does not exist. */}
+            {is404 ? (
+                <div className="mb-6 w-48">
+                    <Query label="A question mark whose ball rolls after the pointer" />
+                </div>
+            ) : null}
             <p className="font-mono text-base font-semibold text-[var(--down)]">{label}</p>
             <h1 className="mt-4 text-balance text-7xl font-semibold tracking-tight">{heading}</h1>
             <p className="mt-6 text-pretty text-xl font-medium leading-8 text-[var(--muted)]">
@@ -74,6 +81,7 @@ export default function ErrorPage() {
             heading={intl.formatMessage(copy.heading)}
             body={intl.formatMessage(copy.body)}
             status={is404 ? '404 Not Found' : '500 Internal Server Error'}
+            is404={is404}
         />
     );
 }
