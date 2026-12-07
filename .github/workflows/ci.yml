@@ -72,6 +72,8 @@ jobs:
         with:
           name: client-dist
           path: application/client/dist
+          # The build output has a .well-known directory (security.txt); upload-artifact drops hidden paths unless told.
+          include-hidden-files: true
           retention-days: 7
 
   package:
