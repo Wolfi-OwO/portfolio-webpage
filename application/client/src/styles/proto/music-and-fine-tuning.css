@@ -485,8 +485,9 @@
     min-width: 200px;
 }
 .pw .btn.danger {
-    background: var(--down, #ff5d5d);
-    border-color: var(--down, #ff5d5d);
+    /* white on the light red measured 3.0:1; this red clears 4.5:1 */
+    background: #c62828;
+    border-color: #c62828;
     color: #fff;
 }
 .pw .crow > .confirm-bar {
@@ -886,6 +887,7 @@
     letter-spacing: 0.1em;
 }
 .pw .price2 b {
+    font-variant-numeric: tabular-nums;
     font-size: 1.7rem;
     letter-spacing: -0.04em;
     line-height: 1.1;
