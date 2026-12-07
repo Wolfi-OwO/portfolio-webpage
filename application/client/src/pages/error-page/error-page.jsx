@@ -30,6 +30,15 @@ const COPY = {
     },
 };
 
+// This page renders outside the layout that sets the html "dark" class, so the figure's "auto" cannot tell. The page
+// background it sits on is the truth: read its luminance.
+function pageIsDark() {
+    const m = getComputedStyle(document.body).backgroundColor.match(/\d+(\.\d+)?/g);
+    if (!m) return false;
+    const [r, g, b] = m.map(Number);
+    return 0.299 * r + 0.587 * g + 0.114 * b < 128;
+}
+
 function ErrorLayout({ label, heading, body, status, is404 }) {
     usePageMeta(heading);
     const { pathname } = useLocation();
@@ -41,8 +50,14 @@ function ErrorLayout({ label, heading, body, status, is404 }) {
                 so it earns the color instead of the neutral --accent. */}
             {/* A question mark with a loose ball: the page asked for does not exist. */}
             {is404 ? (
-                <div className="mb-6 w-48">
-                    <Query label="A question mark whose ball rolls after the pointer" />
+                <div
+                    className="mb-6 w-56 overflow-hidden rounded-xl border border-[var(--line)]"
+                    style={{ background: pageIsDark() ? '#08090a' : '#ffffff' }}
+                >
+                    <Query
+                        theme={pageIsDark() ? 'dark' : 'light'}
+                        label="A question mark whose ball rolls after the pointer"
+                    />
                 </div>
             ) : null}
             <p className="font-mono text-base font-semibold text-[var(--down)]">{label}</p>
