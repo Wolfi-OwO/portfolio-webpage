@@ -31,7 +31,7 @@ export default function PrivacyPolicyPage() {
             <p className="mt-4 leading-7 text-[var(--muted)]">
                 <FormattedMessage
                     id="privacy.intro"
-                    defaultMessage="I built this site myself and I run it myself, so I can tell you exactly what happens to your data here: as little as possible. There is no analytics, no tracking, no advertising and no consent banner — because there is nothing to consent to. Below I explain, section by section, what is processed anyway, why, and on what legal basis."
+                    defaultMessage="I built this site myself and I run it myself, so I can tell you exactly what happens to your data here: as little as possible. There is no analytics, no tracking, no advertising and no consent banner, because there is nothing to consent to. Below I explain, section by section, what is processed anyway, why, and on what legal basis."
                 />
             </p>
 
@@ -76,7 +76,7 @@ export default function PrivacyPolicyPage() {
                 <Section id="privacy.principle" defaultTitle="The short version">
                     <FormattedMessage
                         id="privacy.principle.text"
-                        defaultMessage="I collect no personal data about you beyond what a web server unavoidably sees when it answers your request and what you yourself send me through the contact form. I set no cookies. I use no analytics, no tag manager, no advertising network, no social plugins that phone home. I do not build profiles, I do not sell anything to anyone, and I have no interest in who you are — I would rather you just looked at the projects."
+                        defaultMessage="I collect no personal data about you beyond what a web server unavoidably sees when it answers your request and what you yourself send me through the contact form. I set no cookies. I use no analytics, no tag manager, no advertising network, no social plugins that phone home. I do not build profiles, I do not sell anything to anyone, and I have no interest in who you are, I would rather you just looked at the projects."
                     />
                 </Section>
 
@@ -154,21 +154,21 @@ export default function PrivacyPolicyPage() {
                 <Section id="privacy.career" defaultTitle="Career and education history">
                     <FormattedMessage
                         id="privacy.career.text"
-                        defaultMessage="The career page's timeline shows my own employment and education history — the organisations I worked or studied at and the relevant dates. This is personal data about me, the person running this site, that I choose to publish myself as a professional record; none of it is data about you or any other visitor. The organisation names shown there (such as Infineon Technologies, HTL Villach or BG/BRG Peraugymnasium) are not personal data under the GDPR, which protects natural persons, not companies or schools — and no individual person at any of them is named. My legal basis for publishing my own history this way is my legitimate interest, as someone offering software development services, in showing my qualifications and experience (Art. 6(1)(f) GDPR)."
+                        defaultMessage="The career page's timeline shows my own employment and education history, the organisations I worked or studied at and the relevant dates. This is personal data about me, the person running this site, that I choose to publish myself as a professional record; none of it is data about you or any other visitor. The organisation names shown there (such as Infineon Technologies, HTL Villach or BG/BRG Peraugymnasium) are not personal data under the GDPR, which protects natural persons, not companies or schools, and no individual person at any of them is named. My legal basis for publishing my own history this way is my legitimate interest, as someone offering software development services, in showing my qualifications and experience (Art. 6(1)(f) GDPR)."
                     />
                 </Section>
 
                 <Section id="privacy.sharing" defaultTitle="Sharing with third parties">
                     <FormattedMessage
                         id="privacy.sharing.text"
-                        defaultMessage="I pass your data to no one. The only parties that touch it are the processors named above, who need it to keep the site online, and any authority I am legally obliged to answer. There is no sale, no exchange and no transfer for advertising purposes — none of that would even be possible with the data I hold."
+                        defaultMessage="I pass your data to no one. The only parties that touch it are the processors named above, who need it to keep the site online, and any authority I am legally obliged to answer. There is no sale, no exchange and no transfer for advertising purposes, none of that would even be possible with the data I hold."
                     />
                 </Section>
 
                 <Section id="privacy.security" defaultTitle="Security">
                     <FormattedMessage
                         id="privacy.security.text"
-                        defaultMessage="Traffic to this site is encrypted in transit with TLS (HTTPS). The application runs as an unprivileged user in a container, secrets are held outside the source code, and I keep dependencies patched. No transmission over the internet can be guaranteed absolutely secure, but the less data a site holds, the less there is to lose — which is the main reason it holds so little."
+                        defaultMessage="Traffic to this site is encrypted in transit with TLS (HTTPS). The application runs as an unprivileged user in a container, secrets are held outside the source code, and I keep dependencies patched. No transmission over the internet can be guaranteed absolutely secure, but the less data a site holds, the less there is to lose, which is the main reason it holds so little."
                     />
                 </Section>
 

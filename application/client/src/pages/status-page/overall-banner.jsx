@@ -119,7 +119,7 @@ export function StaleNote({ staleSince }) {
             <span>
                 <FormattedMessage
                     id="status.stale.note"
-                    defaultMessage="Showing the last known data — the live feed hasn't answered since {since}."
+                    defaultMessage="Showing the last known data, the live feed hasn't answered since {since}."
                     values={{
                         since: staleSince ? fmtRelative(Date.parse(staleSince)) : 'a while ago',
                     }}

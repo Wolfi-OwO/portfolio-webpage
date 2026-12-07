@@ -7,19 +7,9 @@
     display: grid;
     place-items: center;
     color: rgb(255 255 255/0.92);
-    background: linear-gradient(135deg, hsl(var(--h1) 72% 56%), hsl(var(--h2) 70% 34%));
+    background: hsl(var(--h1) 55% 42%);
     overflow: hidden;
     flex: none;
-}
-.pw .cover::before {
-    content: '';
-    position: absolute;
-    width: 140%;
-    height: 140%;
-    left: -20%;
-    top: -60%;
-    border-radius: 50%;
-    background: radial-gradient(circle at 30% 30%, rgb(255 255 255/0.28), transparent 55%);
 }
 .pw .cover svg {
     position: relative;

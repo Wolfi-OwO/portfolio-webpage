@@ -27,7 +27,7 @@ export default {
     'status.source.metrion': 'über Metrion',
     'status.uptime.noData': 'keine Daten',
     'status.metrion.noDetail':
-        'Metrion liefert nur Verfügbarkeitsdaten — für diesen Dienst gibt es keine Fehlerdetails.',
+        'Metrion liefert nur Verfügbarkeitsdaten, für diesen Dienst gibt es keine Fehlerdetails.',
     'status.footer.sources':
         'Die Statuswerte stammen aus zwei Quellen: den eigenen Prüfungen dieser Seite und der Verfügbarkeit von Metrion.',
 
@@ -48,9 +48,9 @@ export default {
     'status.range.error.future': 'Das Datum darf nicht in der Zukunft liegen.',
     'status.range.error.order': 'Das Enddatum muss auf oder nach dem Startdatum liegen.',
     'status.range.error.invalid':
-        'Dieser Zeitraum konnte nicht geladen werden — bitte einen anderen wählen.',
+        'Dieser Zeitraum konnte nicht geladen werden, bitte einen anderen wählen.',
     'status.range.unsupported':
-        'Zeiträume benötigen die Metrion-Quelle — es wird stattdessen die Standardansicht gezeigt.',
+        'Zeiträume benötigen die Metrion-Quelle, es wird stattdessen die Standardansicht gezeigt.',
     'status.range.periodLabel': 'Zeitraum',
     'status.range.avgUptimeLabel': 'Ø Verfügbarkeit · Zeitraum',
     'status.range.latencyLabel': 'Latenz · p50 (Zeitraum)',
@@ -70,7 +70,7 @@ export default {
     'status.incidents.loading': 'Wird geladen…',
     'status.incidents.backToStatus': 'Zurück zum Status',
     'status.stale.note':
-        'Zeigt die zuletzt bekannten Daten — die Live-Quelle hat sich seit {since} nicht mehr gemeldet.',
+        'Zeigt die zuletzt bekannten Daten, die Live-Quelle hat sich seit {since} nicht mehr gemeldet.',
 
     'footer.nav': 'Rechtliches und Kontakt',
     'footer.status': 'Status',
@@ -89,7 +89,7 @@ export default {
     'availability.badge.notAvailable': 'Nicht verfügbar',
     'availability.heading': 'Verfügbarkeit',
     'availability.intro':
-        'Ich bin offen für Arbeit, will aber beim Zeitplan ehrlich sein: Bis Ende September bin ich im Praktikum, ab Oktober leiste ich meine sechs Monate beim Bundesheer. Kleinere Freelance-Aufträge gehen nebenher — alles Größere startet realistisch im April 2027.',
+        'Ich bin offen für Arbeit, will aber beim Zeitplan ehrlich sein: Bis Ende September bin ich im Praktikum, ab Oktober leiste ich meine sechs Monate beim Bundesheer. Kleinere Freelance-Aufträge gehen nebenher, alles Größere startet realistisch im April 2027.',
     'availability.servicesButton': 'Was ich baue und was es kostet',
     'availability.new': 'Neuer Eintrag',
     'availability.form.new': 'Neuer Eintrag',
@@ -174,18 +174,18 @@ export default {
     'privacy.title': 'Datenschutzerklärung',
     'privacy.updated': 'Zuletzt aktualisiert: {date}',
     'privacy.intro':
-        'Ich habe diese Seite selbst gebaut und ich betreibe sie selbst — deshalb kann ich dir genau sagen, was hier mit deinen Daten passiert: so wenig wie möglich. Es gibt keine Analyse-Tools, kein Tracking, keine Werbung und kein Cookie-Banner, weil es schlicht nichts gibt, worin du einwilligen müsstest. Was trotzdem verarbeitet wird, warum, und auf welcher Rechtsgrundlage, erkläre ich dir hier Abschnitt für Abschnitt.',
+        'Ich habe diese Seite selbst gebaut und ich betreibe sie selbst, deshalb kann ich dir genau sagen, was hier mit deinen Daten passiert: so wenig wie möglich. Es gibt keine Analyse-Tools, kein Tracking, keine Werbung und kein Cookie-Banner, weil es schlicht nichts gibt, worin du einwilligen müsstest. Was trotzdem verarbeitet wird, warum, und auf welcher Rechtsgrundlage, erkläre ich dir hier Abschnitt für Abschnitt.',
 
     'privacy.controller.title': 'Wer verantwortlich ist',
     'privacy.controller.text':
         'Ich bin der Verantwortliche für die Datenverarbeitung auf dieser Website:\n\nPhillip Kofler\nSoftwareentwickler | Fullstack Developer\nOberrainer Straße 53b\n9586 Fürnitz, Kärnten, Österreich',
     'privacy.controller.contact': 'Du erreichst mich unter ',
     'privacy.controller.contactEnd':
-        ' — zu allem, was in diesem Dokument steht, und natürlich auch, wenn du deine Rechte geltend machen möchtest.',
+        ', zu allem, was in diesem Dokument steht, und natürlich auch, wenn du deine Rechte geltend machen möchtest.',
 
     'privacy.principle.title': 'Die kurze Fassung',
     'privacy.principle.text':
-        'Ich erhebe keine personenbezogenen Daten über dich, die über das hinausgehen, was ein Webserver zwangsläufig sieht, wenn er deine Anfrage beantwortet, und das, was du mir selbst über das Kontaktformular schickst. Ich setze keine Cookies. Ich verwende keine Analyse-Tools, keinen Tag Manager, kein Werbenetzwerk und keine Social-Plugins, die nach Hause funken. Ich baue keine Profile, ich verkaufe nichts an niemanden, und es interessiert mich ehrlich gesagt nicht, wer du bist — mir wäre lieber, du siehst dir einfach die Projekte an.',
+        'Ich erhebe keine personenbezogenen Daten über dich, die über das hinausgehen, was ein Webserver zwangsläufig sieht, wenn er deine Anfrage beantwortet, und das, was du mir selbst über das Kontaktformular schickst. Ich setze keine Cookies. Ich verwende keine Analyse-Tools, keinen Tag Manager, kein Werbenetzwerk und keine Social-Plugins, die nach Hause funken. Ich baue keine Profile, ich verkaufe nichts an niemanden, und es interessiert mich ehrlich gesagt nicht, wer du bist, mir wäre lieber, du siehst dir einfach die Projekte an.',
 
     'privacy.logs.title': 'Server-Logfiles',
     'privacy.logs.text':
@@ -193,7 +193,7 @@ export default {
 
     'privacy.hosting.title': 'Hosting und Infrastruktur',
     'privacy.hosting.text':
-        'Die Seite läuft als Container auf einem virtuellen Server (VPS) von Contabo, auf dem der Webserver Caddy die verschlüsselte Verbindung entgegennimmt. Das ist der einzige Host, der beim Besuch deine Verbindung sieht. Die Inhalte (Projekte, Technologien, Status-Messwerte) liegen in einer MongoDB-Atlas-Datenbank, und meine planmäßigen Statusprüfungen laufen als Microsoft-Azure-Function. Atlas und Azure tauschen Daten nur mit meinem eigenen Server bzw. Prüfdienst aus, nicht mit deinem Browser. Contabo, MongoDB und Microsoft verarbeiten Daten ausschließlich nach meinen Weisungen als Auftragsverarbeiter gemäß Art. 28 DSGVO.\n\nIch habe sie wegen ihrer Zuverlässigkeit gewählt, nicht wegen irgendwelcher Daten. In der Datenbank liegen neben meinen eigenen Inhalten und Statusprüfungen nur die Nachrichten, die über das Kontaktformular eingehen (siehe „Kontakt mit mir“). MongoDB ist ein US-Unternehmen; soweit von außerhalb der EU auf Daten zugegriffen wird, stützt sich die Übermittlung auf die Standardvertragsklauseln in der Auftragsverarbeitungsvereinbarung von MongoDB (Art. 46 Abs. 2 lit. c DSGVO).\n\nDie Statusseite greift außerdem auf Metrion zurück, eine zweite Anwendung von mir. Die Werte kommen vom Ingest-Dienst und der selbst gehosteten PostgreSQL/TimescaleDB-Datenbank von Metrion, beide auf demselben Contabo-VPS; dort werden Verfügbarkeitsmessungen (Monitorname, erreichbar/nicht erreichbar, Antwortzeit) ohne feste Löschfrist aufbewahrt. Das Metrion-Dashboard läuft auf Microsoft Azure Container Apps, ist an der Statusabfrage aber nicht beteiligt. Metrion ist mein eigener Dienst und kein Dritter — der einzige Datenverkehr, den es von dieser Seite bekommt, ist die weiter unten beschriebene Server-zu-Server-Statusabfrage, also verarbeitet auch Metrion keine Besucherdaten.',
+        'Die Seite läuft als Container auf einem virtuellen Server (VPS) von Contabo, auf dem der Webserver Caddy die verschlüsselte Verbindung entgegennimmt. Das ist der einzige Host, der beim Besuch deine Verbindung sieht. Die Inhalte (Projekte, Technologien, Status-Messwerte) liegen in einer MongoDB-Atlas-Datenbank, und meine planmäßigen Statusprüfungen laufen als Microsoft-Azure-Function. Atlas und Azure tauschen Daten nur mit meinem eigenen Server bzw. Prüfdienst aus, nicht mit deinem Browser. Contabo, MongoDB und Microsoft verarbeiten Daten ausschließlich nach meinen Weisungen als Auftragsverarbeiter gemäß Art. 28 DSGVO.\n\nIch habe sie wegen ihrer Zuverlässigkeit gewählt, nicht wegen irgendwelcher Daten. In der Datenbank liegen neben meinen eigenen Inhalten und Statusprüfungen nur die Nachrichten, die über das Kontaktformular eingehen (siehe „Kontakt mit mir“). MongoDB ist ein US-Unternehmen; soweit von außerhalb der EU auf Daten zugegriffen wird, stützt sich die Übermittlung auf die Standardvertragsklauseln in der Auftragsverarbeitungsvereinbarung von MongoDB (Art. 46 Abs. 2 lit. c DSGVO).\n\nDie Statusseite greift außerdem auf Metrion zurück, eine zweite Anwendung von mir. Die Werte kommen vom Ingest-Dienst und der selbst gehosteten PostgreSQL/TimescaleDB-Datenbank von Metrion, beide auf demselben Contabo-VPS; dort werden Verfügbarkeitsmessungen (Monitorname, erreichbar/nicht erreichbar, Antwortzeit) ohne feste Löschfrist aufbewahrt. Das Metrion-Dashboard läuft auf Microsoft Azure Container Apps, ist an der Statusabfrage aber nicht beteiligt. Metrion ist mein eigener Dienst und kein Dritter, der einzige Datenverkehr, den es von dieser Seite bekommt, ist die weiter unten beschriebene Server-zu-Server-Statusabfrage, also verarbeitet auch Metrion keine Besucherdaten.',
 
     'privacy.fonts.title': 'Schriftarten',
     'privacy.fonts.text':
@@ -201,7 +201,7 @@ export default {
 
     'privacy.storage.title': 'Was in deinem Browser gespeichert wird',
     'privacy.storage.text':
-        'Diese Seite setzt keine Cookies. Sie nutzt aber den lokalen Speicher deines Browsers für zwei kleine Einstellungen, damit die Seite so bleibt, wie du sie verlassen hast:\n\n• theme — ob du die helle oder die dunkle Darstellung bevorzugst\n• locale — die Sprache, die du gewählt hast\n\nZusätzlich merkt sich der Session-Speicher, dass du die Boot-Animation bereits gesehen hast, damit sie nicht bei jedem Aufruf im selben Tab erneut läuft. Alle drei Werte bleiben auf deinem Gerät, werden nie an meinen Server geschickt, und du kannst sie jederzeit in den Einstellungen deines Browsers löschen. Nichts davon identifiziert dich.',
+        'Diese Seite setzt keine Cookies. Sie nutzt aber den lokalen Speicher deines Browsers für zwei kleine Einstellungen, damit die Seite so bleibt, wie du sie verlassen hast:\n\n• theme, ob du die helle oder die dunkle Darstellung bevorzugst\n• locale, die Sprache, die du gewählt hast\n\nZusätzlich merkt sich der Session-Speicher, dass du die Boot-Animation bereits gesehen hast, damit sie nicht bei jedem Aufruf im selben Tab erneut läuft. Alle drei Werte bleiben auf deinem Gerät, werden nie an meinen Server geschickt, und du kannst sie jederzeit in den Einstellungen deines Browsers löschen. Nichts davon identifiziert dich.',
 
     'privacy.contact.title': 'Kontakt mit mir',
     'privacy.contact.text':
@@ -209,7 +209,7 @@ export default {
 
     'privacy.status.title': 'Die Statusseite',
     'privacy.status.text':
-        'Die Statusseite zeigt, ob meine eigenen Dienste erreichbar sind. Sie stützt sich auf zwei Systeme, die ich selbst betreibe. Das erste sind meine eigenen, planmäßigen Prüfungen, die meine Deployments einmal pro Minute aufrufen (und bei einem Fehlschlag sofort noch ein zweites Mal) und das Ergebnis in meiner MongoDB-Datenbank speichern — Antwortzeit, erreichbar/nicht erreichbar, den HTTP-Statuscode und bei einer fehlgeschlagenen Prüfung eine kurze technische Fehlermeldung, die auf einen Netzwerk-Fehlercode wie (ECONNRESET) enden kann. Diese Ergebnisse in MongoDB werden nach 90 Tagen gelöscht. Am 21. September 2026 habe ich zusätzlich die Ergebnisse „erreichbar/nicht erreichbar“ und die Antwortzeiten aller bis dahin erhobenen Prüfungen (nicht den Statuscode und nicht die Fehlermeldung) in Metrion kopiert, wo sie ohne feste Löschfrist aufbewahrt werden, damit die Verfügbarkeitshistorie meiner Dienste über 90 Tage hinaus erhalten bleibt. Das zweite System ist Metrion, eine eigenständige Monitoring-Anwendung von mir, deren Ingest-Dienst und selbst gehostete PostgreSQL/TimescaleDB-Datenbank auf meinem Contabo-VPS laufen; sie bewahrt Monitorname, erreichbar/nicht erreichbar und Antwortzeit ihrer eigenen Prüfungen auf dieselbe Weise ohne feste Löschfrist auf. Außerdem zeigt die Seite den Median und das 95. Perzentil der Antwortzeit der letzten 24 Stunden, berechnet aus den gespeicherten Antwortzeiten.\n\nMein Server ruft die Werte von Metrion über dessen öffentliche API server-seitig ab, dein Browser stellt also nie eine Anfrage an Metrion, und keine Besucher-IP erreicht es auf diesem Weg. Beide Systeme messen meine Infrastruktur, nicht dich: Diese Prüfergebnisse beschreiben meine eigenen Dienste und enthalten keine Besucherdaten. Meine Rechtsgrundlage für die Aufbewahrung dieser Historie ist mein berechtigtes Interesse, die Verfügbarkeit meiner eigenen Dienste zu dokumentieren (Art. 6 Abs. 1 lit. f DSGVO).\n\nDie Statusseite verlinkt außerdem auf eine Incidents-Seite unter status.woofi-developments.at/incidents. Dort wird die Ausfallhistorie meiner eigenen Anwendungen aufgelistet — für jeden Eintrag Beginn, Ende oder „andauernd“, Dauer und welche Anwendung betroffen war. Diese Historie wird automatisch aus denselben oben beschriebenen Überwachungsdaten erzeugt (meine eigenen Prüfungen und Metrion); sie erfordert keine Interaktion von dir und nutzt denselben /api/status-Endpunkt, den die Statusseite bereits aufruft — es kommt also kein neuer Endpunkt, keine neue Datenerhebung und kein Cookie hinzu. Jeder Eintrag beschreibt ausschließlich die Verfügbarkeit meiner eigenen Anwendungen und enthält keine Angaben, die dich oder andere Besucher:innen identifizieren.',
+        'Die Statusseite zeigt, ob meine eigenen Dienste erreichbar sind. Sie stützt sich auf zwei Systeme, die ich selbst betreibe. Das erste sind meine eigenen, planmäßigen Prüfungen, die meine Deployments einmal pro Minute aufrufen (und bei einem Fehlschlag sofort noch ein zweites Mal) und das Ergebnis in meiner MongoDB-Datenbank speichern, Antwortzeit, erreichbar/nicht erreichbar, den HTTP-Statuscode und bei einer fehlgeschlagenen Prüfung eine kurze technische Fehlermeldung, die auf einen Netzwerk-Fehlercode wie (ECONNRESET) enden kann. Diese Ergebnisse in MongoDB werden nach 90 Tagen gelöscht. Am 21. September 2026 habe ich zusätzlich die Ergebnisse „erreichbar/nicht erreichbar“ und die Antwortzeiten aller bis dahin erhobenen Prüfungen (nicht den Statuscode und nicht die Fehlermeldung) in Metrion kopiert, wo sie ohne feste Löschfrist aufbewahrt werden, damit die Verfügbarkeitshistorie meiner Dienste über 90 Tage hinaus erhalten bleibt. Das zweite System ist Metrion, eine eigenständige Monitoring-Anwendung von mir, deren Ingest-Dienst und selbst gehostete PostgreSQL/TimescaleDB-Datenbank auf meinem Contabo-VPS laufen; sie bewahrt Monitorname, erreichbar/nicht erreichbar und Antwortzeit ihrer eigenen Prüfungen auf dieselbe Weise ohne feste Löschfrist auf. Außerdem zeigt die Seite den Median und das 95. Perzentil der Antwortzeit der letzten 24 Stunden, berechnet aus den gespeicherten Antwortzeiten.\n\nMein Server ruft die Werte von Metrion über dessen öffentliche API server-seitig ab, dein Browser stellt also nie eine Anfrage an Metrion, und keine Besucher-IP erreicht es auf diesem Weg. Beide Systeme messen meine Infrastruktur, nicht dich: Diese Prüfergebnisse beschreiben meine eigenen Dienste und enthalten keine Besucherdaten. Meine Rechtsgrundlage für die Aufbewahrung dieser Historie ist mein berechtigtes Interesse, die Verfügbarkeit meiner eigenen Dienste zu dokumentieren (Art. 6 Abs. 1 lit. f DSGVO).\n\nDie Statusseite verlinkt außerdem auf eine Incidents-Seite unter status.woofi-developments.at/incidents. Dort wird die Ausfallhistorie meiner eigenen Anwendungen aufgelistet, für jeden Eintrag Beginn, Ende oder „andauernd“, Dauer und welche Anwendung betroffen war. Diese Historie wird automatisch aus denselben oben beschriebenen Überwachungsdaten erzeugt (meine eigenen Prüfungen und Metrion); sie erfordert keine Interaktion von dir und nutzt denselben /api/status-Endpunkt, den die Statusseite bereits aufruft, es kommt also kein neuer Endpunkt, keine neue Datenerhebung und kein Cookie hinzu. Jeder Eintrag beschreibt ausschließlich die Verfügbarkeit meiner eigenen Anwendungen und enthält keine Angaben, die dich oder andere Besucher:innen identifizieren.',
 
     'privacy.admin.title': 'Der Admin-Bereich',
     'privacy.admin.text':
@@ -217,15 +217,15 @@ export default {
 
     'privacy.career.title': 'Werdegang und Ausbildung',
     'privacy.career.text':
-        'Die Karriere-Zeitleiste auf der Werdegang-Seite zeigt meinen eigenen beruflichen und schulischen Werdegang — die Organisationen, bei denen ich gearbeitet oder studiert habe, und die entsprechenden Zeiträume. Das sind personenbezogene Daten über mich, den Betreiber dieser Seite, die ich selbst als beruflichen Nachweis veröffentliche; nichts davon betrifft dich oder andere Besucher:innen. Die dort genannten Organisationsnamen (etwa Infineon Technologies, HTL Villach oder das BG/BRG Peraugymnasium) sind keine personenbezogenen Daten im Sinne der DSGVO, die natürliche Personen schützt, nicht Unternehmen oder Schulen — und es wird auch keine einzelne Person dort namentlich genannt. Meine Rechtsgrundlage für die Veröffentlichung meines eigenen Werdegangs ist mein berechtigtes Interesse als jemand, der Softwareentwicklungs-Dienstleistungen anbietet, meine Qualifikationen und Erfahrung zu zeigen (Art. 6 Abs. 1 lit. f DSGVO).',
+        'Die Karriere-Zeitleiste auf der Werdegang-Seite zeigt meinen eigenen beruflichen und schulischen Werdegang, die Organisationen, bei denen ich gearbeitet oder studiert habe, und die entsprechenden Zeiträume. Das sind personenbezogene Daten über mich, den Betreiber dieser Seite, die ich selbst als beruflichen Nachweis veröffentliche; nichts davon betrifft dich oder andere Besucher:innen. Die dort genannten Organisationsnamen (etwa Infineon Technologies, HTL Villach oder das BG/BRG Peraugymnasium) sind keine personenbezogenen Daten im Sinne der DSGVO, die natürliche Personen schützt, nicht Unternehmen oder Schulen, und es wird auch keine einzelne Person dort namentlich genannt. Meine Rechtsgrundlage für die Veröffentlichung meines eigenen Werdegangs ist mein berechtigtes Interesse als jemand, der Softwareentwicklungs-Dienstleistungen anbietet, meine Qualifikationen und Erfahrung zu zeigen (Art. 6 Abs. 1 lit. f DSGVO).',
 
     'privacy.sharing.title': 'Weitergabe an Dritte',
     'privacy.sharing.text':
-        'Ich gebe deine Daten an niemanden weiter. Die Einzigen, die sie überhaupt berühren, sind die oben genannten Auftragsverarbeiter, die sie brauchen, um die Seite online zu halten, sowie Behörden, denen ich gesetzlich Auskunft geben muss. Es gibt keinen Verkauf, keinen Tausch und keine Übermittlung zu Werbezwecken — mit den Daten, die ich habe, wäre das nicht einmal möglich.',
+        'Ich gebe deine Daten an niemanden weiter. Die Einzigen, die sie überhaupt berühren, sind die oben genannten Auftragsverarbeiter, die sie brauchen, um die Seite online zu halten, sowie Behörden, denen ich gesetzlich Auskunft geben muss. Es gibt keinen Verkauf, keinen Tausch und keine Übermittlung zu Werbezwecken, mit den Daten, die ich habe, wäre das nicht einmal möglich.',
 
     'privacy.security.title': 'Sicherheit',
     'privacy.security.text':
-        'Der Datenverkehr zu dieser Seite ist per TLS (HTTPS) verschlüsselt. Die Anwendung läuft als unprivilegierter Benutzer in einem Container, Geheimnisse liegen außerhalb des Quellcodes, und ich halte die Abhängigkeiten aktuell. Absolute Sicherheit kann bei einer Übertragung über das Internet niemand garantieren — aber je weniger Daten eine Seite hält, desto weniger kann verloren gehen. Genau deshalb hält diese hier so wenige.',
+        'Der Datenverkehr zu dieser Seite ist per TLS (HTTPS) verschlüsselt. Die Anwendung läuft als unprivilegierter Benutzer in einem Container, Geheimnisse liegen außerhalb des Quellcodes, und ich halte die Abhängigkeiten aktuell. Absolute Sicherheit kann bei einer Übertragung über das Internet niemand garantieren, aber je weniger Daten eine Seite hält, desto weniger kann verloren gehen. Genau deshalb hält diese hier so wenige.',
 
     'privacy.rights.title': 'Deine Rechte',
     'privacy.rights.text':
@@ -240,7 +240,7 @@ export default {
 
     'privacy.imprint.title': 'Impressum',
     'privacy.imprint.text':
-        'Angaben gemäß §5 ECG und §25 MedienG:\n\nPhillip Kofler\nSoftwareentwickler | Fullstack Developer\nOberrainer Straße 53b\n9586 Fürnitz, Kärnten, Österreich\n\nTätigkeitsbereich: Softwareentwicklung, Webentwicklung und digitale Lösungen — moderne Webanwendungen, REST-APIs, Dashboards und cloudbasierte Systeme.\n\nVerantwortlich für den Inhalt dieser Seite: Phillip Kofler. Die Inhalte erstelle ich sorgfältig, eine Gewähr für Richtigkeit, Vollständigkeit oder Aktualität übernehme ich jedoch nicht. Auf die Inhalte verlinkter externer Seiten habe ich keinen Einfluss und übernehme dafür keine Haftung. Alle Inhalte dieser Seite unterliegen dem Urheberrecht; eine Nutzung außerhalb der gesetzlichen Grenzen bedarf vorab meiner Zustimmung.',
+        'Angaben gemäß §5 ECG und §25 MedienG:\n\nPhillip Kofler\nSoftwareentwickler | Fullstack Developer\nOberrainer Straße 53b\n9586 Fürnitz, Kärnten, Österreich\n\nTätigkeitsbereich: Softwareentwicklung, Webentwicklung und digitale Lösungen, moderne Webanwendungen, REST-APIs, Dashboards und cloudbasierte Systeme.\n\nVerantwortlich für den Inhalt dieser Seite: Phillip Kofler. Die Inhalte erstelle ich sorgfältig, eine Gewähr für Richtigkeit, Vollständigkeit oder Aktualität übernehme ich jedoch nicht. Auf die Inhalte verlinkter externer Seiten habe ich keinen Einfluss und übernehme dafür keine Haftung. Alle Inhalte dieser Seite unterliegen dem Urheberrecht; eine Nutzung außerhalb der gesetzlichen Grenzen bedarf vorab meiner Zustimmung.',
 
     'secret.meta.title': 'Für Helmi (aka. die Liebe meines Lebens)',
     'secret.meta.description': 'Etwas Kleines, das niemand zufällig finden sollte.',
@@ -252,10 +252,10 @@ export default {
     'secret.gate.submit': 'Aufmachen',
     'secret.gate.error': 'Nicht ganz. Versuch es nochmal.',
     'secret.gate.offline': 'Server nicht erreichbar. Versuch es nochmal.',
-    'secret.gate.back': 'Lieber doch nicht — zurück zur Startseite',
+    'secret.gate.back': 'Lieber doch nicht, zurück zur Startseite',
     'secret.heading': 'Für Helmi (aka. die Liebe meines Lebens)',
     'secret.message':
-        'Manche Dinge kann man nicht bauen, egal, wie gut man darin wird. Man hat einmal Glück — und danach ist man jeden einzelnen Tag dankbar dafür. Du bist das Beste in meinem Leben: der Mensch, dem ich alles zuerst erzählen will, und der aus einem ganz gewöhnlichen Abend den Ort macht, an dem ich am liebsten bin. Danke, dass es dich gibt.',
+        'Manche Dinge kann man nicht bauen, egal, wie gut man darin wird. Man hat einmal Glück, und danach ist man jeden einzelnen Tag dankbar dafür. Du bist das Beste in meinem Leben: der Mensch, dem ich alles zuerst erzählen will, und der aus einem ganz gewöhnlichen Abend den Ort macht, an dem ich am liebsten bin. Danke, dass es dich gibt.',
     'secret.since': 'Zusammen seit 25.12.2025, 15:37:48',
     'secret.milestone.badge': 'Heute sind es {months} Monate',
     'secret.milestone.message':
