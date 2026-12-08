@@ -41,7 +41,7 @@ def containers(project, service):
 
 
 def load_of(names, stats):
-    loads, limit_mb = [], 0
+    mems, cpus, limit_mb = [], [], 0
     for n in names:
         if n not in stats:
             continue
@@ -49,8 +49,12 @@ def load_of(names, stats):
         info = json.loads(sh("docker", "inspect", n))[0]["HostConfig"]
         limit_mb = info["Memory"] // 1048576
         cores = info["NanoCpus"] / 1e9 if info["NanoCpus"] else 1.0
-        loads.append(max(mem_pct, cpu_pct / (cores * 100) * 100))
-    return (sum(loads) / len(loads) if loads else 0.0), limit_mb
+        mems.append(mem_pct)
+        cpus.append(cpu_pct / (cores * 100) * 100)
+    if not mems:
+        return 0.0, 0.0, 0.0, limit_mb
+    mem, cpu = sum(mems) / len(mems), sum(cpus) / len(cpus)
+    return max(mem, cpu), mem, cpu, limit_mb
 
 
 def main():
@@ -73,10 +77,11 @@ def main():
             continue
         names = containers(app["project"], service)
         n = len(names)
-        load, limit_mb = load_of(names, stats)
+        load, mem, cpu, limit_mb = load_of(names, stats)
         s = state.setdefault(app["name"], {"up": 0, "down": 0, "last_change": 0})
         s["up"] = s["up"] + 1 if load >= UP_AT else 0
-        projected = load * n / (n - 1) if n > 1 else 100.0
+        # Only CPU divides over fewer replicas; a replica's own memory stays where it is.
+        projected = max(mem, cpu * n / (n - 1)) if n > 1 else 100.0
         s["down"] = s["down"] + 1 if (n > 1 and projected < DOWN_AT) else 0
         target = n
         since = now - s["last_change"]
