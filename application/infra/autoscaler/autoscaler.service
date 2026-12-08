@@ -1,0 +1,9 @@
+[Unit]
+Description=Scale the stateless app containers by load
+After=docker.service
+
+[Service]
+Type=oneshot
+User=deploy
+StateDirectory=autoscaler
+ExecStart=/usr/bin/python3 /opt/autoscaler/autoscale.py

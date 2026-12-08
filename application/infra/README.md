@@ -1,0 +1,53 @@
+# Scaling and load testing the VPS
+
+The VPS has 8 GB of RAM and 4 vCPUs. The container limits already add up to about 12 GB, mostly the two model
+containers of Burrow (3 GB and 2.25 GB), so the headroom is shared and the scaler checks the host before it adds
+anything.
+
+## Measured 2026-12-08 (memory limit, memory used while idle)
+
+| Container | Limit | Used |
+| --- | --- | --- |
+| burrow | 512 MB | 53 MB |
+| burrow-db | 512 MB | 41 MB |
+| burrow-llm | 3072 MB | 2291 MB |
+| burrow-vision | 2304 MB | 1141 MB |
+| metrion-db | 512 MB | 188 MB |
+| metrion-ingest | 256 MB | 54 MB |
+| metrion-viewer | 384 MB | 35 MB |
+| netviz | 256 MB (was 128) | 98 MB |
+| nutrilens | 256 MB (was 128) | 49 MB |
+| nutrilens-db | 512 MB | 37 MB |
+| nutrilens-ai | 2048 MB | 62 MB |
+| portfolio web | 768 MB (was 512) | 264 MB |
+| portfolio azurite | 256 MB | 91 MB |
+| caddy | 128 MB | 53 MB |
+
+Under load the app containers run out of CPU long before memory: NutriLens reached 75% CPU at 22% memory, because
+each app container is capped at 0.3 to 0.5 of a core. So the scaler looks at the higher of the two.
+
+## Scale-out
+
+`autoscaler/autoscale.py` runs every 15 s (systemd timer). Load of a container is its memory or CPU use, whichever is
+higher, as a share of its own limit. At 60% or more for two checks in a row it adds a replica (maximum 3, portfolio 2,
+only while the host keeps 800 MB free beyond the replica's limit). When the load projected onto one replica fewer stays
+under 40% for ten checks it removes one. Caddy finds the replicas by DNS (`dynamic a` in the Caddyfile, refreshed every
+5 s, `least_conn`, failed dials retried for 3 s). The blue/green `deploy.sh` of each app flips the `reverse_proxy` line
+and the `name` line below it together.
+
+Scaled: netviz, nutrilens, portfolio web. Not scaled on purpose: Burrow (its sorter schedule, assistant queue and live
+events run inside one process, a second replica would run the scheduler twice), the databases and the model
+containers. Metrion's viewer is idle (9% memory) and is addressed by container name, so it stays at one.
+
+Result of the first run (NutriLens, 60 connections for 60 s): load 123%, a second replica after 30 s, throughput 29 to
+97 requests per second, median latency 1373 to 407 ms.
+
+## Stress test
+
+```sh
+node stress/stress.mjs https://example.org/path 10,30,60 12   # concurrency steps, seconds per step
+stress/watch.sh 'netviz' 46                                     # peak memory/CPU of matching containers
+```
+
+It stops climbing when more than 25% of a step fails. Metrion rate-limits one address to 300 requests a minute and
+answers 429 beyond that; that is the limit working, not a failure.

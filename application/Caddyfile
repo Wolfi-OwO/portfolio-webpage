@@ -235,19 +235,8 @@ HTML {args[3]}
     # better. `copy_response` is Caddy's documented way to say "write the
     # original backend response" for the branch that isn't a real HTML
     # navigation.
-    @edge_404 status 404
-    handle_response @edge_404 {
-        @html_nav {
-            header Accept *text/html*
-            not path /api/*
-        }
-        handle @html_nav {
-            import error_page "Not found" "This page doesn't exist" "The address you followed doesn't match anything here. Check the URL, or head back to the homepage." 404 "Back to homepage" "/"
-        }
-        handle {
-            copy_response
-        }
-    }
+    # 404 is deliberately NOT intercepted any more: every app now answers unknown URLs with its own
+    # not-found page in its own design (plus a real 404 status). A shared edge page made all four look alike.
 
     @edge_500 status 500
     handle_response @edge_500 {
@@ -262,6 +251,16 @@ HTML {args[3]}
             copy_response
         }
     }
+}
+
+# Dotfiles (/.env, /.git/config, /.htaccess ...) never belong on a website. The apps already answer 404 for
+# them; this makes the edge refuse before any upstream sees the request. /.well-known/ (security.txt, ACME) stays open.
+(no_dotfiles) {
+    @dotfiles {
+        path_regexp dotfiles ^/\.
+        not path /.well-known/*
+    }
+    respond @dotfiles 404
 }
 
 # Per-site access logging for the metrics collector (vps-metrics-collector,
@@ -340,11 +339,20 @@ woofi-developments.at, www.woofi-developments.at, status.woofi-developments.at {
     }
 
     import access_log
+    import no_dotfiles
     import error_pages
 
     # The Express container is reached name-only over the compose network;
     # no port on this host maps to :8080.
-    reverse_proxy web-blue:8080 {
+    reverse_proxy web-green:8080 {
+        dynamic a {
+            name web-green
+            port 8080
+            refresh 5s
+        }
+        lb_policy least_conn
+        lb_try_duration 3s
+        lb_try_interval 250ms
         import edge_upstream_errors
     }
 }
@@ -395,9 +403,21 @@ netviz.woofi-developments.at {
     }
 
     import access_log
+    import no_dotfiles
     import error_pages
 
-    reverse_proxy netviz-blue:8080 {
+    # Scale-out: every replica of the live slot answers to the service name, so Caddy looks the name up
+    # again every 5 s and spreads requests over all of them. The static name above stays as the fallback
+    # and is what netviz/deploy.sh flips; the `name` line below is flipped together with it.
+    reverse_proxy netviz-green:8080 {
+        dynamic a {
+            name netviz-green
+            port 8080
+            refresh 5s
+        }
+        lb_policy least_conn
+        lb_try_duration 3s
+        lb_try_interval 250ms
         import edge_upstream_errors
     }
 }
@@ -410,6 +430,7 @@ netviz.woofi-developments.at {
 # an explicit http:// block does not shadow the ACME HTTP-01 challenge handler.
 http://metrion-ingest.woofi-developments.at {
     import access_log
+    import no_dotfiles
     header Content-Type application/json
     respond `{"error":"HttpsRequired","message":"Plain HTTP is not accepted. Any API key sent over plain HTTP must be rotated.","statusCode":400}` 400
 }
@@ -441,8 +462,35 @@ metrion-ingest.woofi-developments.at {
     }
 
     import access_log
+    import no_dotfiles
 
     reverse_proxy metrion-ingest-1:8090
+}
+
+# metrion viewer (accounts, charts, status pages) — moved from Azure Container Apps to this VPS on 2026-11-08
+# (docs/adr/0009 in the metrion repo). Its container lives in the metrion compose stack next to the database and
+# ingest, reachable here by CONTAINER name over edge-net like ingest above. DNS: metrion.woofi-developments.at was a
+# CNAME to metrion-viewer.yellowmushroom-787641f4.westeurope.azurecontainerapps.io (TTL 3600, the rollback value); it is
+# now an A record for this VPS (TTL 1800), confirmed at both authoritative nameservers before this block was added, so
+# the Let us Encrypt HTTP-01 challenge can succeed on the first try. The viewer sends its own helmet headers (CSP
+# included); ">" replaces them rather than doubling them, as for ingest.
+metrion.woofi-developments.at {
+    encode zstd gzip
+
+    header {
+        >Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+        >X-Content-Type-Options "nosniff"
+        >Referrer-Policy "strict-origin-when-cross-origin"
+        >Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    }
+
+    import access_log
+    import no_dotfiles
+    import error_pages
+
+    reverse_proxy metrion-viewer-1:8080 {
+        import edge_upstream_errors
+    }
 }
 
 # nutrilens — migrated from Azure Container Apps (nutrilens-rg) to this VPS.
@@ -478,19 +526,30 @@ nutrilens.woofi-developments.at {
     # from any of three OAuth providers' own CDNs (GitHub, Google, Microsoft
     # Graph — see apps/frontend/src/pages/profile.tsx's isFromHost checks),
     # not one fixed host.
+    # The API sends its own helmet headers; ">" replaces them rather than doubling them, as for metrion. The CSP below
+    # is the intersection of the two policies that used to be sent together, which is what browsers enforced.
     header {
-        Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
-        X-Content-Type-Options "nosniff"
-        X-Frame-Options "DENY"
-        Referrer-Policy "strict-origin-when-cross-origin"
-        Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
-        Permissions-Policy "camera=(), microphone=(), geolocation=()"
+        >Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+        >X-Content-Type-Options "nosniff"
+        >X-Frame-Options "DENY"
+        >Referrer-Policy "strict-origin-when-cross-origin"
+        >Content-Security-Policy "default-src 'self'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: avatars.githubusercontent.com *.googleusercontent.com; font-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
+        >Permissions-Policy "camera=(), microphone=(), geolocation=()"
     }
 
     import access_log
+    import no_dotfiles
     import error_pages
 
-    reverse_proxy nutrilens-green:8080 {
+    reverse_proxy nutrilens-blue:8080 {
+        dynamic a {
+            name nutrilens-blue
+            port 8080
+            refresh 5s
+        }
+        lb_policy least_conn
+        lb_try_duration 3s
+        lb_try_interval 250ms
         import edge_upstream_errors
     }
 }
@@ -541,6 +600,39 @@ nutrilens.woofi-developments.at {
 # over loopback, never a real visitor, so there is no request to attribute
 # to a host for the collector and nothing here that isn't already covered
 # by the operational (global) logger.
+burrow.woofi-developments.at {
+    encode zstd gzip
+
+    # FR-017's cap is enforced by the API (MAX_UPLOAD_MB, default 200); this is the outer wall, a little above it, so
+    # the API's own 413 with a readable message wins for ordinary oversize files.
+    request_body {
+        max_size 220MB
+    }
+
+    header {
+        -Server
+        >Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    }
+
+    # Only the sign-in page and the legal pages may be indexed; share links, the API and every signed-in view stay out.
+    @private not path / /impressum /privacy /terms
+    header @private X-Robots-Tag "noindex, nofollow"
+
+
+    import access_log
+    import no_dotfiles
+    import error_pages
+
+    reverse_proxy burrow:8080 {
+        import edge_upstream_errors
+        # A large upload on a slow line must not be cut off mid-body.
+        transport http {
+            read_timeout 10m
+            write_timeout 10m
+        }
+    }
+}
+
 http://127.0.0.1:9444 {
     root * /etc/caddy/previews-registry
     @exists file {http.request.uri.query.domain}
@@ -556,7 +648,7 @@ http://127.0.0.1:9444 {
 # pr-12-a1b2c3.netviz.preview.woofi-developments.at, label.3 is "netviz"
 # and label.4 is "pr-12-a1b2c3" — verified with a throwaway Caddy
 # container before this went anywhere near production (2026-09-05).
-*.netviz.preview.woofi-developments.at, *.nutrilens.preview.woofi-developments.at {
+*.netviz.preview.woofi-developments.at, *.nutrilens.preview.woofi-developments.at, *.dsai.preview.woofi-developments.at {
     tls {
         on_demand
     }
@@ -575,10 +667,11 @@ http://127.0.0.1:9444 {
     # by re-running `caddy hash-password` and updating this line plus
     # /opt/previews/secrets/basic_auth_password.txt.
     basic_auth {
-        preview REPLACE_WITH_BCRYPT_HASH_FROM_VPS
+        preview $2a$14$DlDv7PXKkLEwORULstsriu7Vl.KXqGAzJw1AVKXa8R58SIbceSmU2
     }
 
     import access_log
+    import no_dotfiles
     import error_pages
 
     # Dials the Docker network alias registered by create.sh for whichever
@@ -588,6 +681,33 @@ http://127.0.0.1:9444 {
     # Port 8080 is the convention all three apps' images already use in
     # their own production compose files.
     reverse_proxy {http.request.host.labels.4}.{http.request.host.labels.3}:8080 {
+        import edge_upstream_errors
+    }
+}
+
+# DSAI webapp (Streamlit). Container lives in the /opt/dsai compose stack and
+# is reachable here because both stacks join the external `edge-net` network.
+# deploy.sh rewrites the dsai-blue/green name on the reverse_proxy line below,
+# so keep that line's shape exactly.
+#
+# No strict script-src CSP: Streamlit serves inline bootstrap scripts and talks
+# to itself over a websocket, so a 'self'-only policy would break the app.
+app.ml-visualizer.at {
+    encode zstd gzip
+
+    header {
+        X-Robots-Tag "noindex"
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        X-Content-Type-Options "nosniff"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    }
+
+    import access_log
+    import no_dotfiles
+    import error_pages
+
+    reverse_proxy dsai-blue:8080 {
         import edge_upstream_errors
     }
 }
