@@ -39,48 +39,55 @@ function pageIsDark() {
     return 0.299 * r + 0.587 * g + 0.114 * b < 128;
 }
 
-function ErrorLayout({ label, heading, body, status, is404 }) {
+function ErrorLayout({ heading, body, status, is404 }) {
     usePageMeta(heading);
     const { pathname } = useLocation();
 
     return (
-        <div className="flex h-screen w-screen flex-col items-center justify-center bg-[var(--bg)] px-6 text-center text-[var(--text)]">
-            {/* --down is the token the rest of the app reserves for a real
-                down/error state (see index.css) -- this page is exactly that,
-                so it earns the color instead of the neutral --accent. */}
-            {/* A question mark with a loose ball: the page asked for does not exist. */}
-            {is404 ? (
-                <div
-                    className="mb-6 w-56 overflow-hidden rounded-xl border border-[var(--line)]"
-                    style={{ background: pageIsDark() ? '#08090a' : '#ffffff' }}
-                >
-                    <Query
-                        theme={pageIsDark() ? 'dark' : 'light'}
-                        label="A question mark whose ball rolls after the pointer"
-                    />
+        <main className="flex min-h-screen w-full items-center bg-[var(--bg)] px-6 py-16 text-[var(--text)] sm:px-10">
+            <div className="mx-auto grid w-full max-w-5xl items-center gap-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-20">
+                <div className="order-2 text-left lg:order-1">
+                    {/* --down is the token the rest of the app reserves for a real down/error state (see
+                        index.css): the status is the one place this page earns it. */}
+                    <h1 className="text-balance text-4xl font-semibold tracking-tight sm:text-5xl">
+                        {heading}
+                    </h1>
+                    <p className="mt-4 max-w-md text-pretty text-lg leading-7 text-[var(--muted)]">
+                        {body}
+                    </p>
+                    {/* The request as a server log would print it: this site is a developer's, and the line
+                        says exactly what went wrong without another sentence of apology. It is also the
+                        only place the status code appears. */}
+                    <p className="mt-8 max-w-full overflow-hidden rounded-md border border-[var(--line)] bg-[var(--surface)] px-4 py-2 font-mono text-sm text-[var(--muted)] sm:inline-block">
+                        <span>GET </span>
+                        <span className="break-all text-[var(--text)]">{pathname}</span>
+                        <span className="ml-3 text-[var(--down)]">{status}</span>
+                    </p>
+                    <div className="mt-8">
+                        <NavLink
+                            to={'/'}
+                            className="inline-block rounded-md bg-[var(--text)] px-4 py-2.5 text-sm font-semibold text-[var(--bg)] transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]"
+                        >
+                            <FormattedMessage id="error.home" defaultMessage="Go back home" />
+                        </NavLink>
+                    </div>
                 </div>
-            ) : null}
-            <p className="font-mono text-base font-semibold text-[var(--down)]">{label}</p>
-            <h1 className="mt-4 text-balance text-7xl font-semibold tracking-tight">{heading}</h1>
-            <p className="mt-6 text-pretty text-xl font-medium leading-8 text-[var(--muted)]">
-                {body}
-            </p>
-            {/* The request as a server log would print it: this site is a developer's, and the line says
-                exactly what went wrong without another sentence of apology. */}
-            <p className="mt-8 max-w-full overflow-hidden rounded-md border border-[var(--line)] bg-[var(--surface)] px-4 py-2 font-mono text-sm text-[var(--muted)]">
-                <span>GET </span>
-                <span className="break-all text-[var(--text)]">{pathname}</span>
-                <span className="ml-3 text-[var(--down)]">{status}</span>
-            </p>
-            <div className="mt-8 flex items-center justify-center gap-x-6">
-                <NavLink
-                    to={'/'}
-                    className="rounded-md bg-[var(--text)] px-3.5 py-2.5 text-sm font-semibold text-[var(--bg)] transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]"
-                >
-                    <FormattedMessage id="error.home" defaultMessage="Go back home" />
-                </NavLink>
+                {/* A question mark with a loose ball: the page asked for does not exist. The figure draws its own
+                    ground and solids, so it needs a bordered plate: without one its black fill reads as
+                    stray blobs on the page colour. */}
+                {is404 ? (
+                    <div
+                        className="order-1 mx-auto w-56 overflow-hidden rounded-2xl border border-[var(--line)] lg:order-2 lg:w-full"
+                        style={{ background: pageIsDark() ? '#08090a' : '#ffffff' }}
+                    >
+                        <Query
+                            theme={pageIsDark() ? 'dark' : 'light'}
+                            label="A question mark whose ball rolls after the pointer"
+                        />
+                    </div>
+                ) : null}
             </div>
-        </div>
+        </main>
     );
 }
 
@@ -92,7 +99,6 @@ export default function ErrorPage() {
 
     return (
         <ErrorLayout
-            label={copy.label}
             heading={intl.formatMessage(copy.heading)}
             body={intl.formatMessage(copy.body)}
             status={is404 ? '404 Not Found' : '500 Internal Server Error'}
