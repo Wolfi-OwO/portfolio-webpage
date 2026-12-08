@@ -91,7 +91,7 @@ x-web: &web-base
   # docs/MIGRATION_CONTABO.md).
   mem_limit: 768m
   memswap_limit: 768m
-  cpus: 0.5
+  cpus: 1.0
   # /api/live, not /api/ready: this Docker-level HEALTHCHECK only ever gates
   # `restart:`/`docker ps` status, so it stays on liveness — the readiness
   # probe fails while Mongoose is reconnecting, and an Atlas blip should not
@@ -156,9 +156,12 @@ services:
     # BUDGET ALLOCATION, not a measurement — Caddy has never run on this VM.
     # A reverse proxy with no application heap; the certificate store lives on
     # disk, not in memory. If it ever approaches this, something is wrong.
-    mem_limit: 128m
-    memswap_limit: 128m
-    cpus: 0.25
+    # Measured, not a budget: at 300 virtual users it was OOM-killed at 512 MB (it reaches about 1.5 GB at 500) and
+    # every connection dropped with it. No cpus cap on purpose: a cap makes Go use fewer threads (1.5 cores gave
+    # GOMAXPROCS=1); the weight wins when the host is busy.
+    mem_limit: 2g
+    memswap_limit: 2g
+    cpu_shares: 4096
     # `0.0.0.0:` is not decoration and must not be dropped. The VPS runs
     # /etc/docker/daemon.json with `"ip": "127.0.0.1"`, because a published
     # port bypasses ufw entirely: a test container with `-p 0.0.0.0:9999:80`

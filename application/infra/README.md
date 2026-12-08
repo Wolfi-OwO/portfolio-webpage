@@ -58,3 +58,21 @@ stress/watch.sh 'netviz' 46                                     # peak memory/CP
 
 It stops climbing when more than 25% of a step fails. Metrion rate-limits one address to 300 requests a minute and
 answers 429 beyond that; that is the limit working, not a failure.
+
+## Mixed load test and what it found (2026-12-08, VPS 6 vCPU / 12 GB)
+
+`stress/mixed.mjs` sends a realistic mix of page loads with think time to all five apps at the same time
+(`node mixed.mjs 100,200,300,400,500 45`), `stress/sample.sh` prints host CPU, free memory and replica counts every
+5 s on the server. Result at 500 virtual users: 0 errors, 351 req/s, host CPU 55-85 %, p50 120-160 ms, p95 1.3-3.3 s.
+
+What broke on the way, in order, and the fix that is now in the compose files:
+
+- Caddy, the single door for every app, was the bottleneck twice. At 128 MB / 0.25 cpu it was starved at 50 users; at
+  512 MB the kernel OOM-killed it at 300 users and every connection dropped. It now has 2 GB and no `cpus` cap
+  (a cap of 1.5 gave `GOMAXPROCS=1`).
+- After a reboot both blue/green slots start again; the inactive one must be stopped or the scaler refuses to act.
+- Monitoring data must not depend on Caddy: the on-host collectors post to the ingest service on `127.0.0.1:8090`.
+- Metrion thresholds are absolute numbers tied to container limits, change a limit and change them too.
+- The load comes from one address, so Metrion's 300 requests per minute limit was only exercised with 8 users.
+
+Run it against production only with someone watching: it can take the sites down.

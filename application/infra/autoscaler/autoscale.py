@@ -17,13 +17,13 @@ STATE = "/var/lib/autoscaler/state.json"
 DRY = "--dry-run" in sys.argv
 
 APPS = [
-    {"name": "netviz", "dir": "/opt/netviz", "compose": "docker-compose.prod.yml", "project": "netviz", "prefix": "netviz", "max": 3},
-    {"name": "nutrilens", "dir": "/opt/nutrilens", "compose": "docker-compose.prod.yml", "project": "nutrilens", "prefix": "nutrilens", "max": 3},
+    {"name": "netviz", "dir": "/opt/netviz", "compose": "docker-compose.prod.yml", "project": "netviz", "prefix": "netviz", "max": 4},
+    {"name": "nutrilens", "dir": "/opt/nutrilens", "compose": "docker-compose.prod.yml", "project": "nutrilens", "prefix": "nutrilens", "max": 4},
     # No blue/green slots: the service is just called `burrow`. Its background work runs on one leader replica.
-    {"name": "burrow", "dir": "/opt/burrow", "compose": "docker-compose.prod.yml", "project": "burrow", "prefix": "burrow", "max": 2, "slots": False},
+    {"name": "burrow", "dir": "/opt/burrow", "compose": "docker-compose.prod.yml", "project": "burrow", "prefix": "burrow", "max": 3, "slots": False},
     # The viewer is addressed as `viewer` on edge-net (its compose service name), which resolves to every replica.
     {"name": "metrion-viewer", "dir": "/opt/metrion", "compose": "docker-compose.prod.yml", "project": "metrion", "prefix": "viewer", "max": 2, "slots": False},
-    {"name": "portfolio-web", "dir": "/opt/portfolio", "compose": "docker-compose.prod.yaml", "project": "portfolio", "prefix": "web", "max": 2},
+    {"name": "portfolio-web", "dir": "/opt/portfolio", "compose": "docker-compose.prod.yaml", "project": "portfolio", "prefix": "web", "max": 3},
 ]
 
 
