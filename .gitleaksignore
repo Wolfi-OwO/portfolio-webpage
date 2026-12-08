@@ -2,7 +2,7 @@
 # DevelopmentConnectionString in @azure/storage-blob. Targets the local
 # azurite container only; authenticates against nothing real.
 application/docker-compose.yaml:generic-api-key:97
-application/docker-compose.prod.yaml:generic-api-key:283
+application/docker-compose.prod.yaml:generic-api-key:286
 
 # Test fixture signed with the throwaway secret in
 # tests/helpers/env-setup.js:9. Verified: HMAC matches that literal only.
