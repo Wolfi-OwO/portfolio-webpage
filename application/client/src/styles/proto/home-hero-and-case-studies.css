@@ -301,3 +301,22 @@
     color: var(--muted);
     font-size: 0.75rem;
 }
+
+/* The demo clip sits directly under the hero so the live product is the first thing after the intro. */
+.pw .nv-demo-frame {
+    display: block;
+    max-width: 960px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+}
+.pw .nv-demo-frame video {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.pw .nv-demo-note {
+    margin: 12px 0 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+}
