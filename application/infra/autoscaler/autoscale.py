@@ -19,6 +19,10 @@ DRY = "--dry-run" in sys.argv
 APPS = [
     {"name": "netviz", "dir": "/opt/netviz", "compose": "docker-compose.prod.yml", "project": "netviz", "prefix": "netviz", "max": 3},
     {"name": "nutrilens", "dir": "/opt/nutrilens", "compose": "docker-compose.prod.yml", "project": "nutrilens", "prefix": "nutrilens", "max": 3},
+    # No blue/green slots: the service is just called `burrow`. Its background work runs on one leader replica.
+    {"name": "burrow", "dir": "/opt/burrow", "compose": "docker-compose.prod.yml", "project": "burrow", "prefix": "burrow", "max": 2, "slots": False},
+    # The viewer is addressed as `viewer` on edge-net (its compose service name), which resolves to every replica.
+    {"name": "metrion-viewer", "dir": "/opt/metrion", "compose": "docker-compose.prod.yml", "project": "metrion", "prefix": "viewer", "max": 2, "slots": False},
     {"name": "portfolio-web", "dir": "/opt/portfolio", "compose": "docker-compose.prod.yaml", "project": "portfolio", "prefix": "web", "max": 2},
 ]
 
@@ -67,12 +71,14 @@ def main():
             stats[p[0]] = (float(p[1].strip("%") or 0), float(p[2].strip("%") or 0))
     now = time.time()
     for app in APPS:
-        slot_file = os.path.join(app["dir"], "active_slot")
-        slot = open(slot_file).read().strip()
-        other = "blue" if slot == "green" else "green"
-        service = f"{app['prefix']}-{slot}"
+        if app.get("slots", True):
+            slot = open(os.path.join(app["dir"], "active_slot")).read().strip()
+            other = "blue" if slot == "green" else "green"
+            service = f"{app['prefix']}-{slot}"
+        else:
+            other, service = None, app["prefix"]
         # A deploy is running while both slots are up: leave the stack alone until it has flipped.
-        if containers(app["project"], f"{app['prefix']}-{other}"):
+        if other and containers(app["project"], f"{app['prefix']}-{other}"):
             print(f"{app['name']}: both slots running (deploy), skipped")
             continue
         names = containers(app["project"], service)

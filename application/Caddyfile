@@ -489,6 +489,14 @@ metrion.woofi-developments.at {
     import error_pages
 
     reverse_proxy metrion-viewer-1:8080 {
+        dynamic a {
+            name viewer
+            port 8080
+            refresh 5s
+        }
+        lb_policy least_conn
+        lb_try_duration 3s
+        lb_try_interval 250ms
         import edge_upstream_errors
     }
 }
@@ -624,6 +632,14 @@ burrow.woofi-developments.at {
     import error_pages
 
     reverse_proxy burrow:8080 {
+        dynamic a {
+            name burrow
+            port 8080
+            refresh 5s
+        }
+        lb_policy least_conn
+        lb_try_duration 3s
+        lb_try_interval 250ms
         import edge_upstream_errors
         # A large upload on a slow line must not be cut off mid-body.
         transport http {
