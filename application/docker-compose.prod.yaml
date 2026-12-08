@@ -89,8 +89,8 @@ x-web: &web-base
   # confirm /readyz, so budget one slot's worth at rest plus a brief
   # doubling during that window (see the VPS capacity notes in
   # docs/MIGRATION_CONTABO.md).
-  mem_limit: 512m
-  memswap_limit: 512m
+  mem_limit: 768m
+  memswap_limit: 768m
   cpus: 0.5
   # /api/live, not /api/ready: this Docker-level HEALTHCHECK only ever gates
   # `restart:`/`docker ps` status, so it stays on liveness — the readiness
