@@ -35,9 +35,16 @@ under 50% for eight checks it removes one. Caddy finds the replicas by DNS (`dyn
 5 s, `least_conn`, failed dials retried for 3 s). The blue/green `deploy.sh` of each app flips the `reverse_proxy` line
 and the `name` line below it together.
 
-Scaled: netviz, nutrilens, portfolio web. Not scaled on purpose: Burrow (its sorter schedule, assistant queue and live
-events run inside one process, a second replica would run the scheduler twice), the databases and the model
-containers. Metrion's viewer is idle (9% memory) and is addressed by container name, so it stays at one.
+Scaled: netviz, nutrilens, portfolio web (blue/green slots), burrow (up to 2) and the metrion viewer (up to 2).
+Not scaled on purpose: the databases and the two model containers of Burrow, and Metrion's ingest service.
+
+Burrow was rewritten to allow it. What used to live in one process now lives in PostgreSQL: the background jobs run
+on one leader replica (an advisory lock, another replica takes over when it goes away), live events travel between
+replicas with LISTEN/NOTIFY, the assistant queue is a set of lock slots counted over all replicas, and the per-account
+guards (one import, export, duplicate cleanup) and the progress of "Sort now" are in the database too. Rate limits stay
+per replica, so the effective limit is the configured one times the number of replicas.
+
+Burrow, 60 connections, one replica then two: 142 to 289 req/s, p50 306 to 188 ms, p95 1196 to 476 ms.
 
 Result of the first run (NutriLens, 60 connections for 60 s): load 123%, a second replica after 30 s, throughput 29 to
 97 requests per second, median latency 1373 to 407 ms.
