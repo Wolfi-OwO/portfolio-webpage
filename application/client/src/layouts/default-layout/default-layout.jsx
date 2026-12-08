@@ -430,6 +430,8 @@ export default function DefaultLayout() {
             <div
                 className={`fixed inset-0 z-50 md:hidden ${menuOpen ? '' : 'pointer-events-none'}`}
                 aria-hidden={!menuOpen}
+                // aria-hidden alone leaves the links tabbable while the menu is off screen; inert removes them from the tab order.
+                inert={!menuOpen}
             >
                 <div
                     onClick={() => setMenuOpen(false)}
