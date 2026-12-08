@@ -4,13 +4,13 @@
 Load of a container = the higher of its memory use and its CPU use, each as a share of the container's own limit
 (measured 2026-12-08: the apps hit their CPU cap long before their memory, so memory alone would never trigger).
 Load of an app = the mean over its replicas. At or above UP_AT for two checks in a row: one more replica.
-A projected load below DOWN_AT for ten checks in a row: one fewer. Caddy finds the replicas by DNS (dynamic upstreams).
+A projected load below DOWN_AT for eight checks in a row: one fewer. Caddy finds the replicas by DNS (dynamic upstreams).
 Burrow is deliberately not in the list: its scheduler, assistant queue and live events live inside one process.
 """
 import json, os, subprocess, sys, time
 
-UP_AT, DOWN_AT = 60.0, 40.0
-UP_CHECKS, DOWN_CHECKS = 2, 10
+UP_AT, DOWN_AT = 60.0, 50.0
+UP_CHECKS, DOWN_CHECKS = 2, 8
 UP_COOLDOWN, DOWN_COOLDOWN = 90, 300
 HOST_RESERVE_MB = 800
 STATE = "/var/lib/autoscaler/state.json"

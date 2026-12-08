@@ -31,7 +31,7 @@ each app container is capped at 0.3 to 0.5 of a core. So the scaler looks at the
 `autoscaler/autoscale.py` runs every 15 s (systemd timer). Load of a container is its memory or CPU use, whichever is
 higher, as a share of its own limit. At 60% or more for two checks in a row it adds a replica (maximum 3, portfolio 2,
 only while the host keeps 800 MB free beyond the replica's limit). When the load projected onto one replica fewer stays
-under 40% for ten checks it removes one. Caddy finds the replicas by DNS (`dynamic a` in the Caddyfile, refreshed every
+under 50% for eight checks it removes one. Caddy finds the replicas by DNS (`dynamic a` in the Caddyfile, refreshed every
 5 s, `least_conn`, failed dials retried for 3 s). The blue/green `deploy.sh` of each app flips the `reverse_proxy` line
 and the `name` line below it together.
 
