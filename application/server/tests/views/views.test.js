@@ -50,7 +50,7 @@ describe('views badge', function () {
             .buffer(true)
             .parse(asText);
         assert.match(res.body, /Profile views/);
-        assert.doesNotMatch(res.body, /<script>/);
+        assert.ok(!res.body.includes('<script'));
     });
 
     it('stops counting while the owner has paused it, and resumes on minutes=0', async function () {

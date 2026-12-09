@@ -29,3 +29,13 @@ export const adminWriteLimiter = rateLimit({
     legacyHeaders: false,
     message: message('Too many changes. Please try again in a minute.'),
 });
+
+// A README badge is loaded by GitHub's image proxy, so one address can stand for many readers. The ceiling is high on
+// purpose; it only stops one client from hammering the counter, and the owner route shares it.
+export const viewsLimiter = rateLimit({
+    windowMs: 60 * 1000,
+    limit: 600,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: message('Too many requests. Please try again in a minute.'),
+});
