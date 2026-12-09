@@ -223,13 +223,13 @@ export default function Homepage() {
                         <RunningNow />
                     </section>
 
-                    <section className="nv-demo">
-                        <h2 className="sec-label">
-                            <FormattedMessage
-                                id="homepage.demo.label"
-                                defaultMessage="Try it live"
-                            />
-                        </h2>
+                    <section
+                        className="nv-demo"
+                        aria-label={intl.formatMessage({
+                            id: 'homepage.demo.label',
+                            defaultMessage: 'Try it live',
+                        })}
+                    >
                         <a
                             className="nv-demo-frame"
                             href="https://netviz.woofi-developments.at"
