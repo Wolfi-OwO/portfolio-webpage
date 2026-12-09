@@ -240,7 +240,7 @@ export default function Homepage() {
                                 src="/shots/netviz-demo.mp4"
                                 poster="/shots/netviz-demo-poster.webp"
                                 width="1200"
-                                height="750"
+                                height="646"
                                 autoPlay
                                 muted
                                 loop
