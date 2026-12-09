@@ -34,6 +34,12 @@ describe('views badge', function () {
         assert.strictEqual(await countOf('burrow'), 2);
     });
 
+    it('shows the number without counting when peek=1', async function () {
+        await request(httpServer).get('/api/views/burrow.svg').expect(200);
+        await request(httpServer).get('/api/views/burrow.svg?peek=1').expect(200);
+        assert.strictEqual(await countOf('burrow'), 1);
+    });
+
     it('does not count HEAD requests', async function () {
         await request(httpServer).head('/api/views/burrow.svg').expect(200);
         assert.strictEqual(await countOf('burrow'), 0);

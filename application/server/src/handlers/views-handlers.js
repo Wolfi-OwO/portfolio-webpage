@@ -76,7 +76,10 @@ async function countView(req, res, next) {
         const owner = await ViewCounterModel.findOne({ key: OWNER_KEY }).lean();
         const paused = owner?.pausedUntil && owner.pausedUntil > new Date();
         // HEAD is how some tools check that the image exists; it is not a view.
-        const counts = req.method === 'GET' && !paused;
+        // `?peek=1` shows the number without adding to it: the profile README lists every
+        // project with its repo's count, and a profile visit is not a visit to the repo.
+        const peek = req.query.peek === '1';
+        const counts = req.method === 'GET' && !paused && !peek;
 
         const doc = counts
             ? await ViewCounterModel.findOneAndUpdate(
