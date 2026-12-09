@@ -114,6 +114,7 @@ x-web: &web-base
     - ADMIN_USER=${ADMIN_USER}
     - ADMIN_PASSWORD_HASH=${ADMIN_PASSWORD_HASH}
     - SECRET_EXPIRES_IN=${SECRET_EXPIRES_IN:-30m}
+    - VIEWS_OWNER_KEY=${VIEWS_OWNER_KEY:-}
     # Azure Blob the server proxies for the gift-receipt download. Same
     # variables as every other deploy — the storage is still Azure, because
     # the VM has no object store and the blob already sits there.
