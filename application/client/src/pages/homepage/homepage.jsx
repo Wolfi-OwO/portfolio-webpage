@@ -170,7 +170,7 @@ export default function Homepage() {
                                     <br />
                                     <FormattedMessage
                                         id="homepage.role"
-                                        defaultMessage="Informatics student and fullstack developer, Carinthia, Austria"
+                                        defaultMessage="Computer science graduate and fullstack developer, Carinthia, Austria"
                                     />
                                 </span>
                             </div>
@@ -184,7 +184,7 @@ export default function Homepage() {
                             <p className="lead">
                                 <FormattedMessage
                                     id="homepage.bio"
-                                    defaultMessage="I'm Phillip, an informatics student from Carinthia. I build and run full-stack products myself, from the code to the server, and the one to try first is NetViz, right below. I like it most where data and machine learning meet everyday software. Outside the code I climb and hike. More on <link>LinkedIn</link>."
+                                    defaultMessage="I'm Phillip from Carinthia, and this year I finished a computer science HTL. I build and run full-stack products myself, from the code to the server, and the one to try first is NetViz, right below. I like it most where data and machine learning meet everyday software. Outside the code I climb and hike. More on <link>LinkedIn</link>."
                                     values={{
                                         link: (chunks) => (
                                             <a

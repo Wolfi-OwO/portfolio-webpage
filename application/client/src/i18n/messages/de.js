@@ -79,9 +79,9 @@ export default {
     'footer.contact': 'Kontakt',
     'footer.rightsReserved': 'Alle Rechte vorbehalten.',
 
-    'homepage.role': 'Informatikstudent und Fullstack-Entwickler / Kärnten, Österreich',
+    'homepage.role': 'Fullstack-Entwickler, HTL Informatik abgeschlossen / Kärnten, Österreich',
     'homepage.bio':
-        'Ich bin Phillip, Informatikstudent aus Kärnten. Ich baue und betreibe Fullstack-Produkte selbst, vom Code bis zum Server, und das erste zum Ausprobieren ist NetViz, gleich darunter. Am liebsten arbeite ich dort, wo Daten und Machine Learning auf alltägliche Software treffen. Neben dem Code klettere und wandere ich. Mehr auf <link>LinkedIn</link>.',
+        'Ich bin Phillip aus Kärnten und habe dieses Jahr die HTL für Informatik abgeschlossen. Ich baue und betreibe Fullstack-Produkte selbst, vom Code bis zum Server, und das erste zum Ausprobieren ist NetViz, gleich darunter. Am liebsten arbeite ich dort, wo Daten und Machine Learning auf alltägliche Software treffen. Neben dem Code klettere und wandere ich. Mehr auf <link>LinkedIn</link>.',
     'homepage.technologies': 'Technologien, die ich nutze:',
 
     'availability.badge.openToWork': 'Offen für Arbeit',
