@@ -184,7 +184,7 @@ export default function Homepage() {
                             <p className="lead">
                                 <FormattedMessage
                                     id="homepage.bio"
-                                    defaultMessage="I'm Phillip from Carinthia, and this year I finished a computer science HTL. I build and run full-stack products myself, from the code to the server, and the one to try first is NetViz, right below. I like it most where data and machine learning meet everyday software. Outside the code I climb and hike. More on <link>LinkedIn</link>."
+                                    defaultMessage="I'm Phillip from Carinthia, and this year I finished a computer science HTL. I build and run full-stack products myself, from the code to the server, and the one to try first is NetViz. I like it most where data and machine learning meet everyday software. Outside the code I climb and hike. More on <link>LinkedIn</link>."
                                     values={{
                                         link: (chunks) => (
                                             <a
@@ -221,56 +221,6 @@ export default function Homepage() {
                             </div>
                         </div>
                         <RunningNow />
-                    </section>
-
-                    <section
-                        className="nv-demo"
-                        aria-label={intl.formatMessage({
-                            id: 'homepage.demo.label',
-                            defaultMessage: 'Try it live',
-                        })}
-                    >
-                        <a
-                            className="nv-demo-frame"
-                            href="https://netviz.woofi-developments.at"
-                            target="_blank"
-                            rel="noreferrer"
-                        >
-                            <video
-                                src="/shots/netviz-demo.mp4"
-                                poster="/shots/netviz-demo-poster.webp"
-                                width="1600"
-                                height="858"
-                                autoPlay
-                                muted
-                                loop
-                                playsInline
-                                preload="metadata"
-                                aria-label={intl.formatMessage({
-                                    id: 'homepage.demo.alt',
-                                    defaultMessage:
-                                        'A 40 second tour of NetViz: the network builder, live packet capture and the CIDR calculator',
-                                })}
-                            />
-                        </a>
-                        <p className="nv-demo-note">
-                            <FormattedMessage
-                                id="homepage.demo.note"
-                                defaultMessage="NetViz, a network designer and packet simulator that runs in the browser. No signup. <link>Open it</link>"
-                                values={{
-                                    link: (chunks) => (
-                                        <a
-                                            href="https://netviz.woofi-developments.at"
-                                            target="_blank"
-                                            rel="noreferrer"
-                                            className="acc"
-                                        >
-                                            {chunks}
-                                        </a>
-                                    ),
-                                }}
-                            />
-                        </p>
                     </section>
 
                     <section>

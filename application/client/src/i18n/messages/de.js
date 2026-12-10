@@ -81,7 +81,7 @@ export default {
 
     'homepage.role': 'Fullstack-Entwickler, HTL Informatik abgeschlossen / Kärnten, Österreich',
     'homepage.bio':
-        'Ich bin Phillip aus Kärnten und habe dieses Jahr die HTL für Informatik abgeschlossen. Ich baue und betreibe Fullstack-Produkte selbst, vom Code bis zum Server, und das erste zum Ausprobieren ist NetViz, gleich darunter. Am liebsten arbeite ich dort, wo Daten und Machine Learning auf alltägliche Software treffen. Neben dem Code klettere und wandere ich. Mehr auf <link>LinkedIn</link>.',
+        'Ich bin Phillip aus Kärnten und habe dieses Jahr die HTL für Informatik abgeschlossen. Ich baue und betreibe Fullstack-Produkte selbst, vom Code bis zum Server, und das erste zum Ausprobieren ist NetViz. Am liebsten arbeite ich dort, wo Daten und Machine Learning auf alltägliche Software treffen. Neben dem Code klettere und wandere ich. Mehr auf <link>LinkedIn</link>.',
     'homepage.technologies': 'Technologien, die ich nutze:',
 
     'availability.badge.openToWork': 'Offen für Arbeit',
@@ -283,11 +283,6 @@ export default {
     'secret.unit.seconds': 'Sekunden',
     // Public pages: titles, descriptions and copy for /de. Search results show these texts.
     'homepage.portraitAlt': '{name}, Porträt',
-    'homepage.demo.label': 'Gleich ausprobieren',
-    'homepage.demo.alt':
-        'Eine 40-Sekunden-Tour durch NetViz: Netzwerk-Builder, Live-Paketmitschnitt und CIDR-Rechner',
-    'homepage.demo.note':
-        'NetViz, ein Netzwerk-Designer und Paketsimulator im Browser. Ohne Anmeldung. <link>Öffnen</link>',
     'homepage.headline': 'Ich baue Software, die <em>tut, was sie verspricht.</em>',
     'homepage.cta.contact': 'Gespräch beginnen',
     'homepage.cta.work': 'Arbeiten ansehen',
