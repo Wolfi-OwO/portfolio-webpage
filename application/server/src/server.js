@@ -32,7 +32,6 @@ import { monitorsRouter } from './routes/monitors-route.js';
 import { statusRouter } from './routes/status-route.js';
 import { secretRouter } from './routes/secret-route.js';
 import { contactRouter } from './routes/contact-route.js';
-import { viewsRouter } from './routes/views-route.js';
 import { errorHandler, NotFound } from './middlewares/error-handlers.js';
 import { publicCache } from './middlewares/cache.js';
 import { staticFileLimiter } from './middlewares/static-file-limit.js';
@@ -204,7 +203,6 @@ app.use('/api/monitors/', monitorsRouter);
 app.use('/api/status/', statusRouter);
 app.use('/api/secret/', secretRouter);
 app.use('/api/contact/', contactRouter);
-app.use('/api/views/', viewsRouter);
 
 // The hypermedia discovery root: a client following links never has to know
 // any other /api/* path up front, only this one.
