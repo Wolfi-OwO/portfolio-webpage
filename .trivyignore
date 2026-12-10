@@ -1,0 +1,5 @@
+# Microsoft.AspNetCore.Mvc.NewtonsoftJson 10.0.0 ships inside Microsoft's own azure-functions/node base image, not in
+# our code, and the fixed version (10.0.16) is not in a published base image yet. The jobs container is a timer trigger
+# with no published port (docker-compose.prod.yaml: no `ports:` on `jobs`), so nothing can reach the vulnerable
+# component. It blocked every change to the repository, so it is ignored until 2027-01-10 and then comes back for review.
+CVE-2026-133292 exp:2027-01-10
