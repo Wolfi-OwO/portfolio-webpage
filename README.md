@@ -8,7 +8,7 @@ My personal developer portfolio: projects, skills, background, and a live status
 [![CI](https://github.com/Wolfi-OwO/portfolio-webpage/actions/workflows/ci.yml/badge.svg)](https://github.com/Wolfi-OwO/portfolio-webpage/actions/workflows/ci.yml)
 [![Container scan (Trivy)](https://github.com/Wolfi-OwO/portfolio-webpage/actions/workflows/container-scan.yml/badge.svg)](https://github.com/Wolfi-OwO/portfolio-webpage/actions/workflows/container-scan.yml)
 [![Release](https://img.shields.io/github/v/release/Wolfi-OwO/portfolio-webpage?label=release&color=blue)](https://github.com/Wolfi-OwO/portfolio-webpage/releases/latest)
-[![Secret Detection](https://github.com/Wolfi-OwO/portfolio-webpage/actions/workflows/secret-detection.yml/badge.svg)](https://github.com/Wolfi-OwO/portfolio-webpage/actions/workflows/secret-detection.yml)
+[![Security](https://github.com/Wolfi-OwO/portfolio-webpage/actions/workflows/security.yml/badge.svg)](https://github.com/Wolfi-OwO/portfolio-webpage/actions/workflows/security.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 ![Repo visitors](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Wolfi-OwO/Wolfi-OwO/main/traffic/badges/portfolio-webpage.json)
 
