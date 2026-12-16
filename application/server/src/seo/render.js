@@ -1,4 +1,5 @@
 import { CASE_STUDIES, INDEX_COPY, studyBySlug } from './case-studies.js';
+import { SEGMENT_COPY, segmentBySlug } from './segments.js';
 import { SITE_NAME, ORIGIN, PUBLIC_ROUTES, META, COPY } from './pages.js';
 
 // Pure functions, no database and no files: they turn a template, a route and some records into the HTML
@@ -117,7 +118,25 @@ function renderCaseStudy(route, locale) {
     );
 }
 
+function renderSegment(route, locale) {
+    const segment = segmentBySlug(route.replace('/for/', ''));
+    if (!segment) return '';
+    const text = segment[locale];
+    const copy = SEGMENT_COPY[locale];
+    return (
+        `<h1>${esc(text.h1)}</h1><p>${esc(text.lead)}</p>` +
+        `<h2>${esc(copy.problems)}</h2>` +
+        text.problems.map((d) => `<h3>${esc(d.title)}</h3><p>${esc(d.body)}</p>`).join('') +
+        `<h2>${esc(copy.offer)}</h2>` +
+        text.offer.map((d) => `<h3>${esc(d.title)}</h3><p>${esc(d.body)}</p>`).join('') +
+        `<h2>${esc(copy.process)}</h2><ol>` +
+        copy.steps.map(([a, b]) => `<li><b>${esc(a)}</b> ${esc(b)}</li>`).join('') +
+        '</ol>'
+    );
+}
+
 function renderBody(route, locale, data) {
+    if (route.startsWith('/for/')) return renderSegment(route, locale);
     if (route === '/case-studies' || route.startsWith('/case-studies/'))
         return renderCaseStudy(route, locale);
     const { services = [], projects = [], career = [], techNames = {} } = data;

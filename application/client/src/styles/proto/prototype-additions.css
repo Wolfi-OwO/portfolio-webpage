@@ -155,3 +155,45 @@
     max-width: 62ch;
     margin: 32px 0 0;
 }
+
+/* Landing pages per kind of customer: link list on /services and the offer list on /for/:slug. */
+.pw .svc-segments {
+    margin-top: 40px;
+}
+.pw .svc-segments h2 {
+    font-size: 1.25rem;
+    margin: 0 0 16px;
+}
+.pw .svc-segments ul,
+.pw .svc-offer {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+}
+.pw .svc-segments a {
+    display: grid;
+    gap: 4px;
+    padding: 16px 18px;
+    border: 1px solid var(--line, currentColor);
+    border-radius: 10px;
+    text-decoration: none;
+    color: inherit;
+}
+.pw .svc-segments a:hover {
+    border-color: var(--accent, currentColor);
+}
+.pw .svc-segments a span {
+    font-size: 0.9rem;
+    opacity: 0.75;
+}
+.pw .svc-offer h3 {
+    font-size: 1.05rem;
+    margin: 0 0 4px;
+}
+@media (min-width: 900px) {
+    .pw .svc-segments ul {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
