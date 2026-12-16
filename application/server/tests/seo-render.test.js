@@ -9,6 +9,7 @@ import {
     renderBody,
     jsonLdScript,
     localize,
+    urlFor,
 } from '../src/seo/render.js';
 import { PUBLIC_ROUTES, META } from '../src/seo/pages.js';
 
@@ -88,7 +89,10 @@ describe('applyToTemplate', function () {
             snapshot: '<h1>Hi</h1>',
         });
         assert.strictEqual((html.match(/<h1>Hi<\/h1>/g) ?? []).length, 1);
-        assert.match(html, /<div id="root"><div data-prerender[^>]*><h1>Hi<\/h1><\/div><\/div>/);
+        assert.match(
+            html,
+            /<div id="root"><div data-prerender[^>]*><nav>.*<\/nav><h1>Hi<\/h1><\/div><\/div>/,
+        );
     });
 });
 
@@ -167,5 +171,20 @@ describe('case studies', function () {
     it('list all three on the index', function () {
         const html = renderBody('/case-studies', 'en', {});
         for (const name of ['Burrow', 'NetViz', 'Metrion']) assert.ok(html.includes(name));
+    });
+});
+
+describe('prerendered navigation', function () {
+    it('holds a real link to every public page in the first response', function () {
+        const html = applyToTemplate(
+            '<html lang="en"><head></head><body><div id="root"></div></body></html>',
+            {
+                route: '/',
+                locale: 'en',
+            },
+        );
+        for (const route of PUBLIC_ROUTES) {
+            assert.ok(html.includes(`<a href="${urlFor(route, 'en')}">`), route);
+        }
     });
 });

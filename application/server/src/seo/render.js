@@ -214,9 +214,12 @@ function applyToTemplate(template, { route, locale, snapshot = '', extraHead = '
     // readers that never run the app (crawlers, screen readers before it starts) and gone once it mounts.
     const hidden =
         'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%)';
+    // The app's own navigation is built from client state, so the first response held no <a href> at all and
+    // Search Console reported "no referring page" for pages only the sitemap listed. Real links to every public page.
+    const nav = `<nav>${PUBLIC_ROUTES.map((r) => `<a href="${urlFor(r, locale)}">${esc(pageMeta(r, locale).title.replace(` - ${SITE_NAME}`, ''))}</a>`).join(' ')}</nav>`;
     return html.replace(
         '<div id="root"></div>',
-        () => `<div id="root"><div data-prerender style="${hidden}">${snapshot}</div></div>`,
+        () => `<div id="root"><div data-prerender style="${hidden}">${nav}${snapshot}</div></div>`,
     );
 }
 
