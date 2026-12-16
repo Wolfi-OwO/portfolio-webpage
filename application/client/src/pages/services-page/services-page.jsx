@@ -5,6 +5,7 @@ import { useApiList } from '../../hooks/useApiList.js';
 import { localizeAll } from '../../i18n/localize.js';
 import { isAdmin } from '../../utils/auth.js';
 import { Icon } from '../../components/design-bits.jsx';
+import { SEGMENTS, SEGMENT_COPY } from '../../../../server/src/seo/segments.js';
 import ServicesAdminPage from './services-admin-page.jsx';
 
 const ICON = {
@@ -108,6 +109,19 @@ function ServicesView() {
                         </article>
                     ))}
                 </div>
+                <section className="svc-segments" aria-labelledby="svc-segments-h">
+                    <h2 id="svc-segments-h">{SEGMENT_COPY[intl.locale].pick}</h2>
+                    <ul>
+                        {SEGMENTS.map((s) => (
+                            <li key={s.slug}>
+                                <Link to={`/for/${s.slug}`}>
+                                    <b>{s[intl.locale].name}</b>
+                                    <span>{s[intl.locale].h1}</span>
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
                 <p className="muted svc-note">
                     <FormattedMessage
                         id="services.page.note"

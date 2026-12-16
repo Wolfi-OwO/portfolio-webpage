@@ -5,6 +5,7 @@
 // server image carries only the built client, not its sources. Change a title in both places.
 
 import { CASE_STUDIES, CASE_STUDY_ROUTES } from './case-studies.js';
+import { SEGMENTS, SEGMENT_ROUTES } from './segments.js';
 
 const SITE_NAME = 'Woofi Developments';
 const ORIGIN = 'https://www.woofi-developments.at';
@@ -20,6 +21,7 @@ const PUBLIC_ROUTES = [
     '/impressum',
     '/case-studies',
     ...CASE_STUDY_ROUTES,
+    ...SEGMENT_ROUTES,
 ];
 
 const META = {
@@ -30,7 +32,7 @@ const META = {
                 'Woofi Developments builds modern web applications with React, Node.js, and cloud technologies - fullstack software development based in Carinthia, Austria.',
         },
         de: {
-            title: 'Webentwickler in Kärnten: Websites und Web-Apps',
+            title: 'Webentwickler Kärnten: Websites und Web-Apps',
             description:
                 'Woofi Developments entwickelt Websites, Webanwendungen und Android-Apps mit React, Node.js und Cloud-Technologien. Freelance-Webentwicklung aus Villach, Kärnten.',
         },
@@ -64,7 +66,7 @@ const META = {
                 'What Wolfi builds: websites, web applications, Android apps and desktop software, with plain prices.',
         },
         de: {
-            title: 'Website erstellen lassen: Leistungen und Preise',
+            title: 'Website erstellen lassen: Leistungen, Preise',
             description:
                 'Websites, Webanwendungen, Android- und Desktop-Apps vom Freelancer in Villach. Mit klaren Preisen und ohne Baukasten-Ballast.',
         },
@@ -120,8 +122,15 @@ META['/case-studies'] = {
 };
 for (const study of CASE_STUDIES) {
     META[`/case-studies/${study.slug}`] = {
-        en: { title: `${study.name} Case Study: ${study.en.kind}`, description: study.en.summary },
-        de: { title: `${study.name} Fallstudie: ${study.de.kind}`, description: study.de.summary },
+        en: { title: `${study.name} Case Study`, description: study.en.summary },
+        de: { title: `${study.name} Fallstudie`, description: study.de.summary },
+    };
+}
+
+for (const s of SEGMENTS) {
+    META[`/for/${s.slug}`] = {
+        en: { title: s.en.title, description: s.en.description },
+        de: { title: s.de.title, description: s.de.description },
     };
 }
 
