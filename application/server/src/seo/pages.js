@@ -5,6 +5,7 @@
 // server image carries only the built client, not its sources. Change a title in both places.
 
 import { CASE_STUDIES, CASE_STUDY_ROUTES } from './case-studies.js';
+import { SEGMENTS, SEGMENT_ROUTES } from './segments.js';
 
 const SITE_NAME = 'Woofi Developments';
 const ORIGIN = 'https://www.woofi-developments.at';
@@ -20,6 +21,7 @@ const PUBLIC_ROUTES = [
     '/impressum',
     '/case-studies',
     ...CASE_STUDY_ROUTES,
+    ...SEGMENT_ROUTES,
 ];
 
 const META = {
@@ -122,6 +124,13 @@ for (const study of CASE_STUDIES) {
     META[`/case-studies/${study.slug}`] = {
         en: { title: `${study.name} Case Study`, description: study.en.summary },
         de: { title: `${study.name} Fallstudie`, description: study.de.summary },
+    };
+}
+
+for (const s of SEGMENTS) {
+    META[`/for/${s.slug}`] = {
+        en: { title: s.en.title, description: s.en.description },
+        de: { title: s.de.title, description: s.de.description },
     };
 }
 

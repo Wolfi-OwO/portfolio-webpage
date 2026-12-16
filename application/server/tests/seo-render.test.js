@@ -170,6 +170,52 @@ describe('case studies', function () {
     });
 });
 
+describe('customer landing pages', function () {
+    const slugs = ['local-business', 'online-shops', 'startups'];
+
+    it('are public pages in both languages with their own titles and descriptions', function () {
+        for (const slug of slugs) {
+            const route = `/for/${slug}`;
+            assert.ok(PUBLIC_ROUTES.includes(route));
+            assert.deepStrictEqual(parsePublicPath(`/de${route}`), { locale: 'de', route });
+            assert.notStrictEqual(META[route].en.title, META[route].de.title);
+            assert.ok(META[route].en.description.length > 80);
+        }
+    });
+
+    it('write the heading, problems, offer and steps into the page text', function () {
+        for (const slug of slugs) {
+            for (const lang of ['en', 'de']) {
+                const html = renderBody(`/for/${slug}`, lang, {});
+                assert.strictEqual((html.match(/<h1>/g) ?? []).length, 1, `${slug} ${lang}`);
+                assert.strictEqual((html.match(/<h3>/g) ?? []).length, 6, `${slug} ${lang}`);
+                assert.strictEqual((html.match(/<li><b>/g) ?? []).length, 4, `${slug} ${lang}`);
+            }
+        }
+        assert.strictEqual(renderBody('/for/nothing', 'en', {}), '');
+    });
+
+    it('are listed in the sitemap in both languages', function () {
+        const sitemap = readFileSync(
+            path.join(
+                path.dirname(fileURLToPath(import.meta.url)),
+                '..',
+                '..',
+                'client',
+                'public',
+                'sitemap.xml',
+            ),
+            'utf8',
+        );
+        for (const slug of slugs) {
+            assert.ok(sitemap.includes(`<loc>https://www.woofi-developments.at/for/${slug}</loc>`));
+            assert.ok(
+                sitemap.includes(`<loc>https://www.woofi-developments.at/de/for/${slug}</loc>`),
+            );
+        }
+    });
+});
+
 // A result line shows about 60 characters; the site name is appended, so a longer base gets cut mid-word.
 describe('page titles', function () {
     it('fit a result line with the site name appended', function () {
