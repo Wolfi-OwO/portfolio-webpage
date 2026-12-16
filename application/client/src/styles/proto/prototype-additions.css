@@ -197,3 +197,8 @@
         grid-template-columns: repeat(3, 1fr);
     }
 }
+
+/* The kicker was 11.5px, under the 12px floor the viewport matrix enforces; it is used above every case study and landing page heading. */
+.pw .kicker {
+    font-size: 0.75rem;
+}

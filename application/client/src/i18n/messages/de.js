@@ -8,6 +8,8 @@ export default {
     'nav.career': 'Werdegang',
     'nav.services': 'Leistungen',
     'nav.caseStudies': 'Fallstudien',
+    'nav.menu': 'Menü',
+    'nav.menuClose': 'Menü schließen',
     'attachments.title': 'Anhänge',
     'attachments.none': 'Noch keine Dateien. Besucher können öffnen, was du hier hinzufügst.',
     'attachments.remove': '{name} entfernen',
