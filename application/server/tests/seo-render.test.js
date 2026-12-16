@@ -56,7 +56,7 @@ describe('applyToTemplate', function () {
         assert.match(html, /<html lang="de"/);
         assert.match(
             html,
-            /<title>Website erstellen lassen: Leistungen und Preise - Woofi Developments<\/title>/,
+            /<title>Website erstellen lassen: Leistungen, Preise - Woofi Developments<\/title>/,
         );
         assert.match(
             html,
@@ -167,5 +167,16 @@ describe('case studies', function () {
     it('list all three on the index', function () {
         const html = renderBody('/case-studies', 'en', {});
         for (const name of ['Burrow', 'NetViz', 'Metrion']) assert.ok(html.includes(name));
+    });
+});
+
+// A result line shows about 60 characters; the site name is appended, so a longer base gets cut mid-word.
+describe('page titles', function () {
+    it('fit a result line with the site name appended', function () {
+        for (const [route, langs] of Object.entries(META)) {
+            for (const [lang, page] of Object.entries(langs)) {
+                assert.ok(`${page.title} - Woofi Developments`.length <= 65, `${route} ${lang}`);
+            }
+        }
     });
 });
