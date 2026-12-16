@@ -9,6 +9,7 @@ import {
     renderBody,
     jsonLdScript,
     localize,
+    urlFor,
 } from '../src/seo/render.js';
 import { PUBLIC_ROUTES, META } from '../src/seo/pages.js';
 
@@ -88,7 +89,10 @@ describe('applyToTemplate', function () {
             snapshot: '<h1>Hi</h1>',
         });
         assert.strictEqual((html.match(/<h1>Hi<\/h1>/g) ?? []).length, 1);
-        assert.match(html, /<div id="root"><div data-prerender[^>]*><h1>Hi<\/h1><\/div><\/div>/);
+        assert.match(
+            html,
+            /<div id="root"><div data-prerender[^>]*><nav>.*<\/nav><h1>Hi<\/h1><\/div><\/div>/,
+        );
     });
 });
 
@@ -223,6 +227,21 @@ describe('page titles', function () {
             for (const [lang, page] of Object.entries(langs)) {
                 assert.ok(`${page.title} - Woofi Developments`.length <= 65, `${route} ${lang}`);
             }
+        }
+    });
+});
+
+describe('prerendered navigation', function () {
+    it('holds a real link to every public page in the first response', function () {
+        const html = applyToTemplate(
+            '<html lang="en"><head></head><body><div id="root"></div></body></html>',
+            {
+                route: '/',
+                locale: 'en',
+            },
+        );
+        for (const route of PUBLIC_ROUTES) {
+            assert.ok(html.includes(`<a href="${urlFor(route, 'en')}">`), route);
         }
     });
 });
