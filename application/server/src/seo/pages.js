@@ -27,12 +27,12 @@ const PUBLIC_ROUTES = [
 const META = {
     '/': {
         en: {
-            title: 'Fullstack Web Development',
+            title: 'Web Development from Villach, Austria',
             description:
                 'Woofi Developments builds modern web applications with React, Node.js, and cloud technologies - fullstack software development based in Carinthia, Austria.',
         },
         de: {
-            title: 'Webentwickler Kärnten: Websites und Web-Apps',
+            title: 'Webentwicklung aus Villach, Kärnten',
             description:
                 'Woofi Developments entwickelt Websites, Webanwendungen und Android-Apps mit React, Node.js und Cloud-Technologien. Freelance-Webentwicklung aus Villach, Kärnten.',
         },

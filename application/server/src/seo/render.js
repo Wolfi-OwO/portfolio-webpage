@@ -30,7 +30,12 @@ const localize = (item, locale) =>
 
 function pageMeta(route, locale) {
     const { title, description } = META[route][locale];
-    return { title: `${title} - ${SITE_NAME}`, description };
+    // The home page leads with the brand: a search for the bare name should read as this business, and "WOOFi" alone
+    // is also a crypto exchange. Inner pages keep the brand last so their own topic leads the result line.
+    return {
+        title: route === '/' ? `${SITE_NAME}: ${title}` : `${title} - ${SITE_NAME}`,
+        description,
+    };
 }
 
 // JSON-LD sits inside a <script>, so a "<" in the data must not be able to close it.
@@ -41,8 +46,12 @@ function businessJsonLd(services, locale) {
     const data = {
         '@context': 'https://schema.org',
         '@type': 'ProfessionalService',
+        '@id': `${ORIGIN}/#business`,
         name: SITE_NAME,
+        alternateName: ['Woofi-Developments', 'woofi-developments.at'],
         url: ORIGIN,
+        // The same entity on the other places it lives, so a search engine joins them into one brand.
+        sameAs: ['https://github.com/Wolfi-OwO', 'https://dev.to/wolfiowo'],
         inLanguage: locale,
         address: {
             '@type': 'PostalAddress',
@@ -235,7 +244,7 @@ function applyToTemplate(template, { route, locale, snapshot = '', extraHead = '
         'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%)';
     // The app's own navigation is built from client state, so the first response held no <a href> at all and
     // Search Console reported "no referring page" for pages only the sitemap listed. Real links to every public page.
-    const nav = `<nav>${PUBLIC_ROUTES.map((r) => `<a href="${urlFor(r, locale)}">${esc(pageMeta(r, locale).title.replace(` - ${SITE_NAME}`, ''))}</a>`).join(' ')}</nav>`;
+    const nav = `<nav>${PUBLIC_ROUTES.map((r) => `<a href="${urlFor(r, locale)}">${esc(META[r][locale].title)}</a>`).join(' ')}</nav>`;
     return html.replace(
         '<div id="root"></div>',
         () => `<div id="root"><div data-prerender style="${hidden}">${nav}${snapshot}</div></div>`,

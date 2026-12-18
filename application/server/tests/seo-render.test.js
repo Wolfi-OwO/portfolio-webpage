@@ -9,6 +9,8 @@ import {
     renderBody,
     jsonLdScript,
     localize,
+    pageMeta,
+    businessJsonLd,
     urlFor,
 } from '../src/seo/render.js';
 import { PUBLIC_ROUTES, META } from '../src/seo/pages.js';
@@ -243,5 +245,23 @@ describe('prerendered navigation', function () {
         for (const route of PUBLIC_ROUTES) {
             assert.ok(html.includes(`<a href="${urlFor(route, 'en')}">`), route);
         }
+    });
+});
+
+describe('brand search', function () {
+    it('leads the home title with the brand in both languages and keeps the brand last elsewhere', function () {
+        assert.match(pageMeta('/', 'en').title, /^Woofi Developments: /);
+        assert.match(pageMeta('/', 'de').title, /^Woofi Developments: /);
+        assert.match(pageMeta('/services', 'en').title, / - Woofi Developments$/);
+    });
+
+    it('describes the business as one entity linked to its other profiles', function () {
+        const data = businessJsonLd([], 'en');
+        assert.strictEqual(data['@id'], 'https://www.woofi-developments.at/#business');
+        assert.deepStrictEqual(data.sameAs, [
+            'https://github.com/Wolfi-OwO',
+            'https://dev.to/wolfiowo',
+        ]);
+        assert.deepStrictEqual(data.alternateName, ['Woofi-Developments', 'woofi-developments.at']);
     });
 });
