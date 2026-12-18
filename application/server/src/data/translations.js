@@ -34,7 +34,7 @@ const SERVICES = [
                 'REST API with Node.js and Express',
                 'Database (MongoDB or PostgreSQL)',
                 'User accounts and authentication',
-                'Operation in containers on Azure',
+                'Operation in containers on a VPS',
             ],
             duration: '3–8 weeks',
         },
