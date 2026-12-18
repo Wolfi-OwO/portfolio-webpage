@@ -12,6 +12,10 @@ My personal developer portfolio: projects, skills, background, and a live status
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 ![Repo visitors](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Wolfi-OwO/Wolfi-OwO/main/traffic/badges/portfolio-webpage.json)
 
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+[![Open issues](https://img.shields.io/github/issues/Wolfi-OwO/portfolio-webpage)](https://github.com/Wolfi-OwO/portfolio-webpage/issues)
+[![Last commit](https://img.shields.io/github/last-commit/Wolfi-OwO/portfolio-webpage)](https://github.com/Wolfi-OwO/portfolio-webpage/commits/main)
+
 Live at [woofi-developments.at](https://woofi-developments.at) — status at [status.woofi-developments.at](https://status.woofi-developments.at)
 
 ![React](https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=black)
