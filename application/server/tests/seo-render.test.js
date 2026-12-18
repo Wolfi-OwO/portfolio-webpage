@@ -258,7 +258,10 @@ describe('brand search', function () {
     it('describes the business as one entity linked to its other profiles', function () {
         const data = businessJsonLd([], 'en');
         assert.strictEqual(data['@id'], 'https://www.woofi-developments.at/#business');
-        assert.ok(data.sameAs.includes('https://github.com/Wolfi-OwO'));
-        assert.ok(data.alternateName.includes('Woofi-Developments'));
+        assert.deepStrictEqual(data.sameAs, [
+            'https://github.com/Wolfi-OwO',
+            'https://dev.to/wolfiowo',
+        ]);
+        assert.deepStrictEqual(data.alternateName, ['Woofi-Developments', 'woofi-developments.at']);
     });
 });
