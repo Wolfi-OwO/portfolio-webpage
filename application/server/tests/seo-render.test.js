@@ -9,6 +9,8 @@ import {
     renderBody,
     jsonLdScript,
     localize,
+    pageMeta,
+    businessJsonLd,
     urlFor,
 } from '../src/seo/render.js';
 import { PUBLIC_ROUTES, META } from '../src/seo/pages.js';
@@ -91,7 +93,7 @@ describe('applyToTemplate', function () {
         assert.strictEqual((html.match(/<h1>Hi<\/h1>/g) ?? []).length, 1);
         assert.match(
             html,
-            /<div id="root"><div data-prerender[^>]*><nav>.*<\/nav><h1>Hi<\/h1><\/div><\/div>/,
+            /<div id="root"><div data-prerender[^>]*><nav>.*<\/nav><main><h1>Hi<\/h1><\/main><\/div><\/div>/,
         );
     });
 });
@@ -116,8 +118,8 @@ describe('renderBody', function () {
         const en = renderBody('/services', 'en', { services });
         assert.match(en, /starting at €600/);
     });
-    it('has no body for pages whose text lives only in the app', function () {
-        assert.strictEqual(renderBody('/impressum', 'de', {}), '');
+    it('gives pages whose text lives only in the app a heading and one line', function () {
+        assert.match(renderBody('/impressum', 'de', {}), /^<h1>Impressum<\/h1><p>Angaben gemäß/);
     });
     it('features three projects on the home page', function () {
         const projects = ['Metrion', 'NetViz', 'Nutrilens', 'Burrow'].map((title) => ({
@@ -243,5 +245,23 @@ describe('prerendered navigation', function () {
         for (const route of PUBLIC_ROUTES) {
             assert.ok(html.includes(`<a href="${urlFor(route, 'en')}">`), route);
         }
+    });
+});
+
+describe('brand search', function () {
+    it('leads the home title with the brand in both languages and keeps the brand last elsewhere', function () {
+        assert.match(pageMeta('/', 'en').title, /^Woofi Developments: /);
+        assert.match(pageMeta('/', 'de').title, /^Woofi Developments: /);
+        assert.match(pageMeta('/services', 'en').title, / - Woofi Developments$/);
+    });
+
+    it('describes the business as one entity linked to its other profiles', function () {
+        const data = businessJsonLd([], 'en');
+        assert.strictEqual(data['@id'], 'https://www.woofi-developments.at/#business');
+        assert.deepStrictEqual(data.sameAs, [
+            'https://github.com/Wolfi-OwO',
+            'https://dev.to/wolfiowo',
+        ]);
+        assert.deepStrictEqual(data.alternateName, ['Woofi-Developments', 'woofi-developments.at']);
     });
 });
