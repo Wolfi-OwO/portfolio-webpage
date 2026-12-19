@@ -30,7 +30,12 @@ const localize = (item, locale) =>
 
 function pageMeta(route, locale) {
     const { title, description } = META[route][locale];
-    return { title: `${title} - ${SITE_NAME}`, description };
+    // The home page leads with the brand: a search for the bare name should read as this business, and "WOOFi" alone
+    // is also a crypto exchange. Inner pages keep the brand last so their own topic leads the result line.
+    return {
+        title: route === '/' ? `${SITE_NAME}: ${title}` : `${title} - ${SITE_NAME}`,
+        description,
+    };
 }
 
 // JSON-LD sits inside a <script>, so a "<" in the data must not be able to close it.
@@ -41,8 +46,12 @@ function businessJsonLd(services, locale) {
     const data = {
         '@context': 'https://schema.org',
         '@type': 'ProfessionalService',
+        '@id': `${ORIGIN}/#business`,
         name: SITE_NAME,
+        alternateName: ['Woofi-Developments', 'woofi-developments.at'],
         url: ORIGIN,
+        // The same entity on the other places it lives, so a search engine joins them into one brand.
+        sameAs: ['https://github.com/Wolfi-OwO', 'https://dev.to/wolfiowo'],
         inLanguage: locale,
         address: {
             '@type': 'PostalAddress',
@@ -135,6 +144,15 @@ function renderSegment(route, locale) {
     );
 }
 
+// Same list as the career page component; the first HTML needs real outbound links too.
+const CAREER_LINKS = [
+    ['https://www.linkedin.com/in/kofler-phillip-8666ab338/', 'LinkedIn'],
+    ['https://github.com/Wolfi-OwO', 'GitHub'],
+    ['https://www.infineon.com/', 'Infineon Technologies'],
+    ['https://www.htl-villach.at/', 'HTL Villach'],
+    ['https://www.bundesheer.at/', 'Austrian Armed Forces'],
+];
+
 function renderBody(route, locale, data) {
     if (route.startsWith('/for/')) return renderSegment(route, locale);
     if (route === '/case-studies' || route.startsWith('/case-studies/'))
@@ -147,7 +165,11 @@ function renderBody(route, locale, data) {
         '/career': 'career',
         '/contact': 'contact',
     }[route];
-    if (!kind) return '';
+    // The legal pages have no data-driven snapshot, but the first HTML still needs a heading and one line of text.
+    if (!kind)
+        return META[route]
+            ? `<h1>${esc(META[route][locale].title)}</h1><p>${esc(META[route][locale].description)}</p>`
+            : '';
     const copy = COPY[kind][locale];
 
     if (kind === 'home') {
@@ -184,7 +206,8 @@ function renderBody(route, locale, data) {
         return (
             `<h1>${esc(copy.h1)}</h1>` +
             `<h2>${esc(copy.work)}</h2>${work.map(entry).join('')}` +
-            `<h2>${esc(copy.education)}</h2>${school.map(entry).join('')}`
+            `<h2>${esc(copy.education)}</h2>${school.map(entry).join('')}` +
+            `<h2>${locale === 'de' ? 'Weitere Profile' : 'Find me elsewhere'}</h2><ul>${CAREER_LINKS.map(([href, label]) => `<li><a href="${href}">${label}</a></li>`).join('')}</ul>`
         );
     }
     return `<h1>${esc(copy.h1)}</h1><p>${esc(META[route][locale].description)}</p>`;
@@ -235,10 +258,11 @@ function applyToTemplate(template, { route, locale, snapshot = '', extraHead = '
         'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%)';
     // The app's own navigation is built from client state, so the first response held no <a href> at all and
     // Search Console reported "no referring page" for pages only the sitemap listed. Real links to every public page.
-    const nav = `<nav>${PUBLIC_ROUTES.map((r) => `<a href="${urlFor(r, locale)}">${esc(pageMeta(r, locale).title.replace(` - ${SITE_NAME}`, ''))}</a>`).join(' ')}</nav>`;
+    const nav = `<nav>${PUBLIC_ROUTES.map((r) => `<a href="${urlFor(r, locale)}">${esc(META[r][locale].title)}</a>`).join(' ')}</nav>`;
     return html.replace(
         '<div id="root"></div>',
-        () => `<div id="root"><div data-prerender style="${hidden}">${nav}${snapshot}</div></div>`,
+        () =>
+            `<div id="root"><div data-prerender style="${hidden}">${nav}<main>${snapshot}</main></div></div>`,
     );
 }
 

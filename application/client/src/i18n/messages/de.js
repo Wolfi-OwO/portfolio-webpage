@@ -317,6 +317,7 @@ export default {
     'career.page.currentNow': '{organisation}, aktuell',
     'career.page.work': 'Berufserfahrung',
     'career.page.education': 'Ausbildung',
+    'career.page.elsewhere': 'Weitere Profile',
 
     'error.404.heading': 'Seite nicht gefunden',
     'error.404.body': 'Die gesuchte Seite gibt es leider nicht.',

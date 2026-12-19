@@ -27,12 +27,12 @@ const PUBLIC_ROUTES = [
 const META = {
     '/': {
         en: {
-            title: 'Fullstack Web Development',
+            title: 'Web Development from Villach, Austria',
             description:
                 'Woofi Developments builds modern web applications with React, Node.js, and cloud technologies - fullstack software development based in Carinthia, Austria.',
         },
         de: {
-            title: 'Webentwickler Kärnten: Websites und Web-Apps',
+            title: 'Webentwicklung aus Villach, Kärnten',
             description:
                 'Woofi Developments entwickelt Websites, Webanwendungen und Android-Apps mit React, Node.js und Cloud-Technologien. Freelance-Webentwicklung aus Villach, Kärnten.',
         },
@@ -40,11 +40,13 @@ const META = {
     '/projects': {
         en: {
             title: 'Projects',
-            description: 'Software projects by Wolfi: web apps, tooling and infrastructure.',
+            description:
+                'Software projects by Woofi Developments: a network simulator, a self-hosted file drive, a monitoring tool and a CRM, each with live demo and source code.',
         },
         de: {
             title: 'Projekte',
-            description: 'Softwareprojekte von Wolfi: Web-Apps, Werkzeuge und Infrastruktur.',
+            description:
+                'Softwareprojekte von Woofi Developments: Netzwerksimulator, selbst gehostetes Datei-Laufwerk, Monitoring-Tool und CRM, jeweils mit Live-Demo und Quellcode.',
         },
     },
     '/career': {

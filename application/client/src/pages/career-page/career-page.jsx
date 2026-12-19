@@ -41,6 +41,15 @@ function Column({ title, items, loc }) {
     );
 }
 
+// Real profiles and the organisations named on the CV, so a reader can check the stations above.
+const ELSEWHERE = [
+    { href: 'https://www.linkedin.com/in/kofler-phillip-8666ab338/', label: 'LinkedIn' },
+    { href: 'https://github.com/Wolfi-OwO', label: 'GitHub' },
+    { href: 'https://www.infineon.com/', label: 'Infineon Technologies' },
+    { href: 'https://www.htl-villach.at/', label: 'HTL Villach' },
+    { href: 'https://www.bundesheer.at/', label: 'Austrian Armed Forces' },
+];
+
 function CareerView() {
     const intl = useIntl();
     const { locale } = intl;
@@ -125,6 +134,23 @@ function CareerView() {
                         loc={loc}
                     />
                 </div>
+                <section className="cp-links">
+                    <h2>
+                        <FormattedMessage
+                            id="career.page.elsewhere"
+                            defaultMessage="Find me elsewhere"
+                        />
+                    </h2>
+                    <ul>
+                        {ELSEWHERE.map(({ href, label }) => (
+                            <li key={href}>
+                                <a href={href} target="_blank" rel="noopener noreferrer">
+                                    {label}
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
             </div>
         </div>
     );

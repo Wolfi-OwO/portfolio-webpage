@@ -9,9 +9,9 @@ export const SEGMENTS = [
         slug: 'local-business',
         en: {
             name: 'Local businesses',
-            title: 'Website for Local Businesses in Austria',
+            title: 'Web Developer in Villach, Carinthia',
             description:
-                'A fast website for trades, restaurants, clinics and shops in Carinthia and Austria: clear prices, legal pages included, live in 1 to 3 weeks.',
+                'Web developer in Villach, Carinthia: a fast website for trades, restaurants, clinics and shops, with clear prices, legal pages included and live in 1 to 3 weeks.',
             h1: 'A website your customers can actually use on a phone',
             lead: 'Opening hours, address, services and a way to get in touch, on a page that loads fast and works on every screen. No page builder, no monthly fee to a platform.',
             problems: [
@@ -46,9 +46,9 @@ export const SEGMENTS = [
         },
         de: {
             name: 'Lokale Betriebe',
-            title: 'Website für Betriebe in Kärnten',
+            title: 'Website erstellen lassen in Villach, Kärnten',
             description:
-                'Schnelle Website für Handwerk, Gastronomie, Praxen und Geschäfte in Kärnten und Österreich: klare Preise, rechtliche Seiten inklusive, online in 1 bis 3 Wochen.',
+                'Website erstellen lassen in Villach und Kärnten: schnelle Seiten für Handwerk, Gastronomie, Praxen und Geschäfte, klare Preise, rechtliche Seiten inklusive, online in 1 bis 3 Wochen.',
             h1: 'Eine Website, die auf dem Handy wirklich funktioniert',
             lead: 'Öffnungszeiten, Adresse, Leistungen und ein Weg, dich zu erreichen, auf einer Seite, die schnell lädt und auf jedem Bildschirm passt. Ohne Baukasten, ohne monatliche Gebühr an eine Plattform.',
             problems: [
@@ -86,7 +86,7 @@ export const SEGMENTS = [
         slug: 'online-shops',
         en: {
             name: 'Shops and e-commerce',
-            title: 'Online Shop and E-Commerce Development',
+            title: 'Online Shop Development in Carinthia',
             description:
                 'Small online shops built to order: product pages, cart, checkout and order handling without a platform fee, from a developer in Villach, Austria.',
             h1: 'A small shop that is yours, not rented',
@@ -123,7 +123,7 @@ export const SEGMENTS = [
         },
         de: {
             name: 'Shops und E-Commerce',
-            title: 'Online-Shop entwickeln lassen',
+            title: 'Online-Shop erstellen lassen, Kärnten',
             description:
                 'Kleine Online-Shops nach Maß: Produktseiten, Warenkorb, Checkout und Bestellverwaltung ohne Plattformgebühr, vom Entwickler aus Villach.',
             h1: 'Ein kleiner Shop, der dir gehört statt gemietet ist',
