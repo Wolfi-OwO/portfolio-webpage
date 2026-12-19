@@ -151,7 +151,7 @@ describe('jsonLdScript and localize', function () {
 
 describe('case studies', function () {
     it('are public pages in both languages, each with its own title', function () {
-        for (const slug of ['burrow', 'netviz', 'metrion']) {
+        for (const slug of ['burrow', 'netviz', 'metrion', 'kontor']) {
             const route = `/case-studies/${slug}`;
             assert.ok(PUBLIC_ROUTES.includes(route));
             assert.deepStrictEqual(parsePublicPath(`/de${route}`), { locale: 'de', route });
@@ -170,9 +170,10 @@ describe('case studies', function () {
         assert.ok(de.includes('Server-Sent Events'));
     });
 
-    it('list all three on the index', function () {
+    it('list all four on the index', function () {
         const html = renderBody('/case-studies', 'en', {});
-        for (const name of ['Burrow', 'NetViz', 'Metrion']) assert.ok(html.includes(name));
+        for (const name of ['Burrow', 'NetViz', 'Metrion', 'Kontor'])
+            assert.ok(html.includes(name));
     });
 });
 
