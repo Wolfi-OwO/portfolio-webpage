@@ -236,6 +236,237 @@ export const SEGMENTS = [
             cta: 'Schick mir die Idee',
         },
     },
+    {
+        slug: 'hairdressers-and-beauty',
+        en: {
+            name: 'Hairdressers and beauty studios',
+            title: 'Website for Hairdressers, Villach',
+            description:
+                'A simple website for hairdressers, beauty and wellness studios in Villach and Carinthia: services, prices, opening hours and a way to book, working on every phone, from 600 EUR.',
+            h1: 'A website that shows your services and gets you booked',
+            lead: 'Your services and prices, your opening hours, photos of your work and a clear way to call or write, on a page that loads fast on a phone. No page builder and no monthly fee to a platform.',
+            problems: [
+                {
+                    title: 'Your price list lives on a social media post',
+                    body: 'A price list that sits in a post is hard to find and cannot be searched. On your own page it is always one tap away and shows up when someone searches for your trade and town.',
+                },
+                {
+                    title: 'Booking only works if people get through on the phone',
+                    body: 'Many clients look at your page when you are busy with someone else. A visible phone link, a contact form or a link to your booking tool turns that visit into an appointment.',
+                },
+                {
+                    title: 'Photos are large and slow',
+                    body: 'Pictures of your work are the best argument you have. They are sized for phones so the page stays fast.',
+                },
+            ],
+            offer: [
+                {
+                    title: 'What you get',
+                    body: 'A page for your services and prices, opening hours, photo gallery, map and contact options, Impressum and privacy policy, and deployment including your domain.',
+                },
+                {
+                    title: 'Price and time',
+                    body: 'From 600 EUR, usually 2 to 4 weeks. After a short chat you get a fixed number in writing before any work starts. You pay 50 percent up front and the rest on handover, and a 14-day feedback round after launch is included.',
+                },
+                {
+                    title: 'Afterwards',
+                    body: 'Small changes and fixes are billed by the hour at 30 EUR. You are not tied to me: the code and the domain are yours.',
+                },
+            ],
+            cta: 'Tell me about your studio',
+        },
+        de: {
+            name: 'Friseure und Kosmetikstudios',
+            title: 'Website für Friseure in Kärnten',
+            description:
+                'Eine einfache Website für Friseure, Kosmetik- und Wellnessstudios in Villach und Kärnten: Leistungen, Preise, Öffnungszeiten und Terminanfrage, am Handy gut bedienbar, ab 600 Euro.',
+            h1: 'Eine Website, die deine Leistungen zeigt und Termine bringt',
+            lead: 'Leistungen und Preise, Öffnungszeiten, Fotos deiner Arbeit und ein klarer Weg zum Anruf oder zur Nachricht, auf einer Seite, die am Handy schnell lädt. Ohne Baukasten und ohne monatliche Gebühr an eine Plattform.',
+            problems: [
+                {
+                    title: 'Die Preisliste steht nur in einem Social-Media-Beitrag',
+                    body: 'Eine Preisliste in einem Beitrag ist schwer zu finden und nicht durchsuchbar. Auf einer eigenen Seite ist sie immer einen Fingertipp entfernt und taucht auf, wenn jemand nach deinem Handwerk und Ort sucht.',
+                },
+                {
+                    title: 'Termine klappen nur, wenn man dich am Telefon erreicht',
+                    body: 'Viele schauen auf deine Seite, wenn du gerade bei einer Kundin bist. Ein sichtbarer Anruf-Link, ein Kontaktformular oder der Link zu deinem Buchungstool macht aus dem Besuch einen Termin.',
+                },
+                {
+                    title: 'Fotos sind groß und langsam',
+                    body: 'Bilder deiner Arbeit sind dein bestes Argument. Sie werden fürs Handy aufbereitet, damit die Seite schnell bleibt.',
+                },
+            ],
+            offer: [
+                {
+                    title: 'Was du bekommst',
+                    body: 'Eine Seite für Leistungen und Preise, Öffnungszeiten, Fotogalerie, Karte und Kontaktmöglichkeiten, Impressum und Datenschutzerklärung und Deployment inklusive Domain-Anbindung.',
+                },
+                {
+                    title: 'Preis und Dauer',
+                    body: 'Ab 600 Euro, meist 2 bis 4 Wochen. Nach einem kurzen Gespräch bekommst du eine feste Zahl schriftlich, bevor die Arbeit beginnt. 50 Prozent zahlst du als Anzahlung, den Rest bei Übergabe, und 14 Tage Feedbackrunde nach dem Start sind inklusive.',
+                },
+                {
+                    title: 'Danach',
+                    body: 'Kleine Änderungen und Korrekturen werden stundenweise mit 30 Euro abgerechnet. Du bist nicht an mich gebunden: Code und Domain gehören dir.',
+                },
+            ],
+            cta: 'Erzähl mir von deinem Studio',
+        },
+    },
+    {
+        slug: 'trades-and-craftspeople',
+        en: {
+            name: 'Trades and craftspeople',
+            title: 'Website for Trades in Carinthia',
+            description:
+                'A clear website for electricians, carpenters, painters, plumbers and other trades in Villach and Carinthia: services, service area, references and a quick way to ask for a quote, from 600 EUR.',
+            h1: 'A website that brings in quote requests',
+            lead: 'What you do, where you work, a few photos of finished jobs and a short way to ask for a quote. On a page that works on a phone in the van and shows up when people search for your trade and town.',
+            problems: [
+                {
+                    title: 'Customers cannot tell what you do or where',
+                    body: 'A short list of your services and the towns you cover answers the two questions people ask first.',
+                },
+                {
+                    title: 'Good work is invisible',
+                    body: 'Photos of finished jobs are the best reference. They are shown on the page and sized so it stays fast.',
+                },
+                {
+                    title: 'Quote requests get lost',
+                    body: 'A simple form that sends you name, phone number and what the job is, plus a tap-to-call link, means fewer missed enquiries.',
+                },
+            ],
+            offer: [
+                {
+                    title: 'What you get',
+                    body: 'Services and service area, reference photos, a quote request form, contact options, Impressum and privacy policy, and deployment including your domain.',
+                },
+                {
+                    title: 'Price and time',
+                    body: 'From 600 EUR, usually 2 to 4 weeks. After a short chat you get a fixed number in writing before any work starts. You pay 50 percent up front and the rest on handover, and a 14-day feedback round after launch is included.',
+                },
+                {
+                    title: 'Afterwards',
+                    body: 'Small changes and fixes are billed by the hour at 30 EUR. You are not tied to me: the code and the domain are yours.',
+                },
+            ],
+            cta: 'Tell me about your business',
+        },
+        de: {
+            name: 'Handwerk und Gewerbe',
+            title: 'Website für Handwerker in Kärnten',
+            description:
+                'Eine klare Website für Elektriker, Tischler, Maler, Installateure und andere Gewerbe in Villach und Kärnten: Leistungen, Einsatzgebiet, Referenzen und schnelle Angebotsanfrage, ab 600 Euro.',
+            h1: 'Eine Website, die Anfragen für Angebote bringt',
+            lead: 'Was du machst, wo du arbeitest, ein paar Fotos fertiger Arbeiten und ein kurzer Weg zur Angebotsanfrage. Auf einer Seite, die am Handy funktioniert und auftaucht, wenn jemand nach deinem Gewerbe und Ort sucht.',
+            problems: [
+                {
+                    title: 'Kunden sehen nicht, was du machst und wo',
+                    body: 'Eine kurze Liste deiner Leistungen und der Orte, die du abdeckst, beantwortet die zwei Fragen, die zuerst kommen.',
+                },
+                {
+                    title: 'Gute Arbeit bleibt unsichtbar',
+                    body: 'Fotos fertiger Arbeiten sind die beste Referenz. Sie werden auf der Seite gezeigt und so aufbereitet, dass sie schnell bleibt.',
+                },
+                {
+                    title: 'Anfragen gehen verloren',
+                    body: 'Ein einfaches Formular, das dir Name, Telefonnummer und die Aufgabe schickt, plus ein Anruf-Link zum Antippen, bedeutet weniger verpasste Anfragen.',
+                },
+            ],
+            offer: [
+                {
+                    title: 'Was du bekommst',
+                    body: 'Leistungen und Einsatzgebiet, Referenzfotos, ein Formular für Angebotsanfragen, Kontaktmöglichkeiten, Impressum und Datenschutzerklärung und Deployment inklusive Domain-Anbindung.',
+                },
+                {
+                    title: 'Preis und Dauer',
+                    body: 'Ab 600 Euro, meist 2 bis 4 Wochen. Nach einem kurzen Gespräch bekommst du eine feste Zahl schriftlich, bevor die Arbeit beginnt. 50 Prozent zahlst du als Anzahlung, den Rest bei Übergabe, und 14 Tage Feedbackrunde nach dem Start sind inklusive.',
+                },
+                {
+                    title: 'Danach',
+                    body: 'Kleine Änderungen und Korrekturen werden stundenweise mit 30 Euro abgerechnet. Du bist nicht an mich gebunden: Code und Domain gehören dir.',
+                },
+            ],
+            cta: 'Erzähl mir von deinem Betrieb',
+        },
+    },
+    {
+        slug: 'cafes-and-restaurants',
+        en: {
+            name: 'Cafes and restaurants',
+            title: 'Website for Cafes in Carinthia',
+            description:
+                'A fast website for cafes, restaurants and guesthouses in Villach and Carinthia: menu, opening hours, location and table reservation, readable on every phone, from 600 EUR.',
+            h1: 'A website with the menu and opening hours people look for',
+            lead: 'Menu, opening hours, address and a way to reserve a table, on a page that loads in a second on a phone. The things guests look up on the way to you are the first thing they see.',
+            problems: [
+                {
+                    title: 'The menu is a PDF nobody can read on a phone',
+                    body: 'A menu as a PDF means pinching and zooming. As page text it reads well on any screen and can be updated in minutes.',
+                },
+                {
+                    title: 'Opening hours are wrong somewhere',
+                    body: 'Hours on three different sites drift apart. One page you control, kept up to date, is what search results and maps point to.',
+                },
+                {
+                    title: 'Reservations only come by phone',
+                    body: 'A simple reservation form or a clear phone link means requests also arrive outside opening hours.',
+                },
+            ],
+            offer: [
+                {
+                    title: 'What you get',
+                    body: 'Menu as page text, opening hours, location with map, reservation form or phone link, photos, Impressum and privacy policy, and deployment including your domain.',
+                },
+                {
+                    title: 'Price and time',
+                    body: 'From 600 EUR, usually 2 to 4 weeks. After a short chat you get a fixed number in writing before any work starts. You pay 50 percent up front and the rest on handover, and a 14-day feedback round after launch is included.',
+                },
+                {
+                    title: 'Afterwards',
+                    body: 'Small changes and fixes are billed by the hour at 30 EUR. You are not tied to me: the code and the domain are yours.',
+                },
+            ],
+            cta: 'Tell me about your place',
+        },
+        de: {
+            name: 'Cafés und Restaurants',
+            title: 'Website für Cafés in Kärnten',
+            description:
+                'Eine schnelle Website für Cafés, Restaurants und Gasthäuser in Villach und Kärnten: Speisekarte, Öffnungszeiten, Lage und Tischreservierung, auf jedem Handy lesbar, ab 600 Euro.',
+            h1: 'Eine Website mit Speisekarte und Öffnungszeiten, die man sucht',
+            lead: 'Speisekarte, Öffnungszeiten, Adresse und ein Weg zur Tischreservierung, auf einer Seite, die am Handy in einer Sekunde lädt. Was Gäste auf dem Weg zu dir nachschlagen, sehen sie als Erstes.',
+            problems: [
+                {
+                    title: 'Die Speisekarte ist ein PDF, das am Handy niemand lesen kann',
+                    body: 'Ein PDF bedeutet Zoomen und Wischen. Als Seitentext liest sich die Karte auf jedem Bildschirm gut und ist in Minuten aktualisiert.',
+                },
+                {
+                    title: 'Die Öffnungszeiten stimmen irgendwo nicht',
+                    body: 'Zeiten auf drei verschiedenen Seiten laufen auseinander. Eine Seite, die du selbst pflegst, ist das, worauf Suchergebnisse und Karten zeigen.',
+                },
+                {
+                    title: 'Reservierungen kommen nur per Telefon',
+                    body: 'Ein einfaches Reservierungsformular oder ein klarer Anruf-Link sorgt dafür, dass Anfragen auch außerhalb der Öffnungszeiten ankommen.',
+                },
+            ],
+            offer: [
+                {
+                    title: 'Was du bekommst',
+                    body: 'Speisekarte als Seitentext, Öffnungszeiten, Lage mit Karte, Reservierungsformular oder Anruf-Link, Fotos, Impressum und Datenschutzerklärung und Deployment inklusive Domain-Anbindung.',
+                },
+                {
+                    title: 'Preis und Dauer',
+                    body: 'Ab 600 Euro, meist 2 bis 4 Wochen. Nach einem kurzen Gespräch bekommst du eine feste Zahl schriftlich, bevor die Arbeit beginnt. 50 Prozent zahlst du als Anzahlung, den Rest bei Übergabe, und 14 Tage Feedbackrunde nach dem Start sind inklusive.',
+                },
+                {
+                    title: 'Danach',
+                    body: 'Kleine Änderungen und Korrekturen werden stundenweise mit 30 Euro abgerechnet. Du bist nicht an mich gebunden: Code und Domain gehören dir.',
+                },
+            ],
+            cta: 'Erzähl mir von deinem Lokal',
+        },
+    },
 ];
 
 export const SEGMENT_ROUTES = SEGMENTS.map((s) => `/for/${s.slug}`);

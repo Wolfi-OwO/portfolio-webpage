@@ -177,7 +177,14 @@ describe('case studies', function () {
 });
 
 describe('customer landing pages', function () {
-    const slugs = ['local-business', 'online-shops', 'startups'];
+    const slugs = [
+        'local-business',
+        'online-shops',
+        'startups',
+        'hairdressers-and-beauty',
+        'trades-and-craftspeople',
+        'cafes-and-restaurants',
+    ];
 
     it('are public pages in both languages with their own titles and descriptions', function () {
         for (const slug of slugs) {
