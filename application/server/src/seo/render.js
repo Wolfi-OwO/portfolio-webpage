@@ -156,7 +156,11 @@ function renderBody(route, locale, data) {
         '/career': 'career',
         '/contact': 'contact',
     }[route];
-    if (!kind) return '';
+    // The legal pages have no data-driven snapshot, but the first HTML still needs a heading and one line of text.
+    if (!kind)
+        return META[route]
+            ? `<h1>${esc(META[route][locale].title)}</h1><p>${esc(META[route][locale].description)}</p>`
+            : '';
     const copy = COPY[kind][locale];
 
     if (kind === 'home') {

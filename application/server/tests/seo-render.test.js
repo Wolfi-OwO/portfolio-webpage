@@ -118,8 +118,8 @@ describe('renderBody', function () {
         const en = renderBody('/services', 'en', { services });
         assert.match(en, /starting at €600/);
     });
-    it('has no body for pages whose text lives only in the app', function () {
-        assert.strictEqual(renderBody('/impressum', 'de', {}), '');
+    it('gives pages whose text lives only in the app a heading and one line', function () {
+        assert.match(renderBody('/impressum', 'de', {}), /^<h1>Impressum<\/h1><p>Angaben gemäß/);
     });
     it('features three projects on the home page', function () {
         const projects = ['Metrion', 'NetViz', 'Nutrilens', 'Burrow'].map((title) => ({
