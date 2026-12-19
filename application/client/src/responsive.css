@@ -892,3 +892,19 @@ html .pw .tech {
     transition-property: transform, border-color, background-color;
     transition-duration: 0.25s;
 }
+
+html .pw .cp-links {
+    margin-top: 40px;
+}
+html .pw .cp-links ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+}
+html .pw .cp-links a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}

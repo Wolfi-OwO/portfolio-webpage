@@ -144,6 +144,15 @@ function renderSegment(route, locale) {
     );
 }
 
+// Same list as the career page component; the first HTML needs real outbound links too.
+const CAREER_LINKS = [
+    ['https://www.linkedin.com/in/kofler-phillip-8666ab338/', 'LinkedIn'],
+    ['https://github.com/Wolfi-OwO', 'GitHub'],
+    ['https://www.infineon.com/', 'Infineon Technologies'],
+    ['https://www.htl-villach.at/', 'HTL Villach'],
+    ['https://www.bundesheer.at/', 'Austrian Armed Forces'],
+];
+
 function renderBody(route, locale, data) {
     if (route.startsWith('/for/')) return renderSegment(route, locale);
     if (route === '/case-studies' || route.startsWith('/case-studies/'))
@@ -197,7 +206,8 @@ function renderBody(route, locale, data) {
         return (
             `<h1>${esc(copy.h1)}</h1>` +
             `<h2>${esc(copy.work)}</h2>${work.map(entry).join('')}` +
-            `<h2>${esc(copy.education)}</h2>${school.map(entry).join('')}`
+            `<h2>${esc(copy.education)}</h2>${school.map(entry).join('')}` +
+            `<h2>${locale === 'de' ? 'Weitere Profile' : 'Find me elsewhere'}</h2><ul>${CAREER_LINKS.map(([href, label]) => `<li><a href="${href}">${label}</a></li>`).join('')}</ul>`
         );
     }
     return `<h1>${esc(copy.h1)}</h1><p>${esc(META[route][locale].description)}</p>`;
