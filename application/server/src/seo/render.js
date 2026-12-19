@@ -247,7 +247,8 @@ function applyToTemplate(template, { route, locale, snapshot = '', extraHead = '
     const nav = `<nav>${PUBLIC_ROUTES.map((r) => `<a href="${urlFor(r, locale)}">${esc(META[r][locale].title)}</a>`).join(' ')}</nav>`;
     return html.replace(
         '<div id="root"></div>',
-        () => `<div id="root"><div data-prerender style="${hidden}">${nav}<main>${snapshot}</main></div></div>`,
+        () =>
+            `<div id="root"><div data-prerender style="${hidden}">${nav}<main>${snapshot}</main></div></div>`,
     );
 }
 
