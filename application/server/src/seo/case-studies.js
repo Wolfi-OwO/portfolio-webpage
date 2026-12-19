@@ -197,6 +197,73 @@ export const CASE_STUDIES = [
             result: 'Die Statusseite des Portfolios liest ihre Verfügbarkeit aus Metrion, dem zweiten Anwendungsfall, der aus dem Collector eine richtige Schreib-API gemacht hat.',
         },
     },
+    {
+        slug: 'kontor',
+        name: 'Kontor',
+        repo: 'https://github.com/Wolfi-OwO/kontor',
+        live: 'https://kontor.woofi-developments.at/demo',
+        stack: ['TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'React', 'zod'],
+        en: {
+            kind: 'Private back office for a one-person business',
+            summary:
+                'One quiet place for a single owner: a lead pipeline, proposals that follow a website analysis, time tracking and Austrian invoices that cannot be edited after issue.',
+            problem:
+                'A one-person web business needs leads, offers, projects and invoices, but team CRMs bring roles, seats and monthly fees, and a spreadsheet lets a typo rewrite the books. Cold calls and e-mails to businesses are restricted in Austria, so even the first contact has to be planned.',
+            decisions: [
+                {
+                    title: 'Built for exactly one owner',
+                    body: 'No teams, roles or public registration. Every table gets simpler without tenants, and sign-in is restricted to an allowlist of e-mail addresses. The only extra role is a viewer for the read-only demo.',
+                },
+                {
+                    title: 'Money is whole cents',
+                    body: 'Amounts are stored as integers and one shared package holds the only money and VAT code, so rounding cannot differ between the screen, the PDF and the database.',
+                },
+                {
+                    title: 'The database refuses to rewrite invoices',
+                    body: 'Triggers, not application code, reject updates to an issued invoice and to the audit log. A bug in the app cannot change the books; a payment is recorded against the invoice instead.',
+                },
+                {
+                    title: 'First contact is a letter',
+                    body: 'Unsolicited calls and e-mails need prior consent in Austria (section 174 of the Telecommunications Act). The pipeline treats a posted letter as the first touch, and nothing leaves the system without the owner approving it.',
+                },
+                {
+                    title: 'The demo has no backend',
+                    body: 'The public demo runs the same interface from a bundled snapshot of fictional data and refuses writes in the client layer, so it cannot touch real records.',
+                },
+            ],
+            result: 'Kontor is public with a live demo, and ships through a release pipeline with generated notes, a staging check and an approval gate before production.',
+        },
+        de: {
+            kind: 'Privates Back Office für einen Einzelbetrieb',
+            summary:
+                'Ein ruhiger Ort für eine einzelne Inhaberin oder einen Inhaber: Lead-Pipeline, Angebote nach einer Website-Analyse, Zeiterfassung und österreichische Rechnungen, die nach der Ausstellung nicht mehr änderbar sind.',
+            problem:
+                'Ein Einzelbetrieb braucht Leads, Angebote, Projekte und Rechnungen. Team-CRMs bringen Rollen, Lizenzen und monatliche Gebühren mit, und in einer Tabelle kann ein Tippfehler die Buchhaltung umschreiben. Kaltakquise per Anruf oder E-Mail ist in Österreich eingeschränkt, also muss schon der Erstkontakt geplant werden.',
+            decisions: [
+                {
+                    title: 'Gebaut für genau eine Inhaberin oder einen Inhaber',
+                    body: 'Keine Teams, Rollen oder öffentliche Registrierung. Jede Tabelle wird ohne Mandanten einfacher, und die Anmeldung ist auf eine Liste von E-Mail-Adressen beschränkt. Die einzige Zusatzrolle ist ein Betrachter für die schreibgeschützte Demo.',
+                },
+                {
+                    title: 'Geld besteht aus ganzen Cent',
+                    body: 'Beträge werden als Ganzzahlen gespeichert, und ein gemeinsames Paket enthält den einzigen Geld- und USt-Code. So kann sich die Rundung zwischen Bildschirm, PDF und Datenbank nicht unterscheiden.',
+                },
+                {
+                    title: 'Die Datenbank verweigert das Umschreiben von Rechnungen',
+                    body: 'Trigger, nicht Anwendungscode, lehnen Änderungen an einer ausgestellten Rechnung und am Prüfprotokoll ab. Ein Fehler in der App kann die Bücher nicht ändern; eine Zahlung wird stattdessen zur Rechnung erfasst.',
+                },
+                {
+                    title: 'Der Erstkontakt ist ein Brief',
+                    body: 'Unerbetene Anrufe und E-Mails brauchen in Österreich vorherige Einwilligung (§ 174 TKG). Die Pipeline behandelt einen versendeten Brief als ersten Kontakt, und nichts verlässt das System ohne Freigabe der Inhaberin oder des Inhabers.',
+                },
+                {
+                    title: 'Die Demo hat kein Backend',
+                    body: 'Die öffentliche Demo zeigt dieselbe Oberfläche aus einem mitgelieferten Datenstand mit fiktiven Daten und verweigert Schreibzugriffe in der Client-Schicht. Sie kann echte Datensätze nicht berühren.',
+                },
+            ],
+            result: 'Kontor ist öffentlich mit Live-Demo und wird über eine Release-Pipeline mit erzeugten Release-Notes, Staging-Prüfung und Freigabe vor der Produktion ausgeliefert.',
+        },
+    },
 ];
 
 export const CASE_STUDY_ROUTES = CASE_STUDIES.map((s) => `/case-studies/${s.slug}`);
@@ -206,7 +273,7 @@ export const studyBySlug = (slug) => CASE_STUDIES.find((s) => s.slug === slug);
 export const INDEX_COPY = {
     en: {
         h1: 'Case studies',
-        lead: 'How three of my projects were built, and why each decision went the way it did.',
+        lead: 'How four of my projects were built, and why each decision went the way it did.',
         read: 'Read the case study',
         back: 'All case studies',
         problem: 'The problem',
@@ -218,7 +285,7 @@ export const INDEX_COPY = {
     },
     de: {
         h1: 'Fallstudien',
-        lead: 'Wie drei meiner Projekte gebaut wurden und warum jede Entscheidung so ausgefallen ist.',
+        lead: 'Wie vier meiner Projekte gebaut wurden und warum jede Entscheidung so ausgefallen ist.',
         read: 'Fallstudie lesen',
         back: 'Alle Fallstudien',
         problem: 'Das Problem',
