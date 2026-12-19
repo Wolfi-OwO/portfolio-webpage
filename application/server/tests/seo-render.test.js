@@ -93,7 +93,7 @@ describe('applyToTemplate', function () {
         assert.strictEqual((html.match(/<h1>Hi<\/h1>/g) ?? []).length, 1);
         assert.match(
             html,
-            /<div id="root"><div data-prerender[^>]*><nav>.*<\/nav><h1>Hi<\/h1><\/div><\/div>/,
+            /<div id="root"><div data-prerender[^>]*><nav>.*<\/nav><main><h1>Hi<\/h1><\/main><\/div><\/div>/,
         );
     });
 });
