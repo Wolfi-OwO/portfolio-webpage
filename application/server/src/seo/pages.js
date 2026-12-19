@@ -40,11 +40,13 @@ const META = {
     '/projects': {
         en: {
             title: 'Projects',
-            description: 'Software projects by Wolfi: web apps, tooling and infrastructure.',
+            description:
+                'Software projects by Woofi Developments: a network simulator, a self-hosted file drive, a monitoring tool and a CRM, each with live demo and source code.',
         },
         de: {
             title: 'Projekte',
-            description: 'Softwareprojekte von Wolfi: Web-Apps, Werkzeuge und Infrastruktur.',
+            description:
+                'Softwareprojekte von Woofi Developments: Netzwerksimulator, selbst gehostetes Datei-Laufwerk, Monitoring-Tool und CRM, jeweils mit Live-Demo und Quellcode.',
         },
     },
     '/career': {
