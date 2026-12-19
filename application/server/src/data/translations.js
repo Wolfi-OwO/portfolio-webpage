@@ -19,7 +19,7 @@ const SERVICES = [
                 'Ways to get in touch, and the legal pages',
                 'Deployment including connecting your domain',
             ],
-            duration: '1–3 weeks',
+            duration: '2–4 weeks',
         },
     },
     {
