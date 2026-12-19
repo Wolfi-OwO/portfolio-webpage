@@ -11,7 +11,7 @@ export const SEGMENTS = [
             name: 'Local businesses',
             title: 'Web Developer in Villach, Carinthia',
             description:
-                'Web developer in Villach, Carinthia: a fast website for trades, restaurants, clinics and shops, with clear prices, legal pages included and live in 1 to 3 weeks.',
+                'Web developer in Villach, Carinthia: a fast website for trades, restaurants, clinics and shops, with clear prices, legal pages included and live in 2 to 4 weeks.',
             h1: 'A website your customers can actually use on a phone',
             lead: 'Opening hours, address, services and a way to get in touch, on a page that loads fast and works on every screen. No page builder, no monthly fee to a platform.',
             problems: [
@@ -35,7 +35,7 @@ export const SEGMENTS = [
                 },
                 {
                     title: 'Price and time',
-                    body: 'From 600 EUR, usually 1 to 3 weeks. After a short chat you get a fixed number in writing before any work starts.',
+                    body: 'From 600 EUR, usually 2 to 4 weeks. After a short chat you get a fixed number in writing before any work starts. You pay 50 percent up front and the rest on handover, and a 14-day feedback round after launch is included.',
                 },
                 {
                     title: 'Afterwards',
@@ -48,7 +48,7 @@ export const SEGMENTS = [
             name: 'Lokale Betriebe',
             title: 'Website erstellen lassen in Villach, Kärnten',
             description:
-                'Website erstellen lassen in Villach und Kärnten: schnelle Seiten für Handwerk, Gastronomie, Praxen und Geschäfte, klare Preise, rechtliche Seiten inklusive, online in 1 bis 3 Wochen.',
+                'Website erstellen lassen in Villach und Kärnten: schnelle Seiten für Handwerk, Gastronomie, Praxen und Geschäfte, klare Preise, rechtliche Seiten inklusive, online in 2 bis 4 Wochen.',
             h1: 'Eine Website, die auf dem Handy wirklich funktioniert',
             lead: 'Öffnungszeiten, Adresse, Leistungen und ein Weg, dich zu erreichen, auf einer Seite, die schnell lädt und auf jedem Bildschirm passt. Ohne Baukasten, ohne monatliche Gebühr an eine Plattform.',
             problems: [
@@ -72,7 +72,7 @@ export const SEGMENTS = [
                 },
                 {
                     title: 'Preis und Dauer',
-                    body: 'Ab 600 Euro, meist 1 bis 3 Wochen. Nach einem kurzen Gespräch bekommst du eine feste Zahl schriftlich, bevor die Arbeit beginnt.',
+                    body: 'Ab 600 Euro, meist 2 bis 4 Wochen. Nach einem kurzen Gespräch bekommst du eine feste Zahl schriftlich, bevor die Arbeit beginnt. 50 Prozent zahlst du als Anzahlung, den Rest bei Übergabe, und 14 Tage Feedbackrunde nach dem Start sind inklusive.',
                 },
                 {
                     title: 'Danach',
