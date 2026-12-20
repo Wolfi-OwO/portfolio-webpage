@@ -1,7 +1,7 @@
 name: Release
 
 # Publishing a GitHub Release builds the client, pushes both images (web,
-# jobs) to the private Azure Container Registry, then SSHes into the Oracle
+# jobs) to the private GitHub Container Registry, then SSHes into the Oracle
 # Cloud Always Free VM to pull and recreate the stack — see
 # docs/DEPLOYMENT_ORACLE_0EUR.md §9 for the architecture this automates and
 # §14 for the GitHub secrets this workflow needs.
@@ -12,8 +12,8 @@ name: Release
 # for the same app is how you get them racing each other.
 #
 # Jobs are split so the parts that don't need VM/registry credentials
-# (metadata resolution, client build) can run freely. The two ACR pushes use
-# scoped registry tokens (push-only), not an Azure AD identity — no OIDC
+# (metadata resolution, client build) can run freely. The two registry pushes
+# use the workflow's own GITHUB_TOKEN, so no stored credential and no OIDC are
 # needed anywhere in this file. The final SSH rollout is its own job behind
 # the `production` environment, so a release only ever waits on a single
 # reviewer approval.
@@ -29,6 +29,7 @@ on:
 
 permissions:
   contents: read
+  packages: write
 
 jobs:
   resolve-metadata:
@@ -48,11 +49,10 @@ jobs:
             echo "::error::Could not resolve an image tag from the triggering event."
             exit 1
           fi
-          IMAGE="${{ vars.ACR_NAME }}.azurecr.io/${{ vars.IMAGE_NAME }}"
+          IMAGE="ghcr.io/wolfi-owo/portfolio-webpage"
           # docker-compose.prod.yaml hardcodes this repository name (only
-          # ACR_SERVER is configurable there) — match it rather than adding a
-          # second repo variable for a name that never changes.
-          IMAGE_JOBS="${{ vars.ACR_NAME }}.azurecr.io/portfolio-jobs"
+          # REGISTRY is configurable there).
+          IMAGE_JOBS="ghcr.io/wolfi-owo/portfolio-jobs"
 
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
           echo "image=${IMAGE}" >> "$GITHUB_OUTPUT"
@@ -88,7 +88,7 @@ jobs:
           retention-days: 1
 
   push-image:
-    name: Push image to ACR
+    name: Push image to GHCR
     runs-on: ubuntu-latest
     needs: [resolve-metadata, build-client]
     steps:
@@ -113,14 +113,12 @@ jobs:
           name: client-dist
           path: application/client/dist
 
-      # Scoped ACR token (push/pull only, revocable) — no Azure AD identity
-      # or OIDC login needed for this job.
-      - name: Log in to ACR
+      - name: Log in to GHCR
         uses: docker/login-action@v4
         with:
-          registry: ${{ vars.ACR_NAME }}.azurecr.io
-          username: ${{ secrets.ACR_PUSH_USERNAME }}
-          password: ${{ secrets.ACR_PUSH_PASSWORD }}
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
       # QEMU + a multi-platform Buildx build: the Oracle VM is Ampere (arm64),
       # this runner is amd64. Without this the pushed manifest is amd64-only
@@ -143,7 +141,7 @@ jobs:
           #
           # By default Buildx attaches provenance/SBOM attestations, which turns
           # the push into an index whose children (the real payload and the
-          # attestations) carry no tags of their own. An ACR cleanup that deletes
+          # attestations) carry no tags of their own. A registry cleanup that deletes
           # "untagged" manifests then reaps those children while leaving the
           # tagged index behind — the tag still resolves, but every pull fails
           # with MANIFEST_UNKNOWN. That is what took production down and it
@@ -165,20 +163,18 @@ jobs:
           cache-to: type=gha,mode=max
 
   push-jobs-image:
-    name: Push jobs image to ACR
+    name: Push jobs image to GHCR
     runs-on: ubuntu-latest
     needs: resolve-metadata
     steps:
       - uses: actions/checkout@v7
 
-      # Scoped ACR token (push/pull only, revocable) — no Azure AD identity
-      # or OIDC login needed for this job.
-      - name: Log in to ACR
+      - name: Log in to GHCR
         uses: docker/login-action@v4
         with:
-          registry: ${{ vars.ACR_NAME }}.azurecr.io
-          username: ${{ secrets.ACR_PUSH_USERNAME }}
-          password: ${{ secrets.ACR_PUSH_PASSWORD }}
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v4
@@ -201,7 +197,7 @@ jobs:
           # (confirmed x86_64) — so amd64-only loses nothing.
           platforms: linux/amd64
           # Same reasoning as push-image: a plain manifest list, no attestation
-          # children an ACR cleanup could orphan.
+          # children a registry cleanup could orphan.
           provenance: false
           sbom: false
           tags: |
@@ -252,7 +248,7 @@ jobs:
       # deploy.sh via $SSH_ORIGINAL_COMMAND — sshd's own mechanism for
       # forced-command scripts to still take an argument. No registry
       # credentials are needed here: `docker login` on the VPS already has
-      # a cached credential for globalcr01.azurecr.io from the first manual
+      # a cached credential for ghcr.io from the first manual
       # deploy, so deploy.sh only pulls and restarts `web` (the only
       # service this release's image actually changes — `jobs` stays
       # disabled behind `profiles: [jobs]`, see docker-compose.prod.yaml).
