@@ -1,0 +1,56 @@
+name: Service watch
+
+# The status page only loads each home page, which still answers while a database is down. This reads the readiness
+# endpoint of every app (they check their own dependencies) and looks at the last release run of each repository, so a
+# release that is stuck or failed is noticed before the next one. A failed run emails the repo owner through GitHub's
+# normal workflow-failure notification.
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  readiness:
+    name: Readiness of every app
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call /readyz
+        run: |
+          fail=0
+          for host in www kontor burrow netviz nutrilens; do
+            url="https://$host.woofi-developments.at/readyz"
+            code=$(curl -s -o body.json -w '%{http_code}' --max-time 15 --retry 2 --retry-delay 5 "$url" || true)
+            echo "$host: HTTP $code $(head -c 120 body.json 2>/dev/null)"
+            if [ "$code" != "200" ]; then echo "::error::$host readiness answered $code"; fail=1; fi
+          done
+          # Metrion has no readiness route yet; its home page at least proves the container answers.
+          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 --retry 2 --retry-delay 5 https://metrion.woofi-developments.at/ || true)
+          echo "metrion: HTTP $code (home page)"
+          [ "$code" = "200" ] || { echo "::error::metrion home answered $code"; fail=1; }
+          exit $fail
+
+  releases:
+    name: Last release run per repository
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Look for failed or stuck release runs
+        run: |
+          fail=0
+          for repo in kontor burrow metrion nutrilens network-visualizer portfolio-webpage; do
+            row=$(gh api "repos/Wolfi-OwO/$repo/actions/runs?event=release&per_page=1" --jq '.workflow_runs[0] | [.status, (.conclusion // "-"), .created_at, .html_url] | @tsv')
+            [ -n "$row" ] || { echo "$repo: no release run yet"; continue; }
+            IFS=$'\t' read -r status conclusion created url <<< "$row"
+            age=$(( ( $(date +%s) - $(date -d "$created" +%s) ) / 3600 ))
+            echo "$repo: $status/$conclusion, ${age}h old, $url"
+            case "$conclusion" in failure|timed_out|startup_failure) echo "::error::$repo last release run $conclusion ($url)"; fail=1;; esac
+            # A run waiting on a gate for more than a day was probably forgotten.
+            if [ "$status" != "completed" ] && [ "$age" -gt 24 ]; then echo "::error::$repo release run still $status after ${age}h ($url)"; fail=1; fi
+          done
+          exit $fail
