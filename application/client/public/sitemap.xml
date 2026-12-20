@@ -288,4 +288,20 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://www.woofi-developments.at/for/website-cost-and-time</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.woofi-developments.at/for/website-cost-and-time"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.woofi-developments.at/de/for/website-cost-and-time"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.woofi-developments.at/for/website-cost-and-time"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.woofi-developments.at/de/for/website-cost-and-time</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.woofi-developments.at/for/website-cost-and-time"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.woofi-developments.at/de/for/website-cost-and-time"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.woofi-developments.at/for/website-cost-and-time"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>
