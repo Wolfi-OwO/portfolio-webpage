@@ -23,12 +23,12 @@ version: '3.8'
 #     Container names use the Compose project directory (_application), so do
 #     not rely on `container_name:` here — leave auto-naming alone.
 #
-# ── Why the images come from a private ACR ───────────────────────────────────
+# ── Why the images come from a private registry ──────────────────────────────
 # The app is proprietary — there is no public image. The host pulls using the
-# `deploy` user's cached `docker login` (the ACR-PULL scope-map token, logged
-# in once outside of this repo, not read from .env), never passed into a
+# `deploy` user's cached `docker login ghcr.io` (logged in once outside of
+# this repo, not read from .env), never passed into a
 # container. The pull happens at `docker compose pull` time. Host .env only
-# needs ACR_SERVER; no ACR credential lives in this repo or in .env.
+# needs REGISTRY; no registry credential lives in this repo or in .env.
 
 # ── Where the resource limits come from ─────────────────────────────────────
 # The VM is 4 vCPU / 8 GB shared with preussen (docker-compose.prod.yml in the
@@ -66,15 +66,11 @@ version: '3.8'
 # admin API — see /opt/caddy-reload.sh on the VPS — never a container
 # restart), and only after that removes the old slot.
 # `/opt/portfolio/active_slot` on the VPS records which one Caddy currently
-# points at. Was `portfolio-web` in the ACR — that repository never existed
-# in the real registry. `az acr repository list --name globalcr01` on
-# 2026-09-04 shows exactly one portfolio repo, `portfolio-webpage`, and the
-# live `portfolio-app` Container App in Azure runs
-# globalcr01.azurecr.io/portfolio-webpage:v6.3.4 — this is the actual
-# production image, a single combined build (see the `jobs` note below for
-# why there is no second one).
+# points at. The image is `portfolio-webpage` (a `portfolio-web` repository
+# never existed): the production image, a single combined build (see the
+# `jobs` note below for why there is no second one).
 x-web: &web-base
-  image: ${ACR_SERVER:-portfolioacr.azurecr.io}/portfolio-webpage:${IMAGE_TAG:-latest}
+  image: ${REGISTRY:-ghcr.io/wolfi-owo}/portfolio-webpage:${IMAGE_TAG:-latest}
   build:
     context: .
     dockerfile: dockerfile
@@ -258,11 +254,11 @@ services:
   # unit's exact command, no `--profile` flag) from touching this service
   # at all, instead of failing the whole stack the way an unresolvable
   # `image:` on an always-on service just did. Once a real `portfolio-jobs`
-  # image is pushed to `globalcr01.azurecr.io`, delete this `profiles:` key
+  # image is pushed to ghcr.io, delete this `profiles:` key
   # (or start it explicitly with `COMPOSE_PROFILES=jobs docker compose ...`).
   jobs:
     profiles: ['jobs']
-    image: ${ACR_SERVER:-portfolioacr.azurecr.io}/portfolio-jobs:${IMAGE_TAG:-latest}
+    image: ${REGISTRY:-ghcr.io/wolfi-owo}/portfolio-jobs:${IMAGE_TAG:-latest}
     build:
       context: ./jobs
       dockerfile: dockerfile
