@@ -5,6 +5,7 @@
 // server image carries only the built client, not its sources. Change a title in both places.
 
 import { CASE_STUDIES, CASE_STUDY_ROUTES } from './case-studies.js';
+import { BLOG_POSTS, BLOG_ROUTES } from './blog.js';
 import { SEGMENTS, SEGMENT_ROUTES } from './segments.js';
 
 const SITE_NAME = 'Woofi Developments';
@@ -21,6 +22,8 @@ const PUBLIC_ROUTES = [
     '/impressum',
     '/case-studies',
     ...CASE_STUDY_ROUTES,
+    '/blog',
+    ...BLOG_ROUTES,
     ...SEGMENT_ROUTES,
 ];
 
@@ -126,6 +129,25 @@ for (const study of CASE_STUDIES) {
     META[`/case-studies/${study.slug}`] = {
         en: { title: `${study.name} Case Study`, description: study.en.summary },
         de: { title: `${study.name} Fallstudie`, description: study.de.summary },
+    };
+}
+
+META['/blog'] = {
+    en: {
+        title: 'Blog',
+        description:
+            'Short guides on what a small business website needs, what it costs and how a website project runs, from a web developer in Villach.',
+    },
+    de: {
+        title: 'Blog',
+        description:
+            'Kurze Ratgeber dazu, was eine Website für kleine Betriebe braucht, was sie kostet und wie ein Projekt abläuft, von einem Webentwickler in Villach.',
+    },
+};
+for (const post of BLOG_POSTS) {
+    META[`/blog/${post.slug}`] = {
+        en: { title: post.en.title, description: post.en.description },
+        de: { title: post.de.title, description: post.de.description },
     };
 }
 

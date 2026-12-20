@@ -304,4 +304,52 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://www.woofi-developments.at/blog</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.woofi-developments.at/blog"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.woofi-developments.at/de/blog"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.woofi-developments.at/blog"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.woofi-developments.at/de/blog</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.woofi-developments.at/blog"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.woofi-developments.at/de/blog"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.woofi-developments.at/blog"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.woofi-developments.at/blog/what-a-small-business-homepage-needs</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.woofi-developments.at/blog/what-a-small-business-homepage-needs"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.woofi-developments.at/de/blog/what-a-small-business-homepage-needs"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.woofi-developments.at/blog/what-a-small-business-homepage-needs"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.woofi-developments.at/de/blog/what-a-small-business-homepage-needs</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.woofi-developments.at/blog/what-a-small-business-homepage-needs"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.woofi-developments.at/de/blog/what-a-small-business-homepage-needs"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.woofi-developments.at/blog/what-a-small-business-homepage-needs"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.woofi-developments.at/blog/how-a-website-project-runs</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.woofi-developments.at/blog/how-a-website-project-runs"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.woofi-developments.at/de/blog/how-a-website-project-runs"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.woofi-developments.at/blog/how-a-website-project-runs"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.woofi-developments.at/de/blog/how-a-website-project-runs</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.woofi-developments.at/blog/how-a-website-project-runs"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.woofi-developments.at/de/blog/how-a-website-project-runs"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.woofi-developments.at/blog/how-a-website-project-runs"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
 </urlset>
