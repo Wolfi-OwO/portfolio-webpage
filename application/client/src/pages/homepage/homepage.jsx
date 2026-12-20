@@ -199,6 +199,19 @@ export default function Homepage() {
                                     }}
                                 />
                             </p>
+                            <p className="lead">
+                                <FormattedMessage
+                                    id="homepage.offer"
+                                    defaultMessage="I build websites for local businesses in Carinthia: from 600 EUR, usually live in 2 to 4 weeks, with a fixed price before work starts. <link>See what that includes</link>."
+                                    values={{
+                                        link: (chunks) => (
+                                            <Link to="/for/local-business" className="acc">
+                                                {chunks}
+                                            </Link>
+                                        ),
+                                    }}
+                                />
+                            </p>
                             <div className="hero2-links">
                                 <Link to="/contact">
                                     <FormattedMessage
