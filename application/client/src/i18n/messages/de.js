@@ -84,6 +84,8 @@ export default {
     'homepage.role': 'Fullstack-Entwickler, HTL Informatik abgeschlossen / Kärnten, Österreich',
     'homepage.bio':
         'Ich bin Phillip aus Kärnten und habe dieses Jahr die HTL für Informatik abgeschlossen. Ich baue und betreibe Fullstack-Produkte selbst, vom Code bis zum Server, und das erste zum Ausprobieren ist NetViz. Am liebsten arbeite ich dort, wo Daten und Machine Learning auf alltägliche Software treffen. Neben dem Code klettere und wandere ich. Mehr auf <link>LinkedIn</link>.',
+    'homepage.offer':
+        'Ich baue Websites für lokale Betriebe in Kärnten: ab 600 EUR, meist in 2 bis 4 Wochen online, mit Fixpreis vor Arbeitsbeginn. <link>Das ist enthalten</link>.',
     'homepage.technologies': 'Technologien, die ich nutze:',
 
     'availability.badge.openToWork': 'Offen für Arbeit',
