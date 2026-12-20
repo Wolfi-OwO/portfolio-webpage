@@ -124,6 +124,13 @@ function ServicesView() {
                 </section>
                 <p className="muted svc-note">
                     <FormattedMessage
+                        id="services.page.guides"
+                        defaultMessage="Planning a website? Two short guides cover <link>what a small business homepage needs and how a project runs</link>."
+                        values={{ link: (chunks) => <Link to="/blog">{chunks}</Link> }}
+                    />
+                </p>
+                <p className="muted svc-note">
+                    <FormattedMessage
                         id="services.page.note"
                         defaultMessage="Write to me with a few lines about what the thing should do and I reply with what it would take. Small jobs fit in now, bigger projects start in April 2027. <link>Get in touch</link>."
                         values={{ link: (chunks) => <Link to="/contact">{chunks}</Link> }}
