@@ -37,7 +37,7 @@ const META = {
         de: {
             title: 'Webentwicklung aus Villach, Kärnten',
             description:
-                'Woofi Developments entwickelt Websites, Webanwendungen und Android-Apps mit React, Node.js und Cloud-Technologien. Freelance-Webentwicklung aus Villach, Kärnten.',
+                'Woofi Developments entwickelt Websites, Webanwendungen und Android-Apps mit React und Node.js. Freelance-Webentwicklung aus Villach, Kärnten.',
         },
     },
     '/projects': {
