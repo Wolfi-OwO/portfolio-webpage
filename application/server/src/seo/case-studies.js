@@ -236,7 +236,7 @@ export const CASE_STUDIES = [
         de: {
             kind: 'Privates Back Office für einen Einzelbetrieb',
             summary:
-                'Ein ruhiger Ort für eine einzelne Inhaberin oder einen Inhaber: Lead-Pipeline, Angebote nach einer Website-Analyse, Zeiterfassung und österreichische Rechnungen, die nach der Ausstellung nicht mehr änderbar sind.',
+                'Ein ruhiger Ort für Ein-Personen-Betriebe: Lead-Pipeline, Angebote nach Website-Analyse, Zeiterfassung und österreichische Rechnungen, die fix bleiben.',
             problem:
                 'Ein Einzelbetrieb braucht Leads, Angebote, Projekte und Rechnungen. Team-CRMs bringen Rollen, Lizenzen und monatliche Gebühren mit, und in einer Tabelle kann ein Tippfehler die Buchhaltung umschreiben. Kaltakquise per Anruf oder E-Mail ist in Österreich eingeschränkt, also muss schon der Erstkontakt geplant werden.',
             decisions: [
