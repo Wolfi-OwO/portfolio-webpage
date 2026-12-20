@@ -499,22 +499,22 @@ export default function ActivityHeatmap() {
                                         const target = dayLink(day, meta);
 
                                         return (
-                                            <button
+                                            // Not a button on purpose: a 10 px cell cannot meet the 24 px target size,
+                                            // and the same repositories are reachable by keyboard in the lists below.
+                                            <span
                                                 key={day.date}
-                                                type="button"
-                                                disabled={!target}
-                                                aria-label={`${day.count} · ${day.date}`}
+                                                aria-hidden="true"
                                                 onMouseEnter={(e) => showTooltip(e, day)}
-                                                onFocus={(e) => showTooltip(e, day)}
                                                 onMouseLeave={() => setHovered(null)}
-                                                onBlur={() => setHovered(null)}
-                                                onClick={() => {
+                                                onClick={(e) => {
                                                     if (target) {
                                                         window.open(
                                                             target,
                                                             '_blank',
                                                             'noopener,noreferrer',
                                                         );
+                                                    } else {
+                                                        showTooltip(e, day);
                                                     }
                                                 }}
                                                 style={{ width: CELL, height: CELL }}
@@ -524,7 +524,7 @@ export default function ActivityHeatmap() {
                                                     target
                                                         ? 'cursor-pointer hover:ring-2 hover:ring-[var(--text)]'
                                                         : 'cursor-default'
-                                                } focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--text)]`}
+                                                }`}
                                             />
                                         );
                                     })}
