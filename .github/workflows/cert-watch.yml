@@ -1,0 +1,30 @@
+name: Certificate watch
+
+# Caddy renews certificates by itself; this is the alarm for the day it silently stops. A failed run emails the repo
+# owner through GitHub's normal workflow-failure notification, so no extra secret or service is needed.
+
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  expiry:
+    name: Days left on every public host
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check each certificate
+        run: |
+          fail=0
+          for host in www kontor burrow metrion netviz nutrilens status; do
+            h="$host.woofi-developments.at"
+            end=$(echo | openssl s_client -servername "$h" -connect "$h:443" 2>/dev/null | openssl x509 -noout -enddate | cut -d= -f2)
+            if [ -z "$end" ]; then echo "::error::$h: no certificate answered"; fail=1; continue; fi
+            days=$(( ( $(date -d "$end" +%s) - $(date +%s) ) / 86400 ))
+            echo "$h: $days days left (expires $end)"
+            if [ "$days" -lt 14 ]; then echo "::error::$h expires in $days days"; fail=1; fi
+          done
+          exit $fail
