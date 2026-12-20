@@ -303,6 +303,8 @@ export default {
     'services.page.price': 'Preis',
     'services.page.onRequest': 'Auf Anfrage',
     'services.page.ask': 'Dazu anfragen',
+    'services.page.guides':
+        'Eine Website geplant? Zwei kurze Ratgeber erklären, <link>was die Homepage eines Kleinbetriebs braucht und wie ein Projekt abläuft</link>.',
     'services.page.note':
         'Schreib mir ein paar Zeilen dazu, was das Ganze können soll, und ich antworte, was dafür nötig ist. Kleine Aufträge passen jetzt hinein, größere Projekte beginnen im April 2027. <link>Kontakt aufnehmen</link>.',
 
