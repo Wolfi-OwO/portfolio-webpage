@@ -11,7 +11,7 @@ export const SEGMENTS = [
             name: 'Local businesses',
             title: 'Web Developer in Villach, Carinthia',
             description:
-                'Web developer in Villach, Carinthia: a fast website for trades, restaurants, clinics and shops, with clear prices, legal pages included and live in 2 to 4 weeks.',
+                'Web developer in Villach, Carinthia: fast websites for trades, restaurants, clinics and shops. Clear prices, legal pages included, live in 2 to 4 weeks.',
             h1: 'A website your customers can actually use on a phone',
             lead: 'Opening hours, address, services and a way to get in touch, on a page that loads fast and works on every screen. No page builder, no monthly fee to a platform.',
             problems: [
@@ -48,7 +48,7 @@ export const SEGMENTS = [
             name: 'Lokale Betriebe',
             title: 'Website erstellen lassen in Villach, Kärnten',
             description:
-                'Website erstellen lassen in Villach und Kärnten: schnelle Seiten für Handwerk, Gastronomie, Praxen und Geschäfte, klare Preise, rechtliche Seiten inklusive, online in 2 bis 4 Wochen.',
+                'Website erstellen lassen in Villach und Kärnten: schnelle Seiten für Handwerk, Gastronomie und Praxen. Klare Preise, Rechtstexte inklusive, in 2 bis 4 Wochen.',
             h1: 'Eine Website, die auf dem Handy wirklich funktioniert',
             lead: 'Öffnungszeiten, Adresse, Leistungen und ein Weg, dich zu erreichen, auf einer Seite, die schnell lädt und auf jedem Bildschirm passt. Ohne Baukasten, ohne monatliche Gebühr an eine Plattform.',
             problems: [
@@ -202,7 +202,7 @@ export const SEGMENTS = [
             name: 'Startups und SaaS-Teams',
             title: 'Fullstack-Entwickler für Startups und SaaS',
             description:
-                'Fullstack-Unterstützung für Startups: React, Node.js, PostgreSQL, CI/CD und Hosting, im echten Betrieb erprobt. Fallstudien mit echten Architekturentscheidungen.',
+                'Fullstack-Hilfe für Startups: React, Node.js, PostgreSQL, CI/CD und Hosting, im Betrieb erprobt. Fallstudien mit echten Architekturentscheidungen.',
             h1: 'Ein MVP, das die ersten echten Nutzer übersteht',
             lead: 'React-Frontend, Node.js-API, PostgreSQL oder MongoDB, Tests, CI und ein Deployment, das man lesen kann. Ein Entwickler, der Produkte dieser Art gebaut hat und betreibt, daher kommen die Entscheidungen mit Begründung.',
             problems: [
@@ -242,7 +242,7 @@ export const SEGMENTS = [
             name: 'Hairdressers and beauty studios',
             title: 'Website for Hairdressers, Villach',
             description:
-                'A simple website for hairdressers, beauty and wellness studios in Villach and Carinthia: services, prices, opening hours and a way to book, working on every phone, from 600 EUR.',
+                'A simple website for hairdressers and beauty studios in Villach and Carinthia: services, prices, opening hours and booking, great on phones. From 600 EUR.',
             h1: 'A website that shows your services and gets you booked',
             lead: 'Your services and prices, your opening hours, photos of your work and a clear way to call or write, on a page that loads fast on a phone. No page builder and no monthly fee to a platform.',
             problems: [
@@ -279,7 +279,7 @@ export const SEGMENTS = [
             name: 'Friseure und Kosmetikstudios',
             title: 'Website für Friseure in Kärnten',
             description:
-                'Eine einfache Website für Friseure, Kosmetik- und Wellnessstudios in Villach und Kärnten: Leistungen, Preise, Öffnungszeiten und Terminanfrage, am Handy gut bedienbar, ab 600 Euro.',
+                'Eine einfache Website für Friseure und Kosmetikstudios in Villach und Kärnten: Leistungen, Preise, Öffnungszeiten, Terminanfrage, mobil gut. Ab 600 Euro.',
             h1: 'Eine Website, die deine Leistungen zeigt und Termine bringt',
             lead: 'Leistungen und Preise, Öffnungszeiten, Fotos deiner Arbeit und ein klarer Weg zum Anruf oder zur Nachricht, auf einer Seite, die am Handy schnell lädt. Ohne Baukasten und ohne monatliche Gebühr an eine Plattform.',
             problems: [
@@ -319,7 +319,7 @@ export const SEGMENTS = [
             name: 'Trades and craftspeople',
             title: 'Website for Trades in Carinthia',
             description:
-                'A clear website for electricians, carpenters, painters, plumbers and other trades in Villach and Carinthia: services, service area, references and a quick way to ask for a quote, from 600 EUR.',
+                'A clear website for electricians, carpenters, painters and plumbers in Villach and Carinthia: services, area, references, quote requests. From 600 EUR.',
             h1: 'A website that brings in quote requests',
             lead: 'What you do, where you work, a few photos of finished jobs and a short way to ask for a quote. On a page that works on a phone in the van and shows up when people search for your trade and town.',
             problems: [
@@ -356,7 +356,7 @@ export const SEGMENTS = [
             name: 'Handwerk und Gewerbe',
             title: 'Website für Handwerker in Kärnten',
             description:
-                'Eine klare Website für Elektriker, Tischler, Maler, Installateure und andere Gewerbe in Villach und Kärnten: Leistungen, Einsatzgebiet, Referenzen und schnelle Angebotsanfrage, ab 600 Euro.',
+                'Eine klare Website für Elektriker, Tischler, Maler und Installateure in Villach und Kärnten: Leistungen, Gebiet, Referenzen, Angebotsanfrage. Ab 600 Euro.',
             h1: 'Eine Website, die Anfragen für Angebote bringt',
             lead: 'Was du machst, wo du arbeitest, ein paar Fotos fertiger Arbeiten und ein kurzer Weg zur Angebotsanfrage. Auf einer Seite, die am Handy funktioniert und auftaucht, wenn jemand nach deinem Gewerbe und Ort sucht.',
             problems: [
@@ -396,7 +396,7 @@ export const SEGMENTS = [
             name: 'Cafes and restaurants',
             title: 'Website for Cafes in Carinthia',
             description:
-                'A fast website for cafes, restaurants and guesthouses in Villach and Carinthia: menu, opening hours, location and table reservation, readable on every phone, from 600 EUR.',
+                'A fast website for cafes, restaurants and guesthouses in Villach and Carinthia: menu, opening hours, location, reservations, phone-friendly. From 600 EUR.',
             h1: 'A website with the menu and opening hours people look for',
             lead: 'Menu, opening hours, address and a way to reserve a table, on a page that loads in a second on a phone. The things guests look up on the way to you are the first thing they see.',
             problems: [
@@ -433,7 +433,7 @@ export const SEGMENTS = [
             name: 'Cafés und Restaurants',
             title: 'Website für Cafés in Kärnten',
             description:
-                'Eine schnelle Website für Cafés, Restaurants und Gasthäuser in Villach und Kärnten: Speisekarte, Öffnungszeiten, Lage und Tischreservierung, auf jedem Handy lesbar, ab 600 Euro.',
+                'Eine schnelle Website für Cafés, Restaurants und Gasthäuser in Villach und Kärnten: Speisekarte, Öffnungszeiten, Lage, Reservierung, mobil lesbar. Ab 600 Euro.',
             h1: 'Eine Website mit Speisekarte und Öffnungszeiten, die man sucht',
             lead: 'Speisekarte, Öffnungszeiten, Adresse und ein Weg zur Tischreservierung, auf einer Seite, die am Handy in einer Sekunde lädt. Was Gäste auf dem Weg zu dir nachschlagen, sehen sie als Erstes.',
             problems: [
@@ -473,7 +473,7 @@ export const SEGMENTS = [
             name: 'Website cost and time',
             title: 'What a Website Costs in Austria',
             description:
-                'What a small business website costs in Austria, what drives the price and how long it takes: from 600 EUR, usually 2 to 4 weeks, with a fixed number in writing before work starts.',
+                'What a small business website costs in Austria, what drives the price and how long it takes: from 600 EUR, 2 to 4 weeks, fixed price in writing up front.',
             h1: 'What a website costs and how long it takes',
             lead: 'A small business website starts at 600 EUR and usually takes 2 to 4 weeks. Here is what moves the price up or down and what you can expect along the way.',
             problems: [
@@ -510,7 +510,7 @@ export const SEGMENTS = [
             name: 'Kosten und Dauer',
             title: 'Was eine Website kostet, Österreich',
             description:
-                'Was eine Website für kleine Betriebe in Österreich kostet, was den Preis bestimmt und wie lange es dauert: ab 600 EUR, meist 2 bis 4 Wochen, mit Fixpreis schriftlich vor Arbeitsbeginn.',
+                'Was eine Website für kleine Betriebe in Österreich kostet, was den Preis bestimmt und wie lange es dauert: ab 600 EUR, 2 bis 4 Wochen, Fixpreis vorab.',
             h1: 'Was eine Website kostet und wie lange sie dauert',
             lead: 'Eine Website für einen kleinen Betrieb startet bei 600 EUR und dauert meist 2 bis 4 Wochen. Hier steht, was den Preis verändert und was du unterwegs erwarten kannst.',
             problems: [
