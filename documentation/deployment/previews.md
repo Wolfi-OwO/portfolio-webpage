@@ -1,5 +1,12 @@
 ## PR preview infrastructure
 
+> **Status 2026-12-20.** Images now live in the private GitHub Container
+> Registry (`ghcr.io/wolfi-owo/...`); the Azure Container Registry
+> (`globalcr01`) is retired, so every `globalcr01.azurecr.io` path below is
+> historical. The Preussen repository is archived, so its preview app and the
+> "Preussen bot lock" section are kept only as a record of the design. Only
+> NetViz and the portfolio still run pull-request previews.
+
 Shared infrastructure on the Contabo VPS (167.86.115.79) for per-pull-request
 preview deployments of netviz, preussen (dashboard only) and nutrilens. Built
 2026-09-05. **This document covers the infrastructure only.** Wiring up the
@@ -208,7 +215,7 @@ choice the onboarding agent makes directly in `apps/nutrilens.conf`.
 ### Preussen bot lock
 
 A preview can only ever run the **dashboard**. `apps/preussen.conf` hardcodes
-`IMAGE=globalcr01.azurecr.io/preussen/web` — CI only ever supplies a `TAG`
+`IMAGE=globalcr01.azurecr.io/preussen/web` (historical path, see the status note) — CI only ever supplies a `TAG`
 (validated against a charset regex), never a repository path, so there is
 no input any workflow run — malicious or merely buggy — can pass through
 `run.sh` → `create.sh` that resolves to `.../preussen/bot`. This is a
