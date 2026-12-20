@@ -185,6 +185,7 @@ describe('customer landing pages', function () {
         'hairdressers-and-beauty',
         'trades-and-craftspeople',
         'cafes-and-restaurants',
+        'website-cost-and-time',
     ];
 
     it('are public pages in both languages with their own titles and descriptions', function () {

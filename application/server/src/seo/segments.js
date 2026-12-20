@@ -467,6 +467,83 @@ export const SEGMENTS = [
             cta: 'Erzähl mir von deinem Lokal',
         },
     },
+    {
+        slug: 'website-cost-and-time',
+        en: {
+            name: 'Website cost and time',
+            title: 'What a Website Costs in Austria',
+            description:
+                'What a small business website costs in Austria, what drives the price and how long it takes: from 600 EUR, usually 2 to 4 weeks, with a fixed number in writing before work starts.',
+            h1: 'What a website costs and how long it takes',
+            lead: 'A small business website starts at 600 EUR and usually takes 2 to 4 weeks. Here is what moves the price up or down and what you can expect along the way.',
+            problems: [
+                {
+                    title: 'The price depends on pages and features, not on hours spent',
+                    body: 'A one-page site with contact details costs far less than a site with a menu, bookings or a shop. Every extra feature is work, so the quote lists them one by one.',
+                },
+                {
+                    title: 'Quotes without a number are hard to compare',
+                    body: 'Some offers say "from" and end up much higher. You get a fixed price in writing after a short chat, before any work starts.',
+                },
+                {
+                    title: 'Running costs are easy to forget',
+                    body: 'Besides the build there is the domain and hosting. These are named in the quote, and the code and the domain stay yours, so you can move any time.',
+                },
+            ],
+            offer: [
+                {
+                    title: 'Price',
+                    body: 'From 600 EUR for a small business site. Work outside the agreed scope, such as later changes, is billed at 30 EUR per hour.',
+                },
+                {
+                    title: 'Time',
+                    body: 'Usually 2 to 4 weeks from the first chat to launch. You see a working version early and can change direction.',
+                },
+                {
+                    title: 'Payment',
+                    body: '50 percent deposit when you order, the rest on handover. After launch there is a 14-day round for feedback and fixes that is included.',
+                },
+            ],
+            cta: 'Ask for a fixed price',
+        },
+        de: {
+            name: 'Kosten und Dauer',
+            title: 'Was eine Website kostet, Österreich',
+            description:
+                'Was eine Website für kleine Betriebe in Österreich kostet, was den Preis bestimmt und wie lange es dauert: ab 600 EUR, meist 2 bis 4 Wochen, mit Fixpreis schriftlich vor Arbeitsbeginn.',
+            h1: 'Was eine Website kostet und wie lange sie dauert',
+            lead: 'Eine Website für einen kleinen Betrieb startet bei 600 EUR und dauert meist 2 bis 4 Wochen. Hier steht, was den Preis verändert und was du unterwegs erwarten kannst.',
+            problems: [
+                {
+                    title: 'Der Preis hängt von Seiten und Funktionen ab, nicht von Stunden',
+                    body: 'Eine einseitige Seite mit Kontaktdaten kostet deutlich weniger als eine mit Speisekarte, Buchung oder Shop. Jede zusätzliche Funktion ist Arbeit, deshalb listet das Angebot sie einzeln auf.',
+                },
+                {
+                    title: 'Angebote ohne feste Zahl lassen sich schwer vergleichen',
+                    body: 'Manche Angebote sagen "ab" und enden deutlich höher. Du bekommst nach einem kurzen Gespräch einen Fixpreis schriftlich, bevor die Arbeit beginnt.',
+                },
+                {
+                    title: 'Laufende Kosten vergisst man leicht',
+                    body: 'Neben dem Bau gibt es Domain und Hosting. Sie stehen im Angebot, und Code und Domain gehören dir, du kannst also jederzeit umziehen.',
+                },
+            ],
+            offer: [
+                {
+                    title: 'Preis',
+                    body: 'Ab 600 EUR für eine Seite für kleine Betriebe. Arbeit außerhalb des vereinbarten Umfangs, etwa spätere Änderungen, kostet 30 EUR pro Stunde.',
+                },
+                {
+                    title: 'Dauer',
+                    body: 'Meist 2 bis 4 Wochen vom ersten Gespräch bis zum Start. Du siehst früh eine lauffähige Version und kannst die Richtung ändern.',
+                },
+                {
+                    title: 'Zahlung',
+                    body: '50 Prozent Anzahlung bei Auftrag, der Rest bei Übergabe. Nach dem Start gibt es 14 Tage für Rückmeldungen und Korrekturen, die enthalten sind.',
+                },
+            ],
+            cta: 'Fixpreis anfragen',
+        },
+    },
 ];
 
 export const SEGMENT_ROUTES = SEGMENTS.map((s) => `/for/${s.slug}`);
