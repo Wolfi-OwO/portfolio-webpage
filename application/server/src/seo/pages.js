@@ -108,7 +108,7 @@ const META = {
         },
         de: {
             title: 'Impressum',
-            description: 'Impressum von Woofi Developments: Angaben gemäß § 5 ECG und § 25 MedienG, Anbieterkennzeichnung und Kontakt für woofi-developments.at.',
+            description: 'Angaben gemäß § 5 ECG und § 25 MedienG für woofi-developments.at.',
         },
     },
 };
