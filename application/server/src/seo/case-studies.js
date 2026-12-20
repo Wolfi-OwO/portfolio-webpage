@@ -206,7 +206,7 @@ export const CASE_STUDIES = [
         en: {
             kind: 'Private back office for a one-person business',
             summary:
-                'One quiet place for a single owner: a lead pipeline, proposals that follow a website analysis, time tracking and Austrian invoices that cannot be edited after issue.',
+                'One quiet place for a single owner: lead pipeline, proposals from a website analysis, time tracking and Austrian invoices that stay fixed after issue.',
             problem:
                 'A one-person web business needs leads, offers, projects and invoices, but team CRMs bring roles, seats and monthly fees, and a spreadsheet lets a typo rewrite the books. Cold calls and e-mails to businesses are restricted in Austria, so even the first contact has to be planned.',
             decisions: [
