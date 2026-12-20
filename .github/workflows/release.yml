@@ -159,6 +159,18 @@ jobs:
             BUILD_DATE=${{ needs.resolve-metadata.outputs.build_date }}
             VCS_REF=${{ github.sha }}
             APP_SOURCE=${{ github.server_url }}/${{ github.repository }}
+          labels: |
+            org.opencontainers.image.title=Woofi Developments website
+            org.opencontainers.image.description=Portfolio and status page of Woofi Developments: React frontend, Express API, MongoDB
+            org.opencontainers.image.url=https://www.woofi-developments.at
+            org.opencontainers.image.documentation=https://github.com/Wolfi-OwO/portfolio-webpage#readme
+            org.opencontainers.image.source=https://github.com/Wolfi-OwO/portfolio-webpage
+            org.opencontainers.image.vendor=Woofi Developments
+            org.opencontainers.image.authors=Wolfi-OwO
+            org.opencontainers.image.licenses=MIT
+            org.opencontainers.image.version=${{ needs.resolve-metadata.outputs.tag }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.created=${{ needs.resolve-metadata.outputs.build_date }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
@@ -203,6 +215,18 @@ jobs:
           tags: |
             ${{ needs.resolve-metadata.outputs.image_jobs }}:${{ needs.resolve-metadata.outputs.tag }}
             ${{ needs.resolve-metadata.outputs.image_jobs }}:latest
+          labels: |
+            org.opencontainers.image.title=Woofi Developments monitor jobs
+            org.opencontainers.image.description=Scheduled uptime checks that feed the Woofi Developments status page
+            org.opencontainers.image.url=https://status.woofi-developments.at
+            org.opencontainers.image.documentation=https://github.com/Wolfi-OwO/portfolio-webpage#readme
+            org.opencontainers.image.source=https://github.com/Wolfi-OwO/portfolio-webpage
+            org.opencontainers.image.vendor=Woofi Developments
+            org.opencontainers.image.authors=Wolfi-OwO
+            org.opencontainers.image.licenses=MIT
+            org.opencontainers.image.version=${{ needs.resolve-metadata.outputs.tag }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.created=${{ needs.resolve-metadata.outputs.build_date }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
