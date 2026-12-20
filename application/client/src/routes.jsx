@@ -22,6 +22,8 @@ const pages = [
         path: 'case-studies/:slug',
         lazy: page(() => import('./pages/case-studies-page/case-study-page.jsx')),
     },
+    { path: 'blog', lazy: page(() => import('./pages/blog-page/blog-page.jsx')) },
+    { path: 'blog/:slug', lazy: page(() => import('./pages/blog-page/blog-post-page.jsx')) },
     { path: 'for/:slug', lazy: page(() => import('./pages/segment-page/segment-page.jsx')) },
     { path: 'career', lazy: page(() => import('./pages/career-page/career-page.jsx')) },
     { path: 'services', lazy: page(() => import('./pages/services-page/services-page.jsx')) },

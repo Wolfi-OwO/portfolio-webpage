@@ -1,4 +1,5 @@
 import { CASE_STUDY_ROUTES } from './seo/case-studies.js';
+import { BLOG_ROUTES } from './seo/blog.js';
 import { SEGMENT_ROUTES } from './seo/segments.js';
 
 // Mirrors the paths defined in client/src/routes.jsx. Keep in sync if a route is added or removed there.
@@ -14,6 +15,8 @@ const CLIENT_PAGES = [
     '/secret',
     '/case-studies',
     ...CASE_STUDY_ROUTES,
+    '/blog',
+    ...BLOG_ROUTES,
     ...SEGMENT_ROUTES,
 ];
 // The German site lives under /de and mirrors every page.

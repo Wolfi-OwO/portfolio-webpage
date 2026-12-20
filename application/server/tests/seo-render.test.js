@@ -177,6 +177,30 @@ describe('case studies', function () {
     });
 });
 
+describe('blog', function () {
+    it('has an index and posts in both languages with their own titles', function () {
+        for (const route of ['/blog', '/blog/how-a-website-project-runs']) {
+            assert.ok(PUBLIC_ROUTES.includes(route));
+            assert.deepStrictEqual(parsePublicPath(`/de${route}`), { locale: 'de', route });
+            assert.ok(META[route].en.description.length > 60);
+        }
+        assert.notStrictEqual(
+            META['/blog/how-a-website-project-runs'].en.title,
+            META['/blog/how-a-website-project-runs'].de.title,
+        );
+    });
+
+    it('writes the steps and the published conditions into the page text', function () {
+        const en = renderBody('/blog/how-a-website-project-runs', 'en', {});
+        assert.ok(
+            en.includes('600 EUR') && en.includes('30 EUR per hour') && en.includes('14 days'),
+        );
+        const de = renderBody('/blog/how-a-website-project-runs', 'de', {});
+        assert.ok(de.includes('Fixangebot'));
+        assert.ok(renderBody('/blog', 'en', {}).includes('What a Small Business Homepage Needs'));
+    });
+});
+
 describe('customer landing pages', function () {
     const slugs = [
         'local-business',
