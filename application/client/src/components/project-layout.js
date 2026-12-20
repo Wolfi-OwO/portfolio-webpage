@@ -3,6 +3,7 @@
 export const SHOTS = {
     NetViz: '/shots/netviz.webp',
     Burrow: '/shots/burrow.webp',
+    Kontor: '/shots/kontor.webp',
     Metrion: '/shots/metrion.webp',
     Nutrilens: '/shots/nutrilens.webp',
     'Machine Learning Visualizer': '/shots/ml.webp',
