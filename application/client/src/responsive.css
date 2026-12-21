@@ -908,3 +908,44 @@ html .pw .cp-links a {
     text-decoration: underline;
     text-underline-offset: 3px;
 }
+
+/* The home hero is one screen on every display from a tablet to a 4K TV: it is at least the visible
+   height (header and footer taken off), and everything inside gives way to the height, not only the
+   width. Before, the status card got a seventh row and ran under the footer on a 1440x1035 window. */
+@media (min-width: 901px) {
+    html .pw .hero2 {
+        min-height: min(calc(100svh - 150px), 880px);
+        padding-block: clamp(12px, 3vh, 56px);
+    }
+    html .pw .hero2 h1 {
+        font-size: clamp(2.1rem, min(4.4vw, 7.2vh), 4.2rem);
+        margin-bottom: clamp(12px, 2.4vh, 24px);
+    }
+    html .pw .hero2 .who {
+        margin-bottom: clamp(12px, 2.6vh, 28px);
+    }
+    html .pw .hero2 .lead {
+        margin-bottom: clamp(12px, 2.4vh, 28px);
+    }
+    html .pw .now li {
+        padding-block: clamp(5px, 1.35vh, 14px);
+    }
+    html .pw .now-slot {
+        min-height: 0;
+    }
+}
+/* On a 4K screen at 100% the whole page is zoomed 1.3x (above), and svh is not: take that out of the height. */
+@media (min-width: 3000px) and (min-height: 1800px) {
+    html .pw .hero2 {
+        min-height: min(calc(100svh / 1.3 - 150px), 880px);
+    }
+}
+@media (min-width: 3000px) and (min-height: 1800px) {
+    #root {
+        min-height: calc(100svh / 1.3);
+    }
+    /* The app shell's own min-h-dvh sits inside the zoomed root, so it renders 1.3x taller than the screen. */
+    #root .min-h-dvh {
+        min-height: calc(100dvh / 1.3);
+    }
+}

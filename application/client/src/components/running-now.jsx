@@ -10,6 +10,7 @@ const LABEL = {
     Nutrilens: 'nutrition tracking',
     Portfolio: 'this site',
     'ML Visualizer': 'machine learning lessons',
+    Kontor: 'back office for one person',
 };
 const ORDER = [
     'Portfolio',
@@ -18,6 +19,7 @@ const ORDER = [
     'Network Visualizer',
     'Nutrilens',
     'ML Visualizer',
+    'Kontor',
 ];
 
 function meanLatency(group) {
@@ -42,9 +44,11 @@ export default function RunningNow() {
     // The slot keeps its height before the data arrives, so the content below does not jump.
     if (!data?.groups?.length) return <div className="now-slot" aria-hidden="true" />;
 
-    const rows = [...data.groups].sort(
-        (a, b) => (ORDER.indexOf(a.name) + 1 || 99) - (ORDER.indexOf(b.name) + 1 || 99),
-    );
+    // Only these seven apps are shown. A new monitor added later (a staging host, a test app) must not
+    // appear on the home page by itself; adding a product here is a deliberate decision.
+    const rows = data.groups
+        .filter((g) => ORDER.includes(g.name))
+        .sort((a, b) => ORDER.indexOf(a.name) - ORDER.indexOf(b.name));
     const newest = rows
         .flatMap((g) => g.monitors.map((m) => Date.parse(m.lastCheckedAt)))
         .filter(Number.isFinite)
