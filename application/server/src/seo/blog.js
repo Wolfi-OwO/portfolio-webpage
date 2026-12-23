@@ -6,6 +6,11 @@ export const BLOG_POSTS = [
     {
         slug: 'what-a-small-business-homepage-needs',
         date: '2026-12-20',
+        cover: '/blog/homepage-needs.svg',
+        coverAlt: {
+            en: 'Sketch of a small business homepage with opening hours, address and contact blocks',
+            de: 'Skizze einer Firmenwebsite mit Öffnungszeiten, Adresse und Kontaktfeldern',
+        },
         en: {
             title: 'What a Small Business Homepage Needs',
             description:
@@ -70,6 +75,11 @@ export const BLOG_POSTS = [
     {
         slug: 'how-a-website-project-runs',
         date: '2026-12-20',
+        cover: '/blog/project-steps.svg',
+        coverAlt: {
+            en: 'Timeline of four steps: chat, offer, build, launch, over two to four weeks',
+            de: 'Zeitleiste mit vier Schritten: Gespräch, Angebot, Umsetzung, Start, über zwei bis vier Wochen',
+        },
         en: {
             title: 'How a Website Project Runs, in 4 Steps',
             description:
@@ -127,6 +137,14 @@ export const BLOG_POSTS = [
 
 export const BLOG_ROUTES = BLOG_POSTS.map((p) => `/blog/${p.slug}`);
 
+// Rounded up, never below one minute; about 200 words a minute for plain prose.
+export const readingMinutes = (t) => {
+    const words = [t.intro, ...t.sections.map((x) => `${x.title} ${x.body}`), t.closing]
+        .join(' ')
+        .split(/\s+/).length;
+    return Math.max(1, Math.ceil(words / 200));
+};
+
 export const postBySlug = (slug) => BLOG_POSTS.find((p) => p.slug === slug);
 
 export const BLOG_COPY = {
@@ -134,14 +152,18 @@ export const BLOG_COPY = {
         h1: 'Blog',
         lead: 'Short guides on what a website needs, what it costs and how a project runs.',
         read: 'Read the guide',
+        minutes: (n) => `${n} min read`,
         back: 'All guides',
+        toc: 'In this guide',
         cta: 'Ask for a fixed price',
     },
     de: {
         h1: 'Blog',
         lead: 'Kurze Ratgeber dazu, was eine Website braucht, was sie kostet und wie ein Projekt abläuft.',
         read: 'Ratgeber lesen',
+        minutes: (n) => `${n} Min. Lesezeit`,
         back: 'Alle Ratgeber',
+        toc: 'In diesem Ratgeber',
         cta: 'Fixpreis anfragen',
     },
 };
