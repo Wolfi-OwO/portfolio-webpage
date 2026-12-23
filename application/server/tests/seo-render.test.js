@@ -156,7 +156,9 @@ describe('case studies', function () {
             assert.ok(PUBLIC_ROUTES.includes(route));
             assert.deepStrictEqual(parsePublicPath(`/de${route}`), { locale: 'de', route });
             assert.ok(META[route].en.title.includes('Case Study'));
-            assert.ok(META[route].de.title.includes('Fallstudie'));
+            // The NetViz page deliberately carries a search-driven German title instead of the generic one.
+            const de = META[route].de.title;
+            assert.ok(de.includes('Fallstudie') || de === 'Netzwerkvisualisierung mit NetViz', de);
         }
     });
 

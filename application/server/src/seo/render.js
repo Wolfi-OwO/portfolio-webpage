@@ -119,7 +119,7 @@ function renderCaseStudy(route, locale) {
     if (!study) return '';
     const text = study[locale];
     return (
-        `<h1>${esc(study.name)}: ${esc(text.kind)}</h1><p>${esc(text.summary)}</p>` +
+        `<h1>${esc(text.h1 ?? `${study.name}: ${text.kind}`)}</h1><p>${esc(text.summary)}</p>` +
         `<h2>${esc(copy.problem)}</h2><p>${esc(text.problem)}</p>` +
         `<h2>${esc(copy.decisions)}</h2>` +
         text.decisions.map((d) => `<h3>${esc(d.title)}</h3><p>${esc(d.body)}</p>`).join('') +

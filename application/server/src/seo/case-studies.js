@@ -113,6 +113,11 @@ export const CASE_STUDIES = [
         },
         de: {
             kind: 'Netzwerk-Designer und Paketsimulator',
+            // Search Console shows people typing "netzwerkvisualisierung"; the generic title and heading never said it.
+            h1: 'NetViz: Netzwerkvisualisierung und Paketsimulator',
+            metaTitle: 'Netzwerkvisualisierung mit NetViz',
+            metaDescription:
+                'Netzwerkvisualisierung im Browser: Topologie zeichnen, Geräte einschalten und simulierte Pakete Hop für Hop verfolgen. Mit CIDR-Rechner.',
             summary:
                 'Ein Browser-Werkzeug zum Zeichnen eines Netzwerks, Einschalten von Geräten und Beobachten simulierter Pakete Hop für Hop, mit eingebautem CIDR-Rechner.',
             problem:
