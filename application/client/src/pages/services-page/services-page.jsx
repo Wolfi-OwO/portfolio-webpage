@@ -103,8 +103,7 @@ function ServicesView() {
                                 <FormattedMessage
                                     id="services.page.ask"
                                     defaultMessage="Ask about this"
-                                />{' '}
-                                <span>→</span>
+                                />
                             </Link>
                         </article>
                     ))}

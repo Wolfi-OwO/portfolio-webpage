@@ -257,7 +257,7 @@ export default function Homepage() {
                         <Link className="btn ghost more" to="/projects">
                             <FormattedMessage
                                 id="homepage.allProjects"
-                                defaultMessage="All {count} projects →"
+                                defaultMessage="All {count} projects"
                                 values={{ count: projects.length }}
                             />
                         </Link>

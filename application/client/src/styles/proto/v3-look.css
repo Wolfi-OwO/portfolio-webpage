@@ -59,9 +59,9 @@
 
 .pw .btn {
     box-shadow: none;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    font-size: 0.76rem;
+    /* Sentence case: tracked capitals on every button read as a template tell in the slop scan. */
+    letter-spacing: 0;
+    font-size: 0.9rem;
 }
 .pw .btn.ghost {
     color: var(--text);

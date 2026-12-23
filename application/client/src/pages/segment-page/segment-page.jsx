@@ -28,7 +28,7 @@ function Segment({ segment }) {
                     <p className="lead">{text.lead}</p>
                     <div className="cs-links">
                         <Link className="btn" to="/contact">
-                            {text.cta} <span>→</span>
+                            {text.cta}
                         </Link>
                     </div>
                 </header>
@@ -78,7 +78,7 @@ function Segment({ segment }) {
                             {copy.caseLink}
                         </Link>
                         <Link className="btn" to="/contact">
-                            {text.cta} <span>→</span>
+                            {text.cta}
                         </Link>
                     </div>
                 </section>
