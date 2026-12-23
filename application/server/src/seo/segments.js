@@ -544,6 +544,91 @@ export const SEGMENTS = [
             cta: 'Fixpreis anfragen',
         },
     },
+    {
+        slug: 'api-integration',
+        en: {
+            name: 'Interfaces and integrations',
+            title: 'API and Interface Development in Carinthia',
+            description:
+                'REST APIs and interfaces for businesses in Klagenfurt and Carinthia: exchange data between systems automatically. 30 EUR per hour, written effort estimate first.',
+            h1: 'API and interface development for Klagenfurt and Carinthia',
+            lead: 'If someone at your company retypes data from one program into another, an interface can usually do that. I work from Villach for businesses in Klagenfurt and all of Carinthia.',
+            problems: [
+                {
+                    title: 'Data is entered twice',
+                    body: 'Orders, customer data or hours end up in two systems, and sooner or later the two disagree.',
+                },
+                {
+                    title: 'The export only runs by hand',
+                    body: 'Someone downloads a CSV file regularly and uploads it somewhere else. If that person is out, the work waits.',
+                },
+                {
+                    title: 'Errors are noticed too late',
+                    body: 'A transfer breaks and nobody notices. That is why a log and an error alert belong in the job from the start.',
+                },
+            ],
+            offer: [
+                {
+                    title: 'What I build',
+                    body: 'REST APIs with Node.js and Express, with sign-in and access keys. Connections to services that offer an API, webhooks or file exports. Databases with PostgreSQL or MongoDB. The interface described with OpenAPI so others can work with it, and run in containers on a server.',
+                },
+                {
+                    title: 'What I need to know first',
+                    body: 'Which two systems, which data, how often, and whether both have documentation or a test account. Whether a specific program can be connected I can only say once I have seen its interface.',
+                },
+                {
+                    title: 'Price and time',
+                    body: 'Hourly at 30 EUR. Before I start you get a written estimate of the effort. The code and the access credentials belong to you.',
+                },
+                {
+                    title: 'What backs this up',
+                    body: 'metrion accepts measurements through an API with a key and documents it with OpenAPI. NetViz and Burrow have their own interfaces behind the screen. The source code of all three is on GitHub.',
+                },
+            ],
+            cta: 'Describe your interface',
+        },
+        de: {
+            name: 'Schnittstellen und Anbindungen',
+            title: 'Schnittstellenentwicklung in Kärnten',
+            description:
+                'Schnittstellen und REST-APIs für Betriebe in Klagenfurt und Kärnten: Daten zwischen Systemen automatisch austauschen. 30 Euro pro Stunde.',
+            h1: 'Schnittstellenentwicklung für Klagenfurt und Kärnten',
+            lead: 'Wenn jemand bei dir Daten aus einem Programm abtippt, um sie in ein anderes einzutragen, kann das meist eine Schnittstelle erledigen. Ich sitze in Villach und arbeite für Betriebe in Klagenfurt und ganz Kärnten.',
+            problems: [
+                {
+                    title: 'Daten werden doppelt erfasst',
+                    body: 'Bestellungen, Kundendaten oder Zeiten landen in zwei Systemen, und irgendwann stimmen die beiden nicht mehr überein.',
+                },
+                {
+                    title: 'Der Export läuft nur von Hand',
+                    body: 'Jemand lädt regelmäßig eine CSV-Datei herunter und woanders wieder hoch. Fällt diese Person aus, bleibt die Arbeit liegen.',
+                },
+                {
+                    title: 'Fehler fallen zu spät auf',
+                    body: 'Eine Übertragung bricht ab und keiner merkt es. Deshalb gehören Protokoll und Fehlermeldung von Anfang an dazu.',
+                },
+            ],
+            offer: [
+                {
+                    title: 'Was ich baue',
+                    body: 'REST-APIs mit Node.js und Express, mit Anmeldung und Zugriffsschlüsseln. Anbindung von Diensten, die eine API, Webhooks oder Dateiexporte anbieten. Datenbanken mit PostgreSQL oder MongoDB. Die Schnittstelle beschrieben mit OpenAPI, damit auch andere damit arbeiten können, und Betrieb in Containern auf einem Server.',
+                },
+                {
+                    title: 'Was ich vorher wissen muss',
+                    body: 'Welche zwei Systeme, welche Daten, wie oft, und ob es zu beiden eine Dokumentation oder einen Testzugang gibt. Ob ein bestimmtes Programm angebunden werden kann, sage ich dir erst, wenn ich dessen Schnittstelle gesehen habe.',
+                },
+                {
+                    title: 'Preis und Dauer',
+                    body: 'Stundenweise mit 30 Euro. Vor Beginn bekommst du eine schriftliche Einschätzung zum Aufwand. Code und Zugangsdaten gehören dir.',
+                },
+                {
+                    title: 'Was das belegt',
+                    body: 'metrion nimmt Messwerte über eine API mit Schlüssel an und dokumentiert sie mit OpenAPI. NetViz und Burrow haben eigene Schnittstellen im Hintergrund. Der Quellcode der drei liegt auf GitHub.',
+                },
+            ],
+            cta: 'Schnittstelle beschreiben',
+        },
+    },
 ];
 
 export const SEGMENT_ROUTES = SEGMENTS.map((s) => `/for/${s.slug}`);
