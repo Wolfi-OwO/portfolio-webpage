@@ -14,6 +14,8 @@ import {
     urlFor,
 } from '../src/seo/render.js';
 import { PUBLIC_ROUTES, META } from '../src/seo/pages.js';
+import { BLOG_ROUTES } from '../src/seo/blog.js';
+import { SEGMENT_ROUTES } from '../src/seo/segments.js';
 
 /* ***************** DECLARE testfunctions *********************** */
 // The real source template, so a change to client/index.html that breaks a replacement fails here
@@ -271,6 +273,18 @@ describe('customer landing pages', function () {
             assert.ok(sitemap.includes(`<loc>https://www.woofi-developments.at/for/${slug}</loc>`));
             assert.ok(
                 sitemap.includes(`<loc>https://www.woofi-developments.at/de/for/${slug}</loc>`),
+            );
+        }
+        // The sitemap is a static file, so a page added to blog.js or segments.js without a line here went unlisted
+        // for days (the interface page and the cost post did). Every blog post is checked as well.
+        for (const route of [...SEGMENT_ROUTES, ...BLOG_ROUTES]) {
+            assert.ok(
+                sitemap.includes(`<loc>https://www.woofi-developments.at${route}</loc>`),
+                route,
+            );
+            assert.ok(
+                sitemap.includes(`<loc>https://www.woofi-developments.at/de${route}</loc>`),
+                route,
             );
         }
     });
