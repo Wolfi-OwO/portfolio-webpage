@@ -1,5 +1,5 @@
 import { CASE_STUDIES, INDEX_COPY, studyBySlug } from './case-studies.js';
-import { BLOG_POSTS, BLOG_COPY, postBySlug } from './blog.js';
+import { BLOG_POSTS, BLOG_COPY, postBySlug, paragraphs } from './blog.js';
 import { SEGMENT_COPY, segmentBySlug } from './segments.js';
 import { SITE_NAME, ORIGIN, PUBLIC_ROUTES, META, COPY } from './pages.js';
 
@@ -136,7 +136,7 @@ function renderBlog(route, locale) {
             `<h1>${esc(copy.h1)}</h1><p>${esc(copy.lead)}</p>` +
             BLOG_POSTS.map(
                 (p) =>
-                    `<article><h2>${esc(p[locale].title)}</h2><p>${esc(p[locale].description)}</p></article>`,
+                    `<article><img src="${p.cover}" alt="${esc(p.coverAlt[locale])}" width="1200" height="630"><h2>${esc(p[locale].title)}</h2><p>${esc(p[locale].description)}</p></article>`,
             ).join('')
         );
     }
@@ -145,7 +145,15 @@ function renderBlog(route, locale) {
     const text = post[locale];
     return (
         `<h1>${esc(text.title)}</h1><p>${esc(text.intro)}</p>` +
-        text.sections.map((d) => `<h2>${esc(d.title)}</h2><p>${esc(d.body)}</p>`).join('') +
+        `<img src="${post.cover}" alt="${esc(post.coverAlt[locale])}" width="1200" height="630">` +
+        text.sections
+            .map(
+                (d) =>
+                    `<h2>${esc(d.title)}</h2>${paragraphs(d.body)
+                        .map((b) => `<p>${esc(b)}</p>`)
+                        .join('')}`,
+            )
+            .join('') +
         `<p>${esc(text.closing)}</p>`
     );
 }

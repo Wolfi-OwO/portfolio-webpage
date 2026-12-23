@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="t"><title id="t">A small business homepage with hours, address and contact blocks</title>
+<rect width="1200" height="630" fill="#0b1020"/><circle cx="1080" cy="80" r="220" fill="#6d7cff" opacity=".10"/><circle cx="90" cy="600" r="200" fill="#3ddc97" opacity=".07"/>
+<g font-family="Inter,Segoe UI,Arial,sans-serif">
+<rect x="150" y="70" width="900" height="490" rx="18" fill="#141b33" stroke="#2a3558" stroke-width="2"/>
+<rect x="150" y="70" width="900" height="52" rx="18" fill="#1b2441"/><rect x="150" y="104" width="900" height="18" fill="#1b2441"/>
+<circle cx="182" cy="96" r="7" fill="#ff6b6b"/><circle cx="206" cy="96" r="7" fill="#ffb84d"/><circle cx="230" cy="96" r="7" fill="#3ddc97"/>
+<rect x="270" y="84" width="420" height="24" rx="12" fill="#0b1020"/><text x="290" y="101" font-size="14" fill="#8f9bc4">www.your-business.at</text>
+<rect x="190" y="150" width="330" height="26" rx="6" fill="#e8ecff"/><rect x="190" y="190" width="250" height="26" rx="6" fill="#e8ecff"/>
+<rect x="190" y="236" width="400" height="12" rx="6" fill="#4d5a85"/><rect x="190" y="258" width="340" height="12" rx="6" fill="#4d5a85"/>
+<rect x="190" y="292" width="170" height="44" rx="10" fill="#6d7cff"/><text x="275" y="321" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">Call us</text>
+<rect x="680" y="150" width="330" height="190" rx="14" fill="#1f2a4d" stroke="#2a3558" stroke-width="2"/>
+<path d="M700 320l70-70 50 44 60-84 110 110z" fill="#3ddc97" opacity=".55"/><circle cx="930" cy="196" r="20" fill="#ffb84d"/>
+<g>
+<rect x="190" y="378" width="248" height="150" rx="14" fill="#1b2441" stroke="#2a3558" stroke-width="2"/>
+<circle cx="224" cy="414" r="16" fill="#6d7cff" opacity=".25"/><circle cx="224" cy="414" r="6" fill="#6d7cff"/>
+<text x="252" y="420" font-size="18" font-weight="700" fill="#e8ecff">Opening hours</text>
+<text x="214" y="456" font-size="15" fill="#aab4d8">Mon to Fri  8:00 to 17:00</text><text x="214" y="482" font-size="15" fill="#aab4d8">Saturday  9:00 to 12:00</text>
+<rect x="476" y="378" width="248" height="150" rx="14" fill="#1b2441" stroke="#2a3558" stroke-width="2"/>
+<circle cx="510" cy="414" r="16" fill="#3ddc97" opacity=".25"/><circle cx="510" cy="414" r="6" fill="#3ddc97"/>
+<text x="538" y="420" font-size="18" font-weight="700" fill="#e8ecff">Address</text>
+<text x="500" y="456" font-size="15" fill="#aab4d8">Main street, your town</text><text x="500" y="482" font-size="15" fill="#aab4d8">Parking at the door</text>
+<rect x="762" y="378" width="248" height="150" rx="14" fill="#1b2441" stroke="#2a3558" stroke-width="2"/>
+<circle cx="796" cy="414" r="16" fill="#ffb84d" opacity=".25"/><circle cx="796" cy="414" r="6" fill="#ffb84d"/>
+<text x="824" y="420" font-size="18" font-weight="700" fill="#e8ecff">Get in touch</text>
+<text x="786" y="456" font-size="15" fill="#aab4d8">Phone and e-mail</text><text x="786" y="482" font-size="15" fill="#aab4d8">Answer within a day</text>
+</g></g></svg>

@@ -213,7 +213,11 @@ describe('blog', function () {
             en.includes('600 EUR') && en.includes('30 EUR per hour') && en.includes('14 days'),
         );
         const de = renderBody('/blog/how-a-website-project-runs', 'de', {});
-        assert.ok(de.includes('Fixangebot'));
+        assert.ok(
+            de.includes('600 EUR') && de.includes('30 EUR pro Stunde') && de.includes('14 Tage'),
+        );
+        const cost = renderBody('/blog/what-a-small-business-website-costs', 'de', {});
+        assert.ok(cost.includes('Fixpreis') && cost.includes('50 Prozent'));
         assert.ok(renderBody('/blog', 'en', {}).includes('What a Small Business Homepage Needs'));
     });
 });

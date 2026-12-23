@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="t"><title id="t">Four steps of a website project: chat, offer, build, launch over two to four weeks</title>
+<rect width="1200" height="630" fill="#0b1020"/><circle cx="120" cy="80" r="220" fill="#6d7cff" opacity=".10"/><circle cx="1100" cy="590" r="210" fill="#ffb84d" opacity=".07"/>
+<g font-family="Inter,Segoe UI,Arial,sans-serif">
+<path d="M170 300H1030" stroke="#2a3558" stroke-width="4" stroke-linecap="round"/><path d="M170 300H740" stroke="#6d7cff" stroke-width="4" stroke-linecap="round"/>
+<g text-anchor="middle">
+<circle cx="170" cy="300" r="34" fill="#6d7cff"/><text x="170" y="311" font-size="30" font-weight="800" fill="#fff">1</text>
+<text x="170" y="368" font-size="24" font-weight="700" fill="#e8ecff">Chat</text><text x="170" y="398" font-size="16" fill="#aab4d8">Goals and audience</text>
+<circle cx="455" cy="300" r="34" fill="#6d7cff"/><text x="455" y="311" font-size="30" font-weight="800" fill="#fff">2</text>
+<text x="455" y="368" font-size="24" font-weight="700" fill="#e8ecff">Offer</text><text x="455" y="398" font-size="16" fill="#aab4d8">Fixed price in writing</text>
+<circle cx="740" cy="300" r="34" fill="#6d7cff"/><text x="740" y="311" font-size="30" font-weight="800" fill="#fff">3</text>
+<text x="740" y="368" font-size="24" font-weight="700" fill="#e8ecff">Build</text><text x="740" y="398" font-size="16" fill="#aab4d8">Feedback round included</text>
+<circle cx="1030" cy="300" r="34" fill="#141b33" stroke="#3ddc97" stroke-width="4"/><path d="M1014 301l11 11 20-23" fill="none" stroke="#3ddc97" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1030" y="368" font-size="24" font-weight="700" fill="#e8ecff">Launch</text><text x="1030" y="398" font-size="16" fill="#aab4d8">Live on your domain</text>
+</g>
+<rect x="170" y="140" width="860" height="62" rx="14" fill="#141b33" stroke="#2a3558" stroke-width="2"/>
+<text x="600" y="179" font-size="22" font-weight="700" fill="#e8ecff" text-anchor="middle">Usually 2 to 4 weeks from first message to launch</text>
+<g font-size="15" fill="#8f9bc4" text-anchor="middle"><text x="170" y="470">Day 1</text><text x="455" y="470">Week 1</text><text x="740" y="470">Weeks 2 to 3</text><text x="1030" y="470">Week 4</text></g>
+</g></svg>
