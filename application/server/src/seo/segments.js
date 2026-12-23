@@ -46,7 +46,7 @@ export const SEGMENTS = [
         },
         de: {
             name: 'Lokale Betriebe',
-            title: 'Website erstellen lassen in Villach, Kärnten',
+            title: 'Website erstellen lassen in Villach',
             description:
                 'Website erstellen lassen in Villach und Kärnten: schnelle Seiten für Handwerk, Gastronomie und Praxen. Klare Preise, Rechtstexte inklusive, in 2 bis 4 Wochen.',
             h1: 'Eine Website, die auf dem Handy wirklich funktioniert',
@@ -163,7 +163,7 @@ export const SEGMENTS = [
         slug: 'startups',
         en: {
             name: 'Startups and SaaS teams',
-            title: 'Fullstack Developer for Startups and SaaS',
+            title: 'Fullstack Developer for SaaS Startups',
             description:
                 'Fullstack help for startups: React, Node.js, PostgreSQL, CI/CD and hosting, shipped and run in production. Case studies with real architecture decisions.',
             h1: 'An MVP that can survive its first real users',
@@ -200,7 +200,7 @@ export const SEGMENTS = [
         },
         de: {
             name: 'Startups und SaaS-Teams',
-            title: 'Fullstack-Entwickler für Startups und SaaS',
+            title: 'Fullstack-Entwickler für SaaS-Startups',
             description:
                 'Fullstack-Hilfe für Startups: React, Node.js, PostgreSQL, CI/CD und Hosting, im Betrieb erprobt. Fallstudien mit echten Architekturentscheidungen.',
             h1: 'Ein MVP, das die ersten echten Nutzer übersteht',
@@ -548,9 +548,9 @@ export const SEGMENTS = [
         slug: 'api-integration',
         en: {
             name: 'Interfaces and integrations',
-            title: 'API and Interface Development in Carinthia',
+            title: 'API Development in Carinthia',
             description:
-                'REST APIs and interfaces for businesses in Klagenfurt and Carinthia: exchange data between systems automatically. 30 EUR per hour, written effort estimate first.',
+                'REST APIs and interfaces for businesses in Klagenfurt and Carinthia: exchange data between systems automatically. 30 EUR per hour, written estimate first.',
             h1: 'API and interface development for Klagenfurt and Carinthia',
             lead: 'If someone at your company retypes data from one program into another, an interface can usually do that. I work from Villach for businesses in Klagenfurt and all of Carinthia.',
             problems: [

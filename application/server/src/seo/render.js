@@ -94,10 +94,11 @@ const money = (n, locale) =>
 const list = (items) =>
     items.length ? `<ul>${items.map((i) => `<li>${i}</li>`).join('')}</ul>` : '';
 
-function projectItem(p, techNames) {
+// The level follows the page: a skipped heading level breaks the outline screen readers and crawlers build.
+function projectItem(p, techNames, level) {
     const tech = (p.technologies ?? []).map((id) => techNames[String(id)]).filter(Boolean);
     return (
-        `<article><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p>` +
+        `<article><h${level}>${esc(p.title)}</h${level}><p>${esc(p.description)}</p>` +
         (tech.length ? `<p>${esc(tech.join(', '))}</p>` : '') +
         '</article>'
     );
@@ -201,7 +202,7 @@ function renderBody(route, locale, data) {
             .filter(Boolean);
         return (
             `<h1>${esc(copy.h1)}</h1><p>${esc(copy.role)}</p><p>${esc(copy.bio)}</p>` +
-            `<h2>${esc(copy.selected)}</h2>${featured.map((p) => projectItem(p, techNames)).join('')}`
+            `<h2>${esc(copy.selected)}</h2>${featured.map((p) => projectItem(p, techNames, 3)).join('')}`
         );
     }
     if (kind === 'services') {
@@ -218,7 +219,7 @@ function renderBody(route, locale, data) {
         return `<h1>${esc(copy.h1)}</h1>${cards}<p>${esc(copy.note)}</p>`;
     }
     if (kind === 'projects') {
-        return `<h1>${esc(copy.h1)}</h1><p>${esc(copy.lead)}</p>${projects.map((p) => projectItem(p, techNames)).join('')}`;
+        return `<h1>${esc(copy.h1)}</h1><p>${esc(copy.lead)}</p>${projects.map((p) => projectItem(p, techNames, 2)).join('')}`;
     }
     if (kind === 'career') {
         const entry = (e) =>

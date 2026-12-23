@@ -71,7 +71,7 @@ export const BLOG_POSTS = [
         slug: 'how-a-website-project-runs',
         date: '2026-12-20',
         en: {
-            title: 'How a Website Project Runs, Step by Step',
+            title: 'How a Website Project Runs, in 4 Steps',
             description:
                 'How a website project runs from the first chat to launch: four steps, usually 2 to 4 weeks, with a fixed price before work starts.',
             intro: 'A small business website usually takes 2 to 4 weeks from the first message to launch. This is what happens in between, so nothing comes as a surprise.',
