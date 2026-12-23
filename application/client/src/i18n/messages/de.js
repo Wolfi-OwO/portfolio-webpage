@@ -8,6 +8,7 @@ export default {
     'nav.career': 'Werdegang',
     'nav.services': 'Leistungen',
     'nav.caseStudies': 'Fallstudien',
+    'nav.blog': 'Blog',
     'nav.menu': 'Menü',
     'nav.menuClose': 'Menü schließen',
     'attachments.title': 'Anhänge',

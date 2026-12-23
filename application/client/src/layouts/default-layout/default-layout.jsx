@@ -267,6 +267,10 @@ export default function DefaultLayout() {
                             <FormattedMessage id="nav.caseStudies" defaultMessage="Case studies" />
                         </NavLink>
 
+                        <NavLink to="/blog" className={navLinkClasses}>
+                            <FormattedMessage id="nav.blog" defaultMessage="Blog" />
+                        </NavLink>
+
                         {/* Only here once the combo has been typed. Fades in rather
                             than popping, so it reads as something appearing. */}
                         {secretFound && (
@@ -469,6 +473,7 @@ export default function DefaultLayout() {
                             ['/career', 'nav.career', 'Career'],
                             ['/services', 'nav.services', 'Services'],
                             ['/case-studies', 'nav.caseStudies', 'Case studies'],
+                            ['/blog', 'nav.blog', 'Blog'],
                             ['/contact', 'footer.contact', 'Contact'],
                         ].map(([to, id, label]) => (
                             <NavLink
