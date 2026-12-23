@@ -53,14 +53,29 @@ describe('parsePublicPath', function () {
     });
 });
 
+describe('search result lengths', function () {
+    it('keeps every title and description inside what a result page shows', function () {
+        for (const [route, byLocale] of Object.entries(META)) {
+            for (const [locale, { title, description }] of Object.entries(byLocale)) {
+                const full =
+                    route === '/'
+                        ? `Woofi Developments: ${title}`
+                        : `${title} - Woofi Developments`;
+                assert.ok(full.length <= 60, `${locale} ${route} title is ${full.length}`);
+                assert.ok(
+                    description.length >= 70 && description.length <= 160,
+                    `${locale} ${route} description is ${description.length}`,
+                );
+            }
+        }
+    });
+});
+
 describe('applyToTemplate', function () {
     it('gives a German page its own title, description, canonical and language', function () {
         const html = applyToTemplate(template, { route: '/services', locale: 'de' });
         assert.match(html, /<html lang="de"/);
-        assert.match(
-            html,
-            /<title>Website erstellen lassen: Leistungen, Preise - Woofi Developments<\/title>/,
-        );
+        assert.match(html, /<title>Website erstellen lassen: Preise - Woofi Developments<\/title>/);
         assert.match(
             html,
             /rel="canonical"\s+href="https:\/\/www\.woofi-developments\.at\/de\/services"/,

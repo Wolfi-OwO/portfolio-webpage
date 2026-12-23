@@ -71,7 +71,7 @@ const META = {
                 'What Wolfi builds: websites, web applications, Android apps and desktop software, with plain prices.',
         },
         de: {
-            title: 'Website erstellen lassen: Leistungen, Preise',
+            title: 'Website erstellen lassen: Preise',
             description:
                 'Websites, Webanwendungen, Android- und Desktop-Apps vom Freelancer in Villach. Mit klaren Preisen und ohne Baukasten-Ballast.',
         },
@@ -102,13 +102,14 @@ const META = {
     },
     '/impressum': {
         en: {
-            title: 'Impressum',
+            title: 'Impressum (Legal Notice)',
             description:
                 'Information pursuant to §5 ECG and §25 MedienG for woofi-developments.at.',
         },
         de: {
             title: 'Impressum',
-            description: 'Angaben gemäß § 5 ECG und § 25 MedienG für woofi-developments.at.',
+            description:
+                'Angaben gemäß § 5 ECG und § 25 MedienG: wer hinter woofi-developments.at steht.',
         },
     },
 };
@@ -145,7 +146,7 @@ META['/blog'] = {
             'Short guides on what a small business website needs, what it costs and how a website project runs, from a web developer in Villach.',
     },
     de: {
-        title: 'Blog',
+        title: 'Website-Ratgeber',
         description:
             'Kurze Ratgeber dazu, was eine Website für kleine Betriebe braucht, was sie kostet und wie ein Projekt abläuft, von einem Webentwickler in Villach.',
     },
