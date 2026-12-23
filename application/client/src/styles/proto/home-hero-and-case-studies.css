@@ -308,8 +308,8 @@
     margin-inline: auto;
     /* .page spaces its children 76px apart, which left a hole under every heading here. */
     gap: 0;
-    /* Breathing room so the last block never sits against the fixed footer bar. */
-    margin-bottom: 48px;
+    /* The footer bar is fixed, so the last block needs its own room above it to be scrollable into view. */
+    padding-bottom: 96px;
 }
 .pw .bl-meta {
     display: flex;
@@ -336,7 +336,9 @@
     border: 1px solid var(--line);
     border-radius: var(--r, 14px);
     background: var(--surface, transparent);
-    transition: border-color 200ms var(--ease, ease), transform 200ms var(--ease, ease);
+    transition:
+        border-color 200ms var(--ease, ease),
+        transform 200ms var(--ease, ease);
 }
 .pw .bl-card:hover {
     border-color: var(--accent);
@@ -431,8 +433,15 @@
     line-height: 1.2;
 }
 .pw .bl-article p {
+    margin: 0;
     font-size: 1.05rem;
     line-height: 1.7;
+}
+.pw .bl-article p + p {
+    margin-top: 16px;
+}
+.pw .bl-article h2 {
+    margin-bottom: 12px;
 }
 .pw .bl-closing {
     margin-top: 48px;

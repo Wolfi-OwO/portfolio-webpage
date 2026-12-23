@@ -1,5 +1,5 @@
 import { CASE_STUDIES, INDEX_COPY, studyBySlug } from './case-studies.js';
-import { BLOG_POSTS, BLOG_COPY, postBySlug } from './blog.js';
+import { BLOG_POSTS, BLOG_COPY, postBySlug, paragraphs } from './blog.js';
 import { SEGMENT_COPY, segmentBySlug } from './segments.js';
 import { SITE_NAME, ORIGIN, PUBLIC_ROUTES, META, COPY } from './pages.js';
 
@@ -146,7 +146,14 @@ function renderBlog(route, locale) {
     return (
         `<h1>${esc(text.title)}</h1><p>${esc(text.intro)}</p>` +
         `<img src="${post.cover}" alt="${esc(post.coverAlt[locale])}" width="1200" height="630">` +
-        text.sections.map((d) => `<h2>${esc(d.title)}</h2><p>${esc(d.body)}</p>`).join('') +
+        text.sections
+            .map(
+                (d) =>
+                    `<h2>${esc(d.title)}</h2>${paragraphs(d.body)
+                        .map((b) => `<p>${esc(b)}</p>`)
+                        .join('')}`,
+            )
+            .join('') +
         `<p>${esc(text.closing)}</p>`
     );
 }

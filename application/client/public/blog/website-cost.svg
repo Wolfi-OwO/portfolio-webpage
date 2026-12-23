@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="t"><title id="t">Three price facts for a small business website</title>
+<rect width="1200" height="630" fill="#0b1020"/><circle cx="1050" cy="90" r="230" fill="#6d7cff" opacity=".10"/><circle cx="110" cy="580" r="200" fill="#3ddc97" opacity=".07"/>
+<g font-family="Inter,Segoe UI,Arial,sans-serif">
+<rect x="120" y="150" width="300" height="330" rx="18" fill="#141b33" stroke="#2a3558" stroke-width="2"/>
+<text x="150" y="205" font-size="18" fill="#8f9bc4">Websites start at</text>
+<text x="150" y="300" font-size="86" font-weight="800" fill="#e8ecff">600</text><text x="150" y="350" font-size="28" font-weight="700" fill="#6d7cff">EUR, fixed price</text>
+<text x="150" y="410" font-size="17" fill="#aab4d8">Written down before</text><text x="150" y="436" font-size="17" fill="#aab4d8">any work starts</text>
+<rect x="450" y="150" width="300" height="330" rx="18" fill="#141b33" stroke="#2a3558" stroke-width="2"/>
+<text x="480" y="205" font-size="18" fill="#8f9bc4">Paid in two parts</text>
+<rect x="480" y="240" width="240" height="26" rx="13" fill="#0b1020"/><rect x="480" y="240" width="120" height="26" rx="13" fill="#3ddc97"/>
+<text x="480" y="325" font-size="54" font-weight="800" fill="#e8ecff">50 %</text><text x="480" y="365" font-size="22" font-weight="700" fill="#3ddc97">when you order</text>
+<text x="480" y="410" font-size="17" fill="#aab4d8">The rest is due</text><text x="480" y="436" font-size="17" fill="#aab4d8">at launch</text>
+<rect x="780" y="150" width="300" height="330" rx="18" fill="#141b33" stroke="#2a3558" stroke-width="2"/>
+<text x="810" y="205" font-size="18" fill="#8f9bc4">Work outside the scope</text>
+<text x="810" y="300" font-size="86" font-weight="800" fill="#e8ecff">30</text><text x="810" y="350" font-size="28" font-weight="700" fill="#ffb84d">EUR per hour</text>
+<text x="810" y="410" font-size="17" fill="#aab4d8">Agreed with you</text><text x="810" y="436" font-size="17" fill="#aab4d8">before it starts</text>
+</g></svg>

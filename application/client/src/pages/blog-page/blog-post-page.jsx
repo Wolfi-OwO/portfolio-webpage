@@ -2,7 +2,12 @@ import { useIntl } from 'react-intl';
 import { useParams } from 'react-router-dom';
 import { Link } from '../../i18n/router-links.jsx';
 import { usePublicPageMeta } from '../../hooks/usePublicPageMeta.js';
-import { BLOG_COPY, postBySlug, readingMinutes } from '../../../../server/src/seo/blog.js';
+import {
+    BLOG_COPY,
+    postBySlug,
+    readingMinutes,
+    paragraphs,
+} from '../../../../server/src/seo/blog.js';
 
 export default function BlogPostPage() {
     const { slug } = useParams();
@@ -47,7 +52,9 @@ function Post({ post }) {
                         {text.sections.map((s, i) => (
                             <section id={`s${i + 1}`} key={s.title}>
                                 <h2>{s.title}</h2>
-                                <p>{s.body}</p>
+                                {paragraphs(s.body).map((b) => (
+                                    <p key={b}>{b}</p>
+                                ))}
                             </section>
                         ))}
                         <p className="bl-closing">{text.closing}</p>
