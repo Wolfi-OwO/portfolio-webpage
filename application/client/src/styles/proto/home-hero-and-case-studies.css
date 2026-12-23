@@ -306,6 +306,8 @@
 .pw .bl-page {
     max-width: 1120px;
     margin-inline: auto;
+    /* .page spaces its children 76px apart, which left a hole under every heading here. */
+    gap: 0;
 }
 .pw .bl-meta {
     display: flex;
@@ -315,6 +317,10 @@
     margin: 0 0 12px;
     color: var(--muted);
     font-size: 0.9rem;
+}
+.pw .bl-page .page-h {
+    margin-bottom: 0;
+    padding-bottom: 0;
 }
 .pw .bl-list {
     display: grid;
@@ -378,11 +384,19 @@
     margin: 0;
 }
 .pw .bl-head {
-    max-width: 800px;
-    margin-bottom: 32px;
+    max-width: 820px;
+    margin: 8px 0 32px;
+}
+.pw .bl-page .cs-back {
+    margin-bottom: 0;
 }
 .pw .bl-head h1 {
-    margin-bottom: 16px;
+    margin: 0 0 16px;
+    font-size: clamp(2rem, 4.6vw, 3.4rem);
+    line-height: 1.08;
+}
+.pw .bl-head .lead {
+    max-width: 60ch;
 }
 .pw .bl-hero {
     margin: 0 0 48px;
@@ -435,6 +449,7 @@
     text-transform: uppercase;
 }
 .pw .bl-toc ol {
+    font-family: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif;
     display: grid;
     gap: 10px;
     margin: 0;
@@ -442,6 +457,7 @@
     list-style: none;
 }
 .pw .bl-toc a {
+    font-family: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif;
     color: var(--muted);
     font-size: 0.95rem;
     line-height: 1.35;
