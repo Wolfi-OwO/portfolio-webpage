@@ -254,7 +254,7 @@ export const BLOG_POSTS = [
                 'If you want a number for your own case, describe the business and what the site should do, and ask for a fixed price. The first conversation is free and commits you to nothing.',
         },
         de: {
-            title: 'Was eine Website für kleine Betriebe kostet',
+            title: 'Was eine Website für Betriebe kostet',
             description:
                 'Was eine Website für kleine Betriebe kostet: Preise ab 600 EUR, 50 Prozent bei Auftrag, 30 EUR pro Stunde für Zusätze. Was der Preis abdeckt.',
             intro: 'Angebote für dieselbe Website können sich um das Zehnfache unterscheiden, denn "eine Website" kann eine einseitige Visitenkarte sein oder ein Shop mit Konten und Zahlungen. Die nützliche Frage lautet, was ein Preis enthält und was passiert, wenn du etwas zusätzlich willst. So gehe ich damit um.',
