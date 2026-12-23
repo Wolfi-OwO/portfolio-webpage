@@ -24,7 +24,7 @@ function CaseStudy({ study }) {
                 </Link>
                 <header className="page-h">
                     <p className="kicker">{text.kind}</p>
-                    <h1>{study.name}</h1>
+                    <h1>{text.h1 ?? study.name}</h1>
                     <p className="lead">{text.summary}</p>
                     <ul className="cs-stack" aria-label={copy.stack}>
                         {study.stack.map((t) => (

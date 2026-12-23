@@ -30,14 +30,14 @@ const PUBLIC_ROUTES = [
 const META = {
     '/': {
         en: {
-            title: 'Web Development from Villach, Austria',
+            title: 'Websites and Web Apps from Villach',
             description:
-                'Woofi Developments builds modern web applications with React, Node.js, and cloud technologies - fullstack software development based in Carinthia, Austria.',
+                'Websites, web applications and API development from Villach, Carinthia. Websites from 600 EUR, smaller jobs 30 EUR per hour, live demos to try.',
         },
         de: {
-            title: 'Webentwicklung aus Villach, Kärnten',
+            title: 'Websites und Web-Apps aus Villach',
             description:
-                'Woofi Developments entwickelt Websites, Webanwendungen und Android-Apps mit React und Node.js. Freelance-Webentwicklung aus Villach, Kärnten.',
+                'Websites, Webanwendungen und Schnittstellen aus Villach, Kärnten. Websites ab 600 Euro, kleinere Aufträge 30 Euro pro Stunde, Demos zum Ausprobieren.',
         },
     },
     '/projects': {
@@ -127,8 +127,14 @@ META['/case-studies'] = {
 };
 for (const study of CASE_STUDIES) {
     META[`/case-studies/${study.slug}`] = {
-        en: { title: `${study.name} Case Study`, description: study.en.summary },
-        de: { title: `${study.name} Fallstudie`, description: study.de.summary },
+        en: {
+            title: study.en.metaTitle ?? `${study.name} Case Study`,
+            description: study.en.metaDescription ?? study.en.summary,
+        },
+        de: {
+            title: study.de.metaTitle ?? `${study.name} Fallstudie`,
+            description: study.de.metaDescription ?? study.de.summary,
+        },
     };
 }
 
