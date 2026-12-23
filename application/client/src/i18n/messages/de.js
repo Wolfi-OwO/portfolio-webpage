@@ -293,7 +293,7 @@ export default {
     'homepage.cta.work': 'Arbeiten ansehen',
     'homepage.cta.career': 'Werdegang & Ausbildung',
     'homepage.selected': 'Ausgewählte Arbeiten',
-    'homepage.allProjects': 'Alle {count} Projekte →',
+    'homepage.allProjects': 'Alle {count} Projekte',
     'homepage.activity': 'Aktivität',
     'homepage.techHeading': 'Technologien, die ich nutze',
 

@@ -86,8 +86,7 @@ export function ProjectCard({
                 <div className="links">
                     {p.livedemo && (
                         <a className="btn sm" href={p.livedemo} target="_blank" rel="noreferrer">
-                            <FormattedMessage id="project.liveDemo" defaultMessage="Live demo" />{' '}
-                            <span>↗</span>
+                            <FormattedMessage id="project.liveDemo" defaultMessage="Live demo" />
                         </a>
                     )}
                     {p.repositoryUrl && (
@@ -97,8 +96,7 @@ export function ProjectCard({
                             target="_blank"
                             rel="noreferrer"
                         >
-                            <FormattedMessage id="project.repository" defaultMessage="Repository" />{' '}
-                            <span>↗</span>
+                            <FormattedMessage id="project.repository" defaultMessage="Repository" />
                         </a>
                     )}
                 </div>
