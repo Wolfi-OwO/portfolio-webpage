@@ -23,28 +23,46 @@
     }
 }
 
-/* Dropdowns grow out of the button that opened them. */
-.menu-pop {
-    transform-origin: top right;
-    animation: m-pop 0.16s var(--ease-out);
-}
-
-/* Press feedback: the interface answers on pointer down, not after the click. */
-:where(button:not(:disabled), .btn, a.btn):active,
-html .pw :where(.btn, .chips button):active {
-    transform: scale(0.97);
-}
-
-@media (hover: hover) and (pointer: fine) {
-    html .pw .proj-shot img {
-        transition: transform 0.5s var(--ease-out);
-    }
-    html .pw .proj:hover .proj-shot img {
-        transform: scale(1.035);
-    }
-}
-
 @media (prefers-reduced-motion: no-preference) {
+    /* Dropdowns grow out of the button that opened them. */
+    .menu-pop {
+        transform-origin: top right;
+        animation: m-pop 0.16s var(--ease-out);
+    }
+
+    /* Press feedback: the interface answers on pointer down, not after the click. */
+    :where(button:not(:disabled), .btn, a.btn):active,
+    html .pw :where(.btn, .chips button):active {
+        transform: scale(0.97);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        html .pw .proj-shot img {
+            transition: transform 0.5s var(--ease-out);
+        }
+        html .pw .proj:hover .proj-shot img {
+            transform: scale(1.035);
+        }
+    }
+
+    html .pw .svc-segments ul a,
+    html .pw .svc-segments .seg-go {
+        transition:
+            transform 0.18s var(--ease-out),
+            border-color 0.18s;
+    }
+    html .pw .svc-segments ul a:active {
+        transform: scale(0.98);
+    }
+    @media (hover: hover) and (pointer: fine) {
+        html .pw .svc-segments ul a:hover {
+            transform: translateY(-2px);
+        }
+        html .pw .svc-segments ul a:hover .seg-go {
+            transform: translateX(3px);
+        }
+    }
+
     /* The one orchestrated moment: the first home screen of a visit. */
     html .pw .hero2.intro .hero2-main > * {
         animation: m-rise 0.6s var(--ease-out) backwards;

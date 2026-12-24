@@ -1,3 +1,15 @@
+import {
+    ArrowsRightLeftIcon,
+    BuildingStorefrontIcon,
+    CakeIcon,
+    ChevronRightIcon,
+    CurrencyEuroIcon,
+    InformationCircleIcon,
+    RocketLaunchIcon,
+    ScissorsIcon,
+    ShoppingBagIcon,
+    WrenchScrewdriverIcon,
+} from '@heroicons/react/24/outline';
 import { FormattedMessage, useIntl } from 'react-intl';
 import { Link } from '../../i18n/router-links.jsx';
 import { usePublicPageMeta } from '../../hooks/usePublicPageMeta.js';
@@ -13,6 +25,18 @@ const ICON = {
     mobile: 'M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2',
     desktop: 'M3 5h18v11H3zM8 20h8M12 16v4',
     other: 'M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.2-.6-.6-2.2z',
+};
+
+// One icon and hue per audience, so the eight choices can be told apart before reading them.
+const SEGMENT_LOOK = {
+    'local-business': [BuildingStorefrontIcon, 255],
+    'online-shops': [ShoppingBagIcon, 150],
+    startups: [RocketLaunchIcon, 295],
+    'hairdressers-and-beauty': [ScissorsIcon, 350],
+    'trades-and-craftspeople': [WrenchScrewdriverIcon, 65],
+    'cafes-and-restaurants': [CakeIcon, 30],
+    'website-cost-and-time': [CurrencyEuroIcon, 105],
+    'api-integration': [ArrowsRightLeftIcon, 205],
 };
 
 export default function ServicesPage() {
@@ -78,11 +102,11 @@ function ServicesView() {
                                         {s.priceFrom
                                             ? intl.formatMessage({
                                                   id: 'services.page.startingAt',
-                                                  defaultMessage: 'starting at',
+                                                  defaultMessage: 'Starting at',
                                               })
                                             : intl.formatMessage({
                                                   id: 'services.page.price',
-                                                  defaultMessage: 'price',
+                                                  defaultMessage: 'Price',
                                               })}
                                     </small>
                                     <b>
@@ -111,30 +135,49 @@ function ServicesView() {
                 <section className="svc-segments" aria-labelledby="svc-segments-h">
                     <h2 id="svc-segments-h">{SEGMENT_COPY[intl.locale].pick}</h2>
                     <ul>
-                        {SEGMENTS.map((s) => (
-                            <li key={s.slug}>
-                                <Link to={`/for/${s.slug}`}>
-                                    <b>{s[intl.locale].name}</b>
-                                    <span>{s[intl.locale].h1}</span>
-                                </Link>
-                            </li>
-                        ))}
+                        {SEGMENTS.map((s) => {
+                            const [Glyph, hue] = SEGMENT_LOOK[s.slug] ?? [
+                                InformationCircleIcon,
+                                255,
+                            ];
+                            return (
+                                <li key={s.slug} style={{ '--hue': hue }}>
+                                    <Link to={`/for/${s.slug}`}>
+                                        <i className="seg-icon">
+                                            <Glyph aria-hidden="true" />
+                                        </i>
+                                        {/* "E-Commerce" must not break at its hyphen in a narrow card */}
+                                        <b>{s[intl.locale].name.replace('E-', 'E\u2011')}</b>
+                                        <span>{s[intl.locale].h1}</span>
+                                        <ChevronRightIcon className="seg-go" aria-hidden="true" />
+                                    </Link>
+                                </li>
+                            );
+                        })}
                     </ul>
+
+                    <aside className="svc-info">
+                        <InformationCircleIcon aria-hidden="true" />
+                        <div>
+                            <p>
+                                <FormattedMessage
+                                    id="services.page.guides"
+                                    defaultMessage="Planning a website? Two short guides cover <link>what a small business homepage needs and how a project runs</link>."
+                                    values={{ link: (chunks) => <Link to="/blog">{chunks}</Link> }}
+                                />
+                            </p>
+                            <p>
+                                <FormattedMessage
+                                    id="services.page.note"
+                                    defaultMessage="Write to me with a few lines about what the thing should do and I reply with what it would take. Small jobs fit in now, bigger projects start in April 2027. <link>Get in touch</link>."
+                                    values={{
+                                        link: (chunks) => <Link to="/contact">{chunks}</Link>,
+                                    }}
+                                />
+                            </p>
+                        </div>
+                    </aside>
                 </section>
-                <p className="muted svc-note">
-                    <FormattedMessage
-                        id="services.page.guides"
-                        defaultMessage="Planning a website? Two short guides cover <link>what a small business homepage needs and how a project runs</link>."
-                        values={{ link: (chunks) => <Link to="/blog">{chunks}</Link> }}
-                    />
-                </p>
-                <p className="muted svc-note">
-                    <FormattedMessage
-                        id="services.page.note"
-                        defaultMessage="Write to me with a few lines about what the thing should do and I reply with what it would take. Small jobs fit in now, bigger projects start in April 2027. <link>Get in touch</link>."
-                        values={{ link: (chunks) => <Link to="/contact">{chunks}</Link> }}
-                    />
-                </p>
             </div>
         </div>
     );
