@@ -23,7 +23,8 @@ const TEXT = defineMessages({
     page: { id: 'now.page', defaultMessage: 'status page' },
 });
 // Anything else (pending, unknown) stays the neutral grey dot.
-const DOT = { operational: 'ok', degraded: 'bad', down: 'bad', outage: 'bad' };
+// Never checked is not the same as down; anything else that is not fine must still show red.
+const DOT = { operational: 'ok', idle: 'ok', pending: '' };
 const ORDER = [
     'Portfolio',
     'Burrow',
@@ -81,7 +82,7 @@ export default function RunningNow() {
                 {rows.map((g, i) => (
                     <li key={g.name} style={{ '--i': i }}>
                         <span
-                            className={`now-dot ${DOT[g.status] ?? ''}`}
+                            className={`now-dot ${DOT[g.status ?? 'pending'] ?? 'bad'}`}
                             role="img"
                             aria-label={g.status}
                         />
