@@ -124,7 +124,7 @@ export default function ContactPage() {
                 />
             </p>
 
-            <section className="mt-8 rounded-lg border border-[var(--line)] bg-[var(--surface)] p-6">
+            <section className="m-list mt-8 rounded-lg border border-[var(--line)] bg-[var(--surface)] p-6">
                 {SOCIALS.map((social) => (
                     <Channel key={social.key} social={social} note={notes[social.key]} />
                 ))}

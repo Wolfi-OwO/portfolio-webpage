@@ -376,7 +376,7 @@ function Rail({ segments, todayPercent, admin, intl, onEdit, onDelete }) {
         <div className="mt-8">
             {/* The rail itself: one bar per block, widths proportional to real duration. */}
             <div className="relative">
-                <div className="flex h-2 w-full overflow-hidden rounded-full bg-[var(--line)]">
+                <div className="av-rail flex h-2 w-full origin-left overflow-hidden rounded-full bg-[var(--line)]">
                     {segments.map(({ entry, width, state, openEnded }) => {
                         const kind = KINDS.find((k) => k.id === entry.kind) || KINDS[0];
 
