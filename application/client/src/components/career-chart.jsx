@@ -120,24 +120,7 @@ export default function CareerChart({ entries, admin = false, onEdit, onDelete }
     // The chart opens with today about three quarters across, so the empty year ahead peeks in without hiding the newest stations.
     useEffect(() => {
         const el = scroller.current;
-        if (!el) return undefined;
-        // A long station stays named while you scroll along it: its label slides with the left edge
-        // until near the line's end. Without this a phone opened on years of line with no label at all.
-        const follow = () => {
-            for (const lab of el.querySelectorAll('.ch-lab')) {
-                const start = parseFloat(lab.style.left);
-                // It may overhang the line's end a little, so a line that only just reaches the view still has its name.
-                const room = lab.previousElementSibling.offsetWidth - 90;
-                const shift = Math.max(0, Math.min(el.scrollLeft + 10 - start, room));
-                lab.style.transform = shift ? `translateX(${shift}px)` : '';
-            }
-        };
-        // Phones have no width to spare for the empty year ahead.
-        el.scrollLeft =
-            Number(el.dataset.now) - el.clientWidth * (el.clientWidth < 560 ? 0.92 : 0.75);
-        follow();
-        el.addEventListener('scroll', follow, { passive: true });
-        return () => el.removeEventListener('scroll', follow);
+        if (el) el.scrollLeft = Number(el.dataset.now) - el.clientWidth * 0.75;
     }, [entries]);
     const now = months(new Date());
     const rows = entries.map((e) => ({
