@@ -79,7 +79,7 @@ function CareerView() {
                             <span>
                                 <FormattedMessage
                                     id="career.page.firstStation"
-                                    defaultMessage="first station"
+                                    defaultMessage="First station"
                                 />
                             </span>
                         </div>
@@ -88,7 +88,7 @@ function CareerView() {
                             <span>
                                 <FormattedMessage
                                     id="career.page.workStations"
-                                    defaultMessage="work stations"
+                                    defaultMessage="Work stations"
                                 />
                             </span>
                         </div>
@@ -97,7 +97,7 @@ function CareerView() {
                             <span>
                                 <FormattedMessage
                                     id="career.page.schools"
-                                    defaultMessage="schools"
+                                    defaultMessage="Schools"
                                 />
                             </span>
                         </div>

@@ -300,7 +300,7 @@ export default {
     'services.page.headline': 'Leistungen',
     'services.page.hourlyRate': 'Stundensatz {rate}',
     'services.page.availability': 'Kleine Aufträge jetzt · größere Projekte ab April 2027',
-    'services.page.startingAt': 'ab',
+    'services.page.startingAt': 'Ab',
     'services.page.price': 'Preis',
     'services.page.onRequest': 'Auf Anfrage',
     'services.page.ask': 'Dazu anfragen',
@@ -316,7 +316,7 @@ export default {
     'projects.empty': 'Noch nichts mit {filter}.',
 
     'career.page.headline': 'Werdegang',
-    'career.page.firstStation': 'erste Station',
+    'career.page.firstStation': 'Erste Station',
     'career.page.workStations': 'Arbeitsstationen',
     'career.page.schools': 'Schulen',
     'career.page.currentNow': '{organisation}, aktuell',
