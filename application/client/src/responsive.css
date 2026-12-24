@@ -1008,3 +1008,69 @@ html .pw .svc2 .checks li {
 html .pw .svc2 .price2 b {
     font-size: 1.45rem;
 }
+
+/* "Running now" is a glance, not a section: tight rows, and one line per app where the panel
+   is wide enough to hold the name, what it is and its numbers side by side. */
+html .pw .now {
+    container-type: inline-size;
+    line-height: 1.35;
+}
+html .pw .now-h,
+html .pw .now-f {
+    align-items: center;
+    padding: 7px 12px;
+}
+html .pw .now-f a {
+    flex-shrink: 0;
+    margin-block: -12px;
+}
+html .pw .now li {
+    padding: 5px 12px;
+    column-gap: 10px;
+    row-gap: 0;
+}
+@container (min-width: 500px) {
+    html .pw .now li {
+        grid-template-columns: 8px 11rem minmax(0, 1fr) auto;
+        grid-template-areas: 'dot name desc num';
+        min-height: 32px;
+    }
+}
+@media (min-width: 901px) {
+    html .pw .now-slot {
+        min-height: 19rem;
+    }
+}
+html .pw .now-link {
+    display: none;
+}
+@media (max-width: 900px) {
+    html .pw .hero2 .now {
+        display: none;
+    }
+    html .pw .now-link {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 44px;
+        padding: 0 14px;
+        border: 1px solid var(--line-soft);
+        border-radius: 10px;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--text);
+    }
+    html .pw .now-link .now-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+    }
+    html .pw .now-link .now-state {
+        margin-left: auto;
+        font-weight: 400;
+        color: var(--muted);
+    }
+}
+html .pw .now-link > span:nth-child(2)::first-letter {
+    text-transform: uppercase;
+}
