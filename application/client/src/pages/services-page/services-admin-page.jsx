@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
+import { localize } from '../../i18n/localize.js';
 import {
     CheckIcon,
     PencilSquareIcon,
@@ -305,7 +306,10 @@ export default function ServicesPage() {
     );
 }
 
-function ServiceCard({ service, admin, onEdit, onDelete }) {
+function ServiceCard({ service: record, admin, onEdit, onDelete }) {
+    const { locale } = useIntl();
+    // shown in the reader's language; editing still gets the record as written
+    const service = localize(record, locale);
     const category = CATEGORIES.find((c) => c.id === service.category);
 
     return (

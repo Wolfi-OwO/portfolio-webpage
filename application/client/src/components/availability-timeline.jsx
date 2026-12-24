@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link } from '../i18n/router-links.jsx';
 import { FormattedDate, FormattedMessage, useIntl } from 'react-intl';
+import { localize } from '../i18n/localize.js';
+import { translationToForm, translationToPayload } from '../utils/translation-form.js';
 import { PencilSquareIcon, PlusIcon, TrashIcon, XMarkIcon } from '@heroicons/react/24/outline';
 import { authHeaders, isAdmin } from '../utils/auth.js';
 import { FormField } from './form-field.jsx';
@@ -49,7 +51,10 @@ const EMPTY_FORM = {
     endDate: '',
     kind: 'work',
     published: true,
+    translations: null,
+    translation: { title: '', description: '' },
 };
+const TRANSLATION_FIELDS = [{ key: 'title' }, { key: 'description' }];
 
 function toForm(entry) {
     return {
@@ -58,6 +63,7 @@ function toForm(entry) {
         description: entry.description || '',
         startDate: toDateInput(entry.startDate),
         endDate: toDateInput(entry.endDate),
+        translation: translationToForm(entry.translations, 'en', TRANSLATION_FIELDS),
     };
 }
 
@@ -70,6 +76,12 @@ function toPayload(form) {
         endDate: form.endDate || null,
         kind: form.kind,
         published: Boolean(form.published),
+        translations: translationToPayload(
+            form.translations,
+            'en',
+            form.translation,
+            TRANSLATION_FIELDS,
+        ),
     };
 }
 
@@ -276,7 +288,9 @@ export default function AvailabilityTimeline({
     // with the hero badge) still need career rows kept off this rail.
     const nonCareer = entries.filter((e) => e.track !== 'career');
     const visible = admin ? nonCareer : nonCareer.filter((e) => e.published);
-    const { segments, todayPercent } = layout(visible);
+    const { segments, todayPercent } = layout(
+        visible.map((e) => ({ ...localize(e, intl.locale), original: e })),
+    );
 
     // Nothing to say and nothing to edit: don't render an empty box.
     if (!visible.length && !admin) return null;
@@ -476,7 +490,7 @@ function Rail({ segments, todayPercent, admin, intl, onEdit, onDelete }) {
                                 <span className="ml-auto flex shrink-0 gap-1">
                                     <button
                                         type="button"
-                                        onClick={() => onEdit(entry)}
+                                        onClick={() => onEdit(entry.original)}
                                         aria-label={`Edit ${entry.title}`}
                                         className="cursor-pointer rounded-md border border-[var(--line)] p-1 text-[var(--muted)] transition hover:text-[var(--text)]"
                                     >
@@ -561,6 +575,27 @@ function EntryForm({ form, setForm, saving, onSubmit, onCancel }) {
                     className={INPUT}
                 />
             </FormField>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+                <FormField label="Title in English">
+                    <input
+                        value={form.translation.title}
+                        onChange={(e) =>
+                            set('translation', { ...form.translation, title: e.target.value })
+                        }
+                        className={INPUT}
+                    />
+                </FormField>
+                <FormField label="Description in English">
+                    <input
+                        value={form.translation.description}
+                        onChange={(e) =>
+                            set('translation', { ...form.translation, description: e.target.value })
+                        }
+                        className={INPUT}
+                    />
+                </FormField>
+            </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
                 <FormField label="Start" required>

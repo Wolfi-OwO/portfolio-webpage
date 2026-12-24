@@ -5,7 +5,13 @@
     "startDate": "2026-07-13",
     "endDate": "2026-09-30",
     "kind": "work",
-    "published": true
+    "published": true,
+    "translations": {
+      "en": {
+        "title": "Internship",
+        "description": "Software developer internship, full time."
+      }
+    }
   },
   {
     "title": "Bundesheer",
@@ -13,7 +19,13 @@
     "startDate": "2026-10-05",
     "endDate": "2027-04-05",
     "kind": "military",
-    "published": true
+    "published": true,
+    "translations": {
+      "en": {
+        "title": "Military service",
+        "description": "Basic military service, six months."
+      }
+    }
   },
   {
     "title": "Wieder verfügbar",
@@ -21,6 +33,12 @@
     "startDate": "2027-04-06",
     "endDate": null,
     "kind": "available",
-    "published": true
+    "published": true,
+    "translations": {
+      "en": {
+        "title": "Available again",
+        "description": "Open for full-time work and larger freelance projects."
+      }
+    }
   }
 ]

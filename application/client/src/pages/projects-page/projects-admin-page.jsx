@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useReducer, useState } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
+import { localize } from '../../i18n/localize.js';
 import { initialState, reducer } from './projectsReducer.js';
 import { PencilSquareIcon, PlusIcon, TrashIcon, XMarkIcon } from '@heroicons/react/24/outline';
 import { authHeaders, isAdmin } from '../../utils/auth.js';
@@ -192,7 +193,7 @@ export default function ProjectsPage() {
     const views = state.projects.map((project) => ({
         project,
         view: {
-            ...project,
+            ...localize(project, intl.locale),
             technologies: (project.technologies || []).map((t) => {
                 const key = t._id ?? t.tech;
                 techNames[key] = t.tech;
