@@ -969,3 +969,42 @@ html .pw .cp-links a {
         align-self: start;
     }
 }
+
+/* A calmer type scale: 62px page titles and 30px card titles shouted over the text they introduce. */
+html .pw .page-h {
+    font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+}
+html .pw .bl-head h1 {
+    font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.25rem);
+}
+html .pw .bl-body h2,
+html .pw .bl-body h2 a {
+    font-size: 1.3rem;
+}
+html .pw .cs-grid h2,
+html .pw h2.cs-section,
+html .pw .cs-section h2 {
+    font-size: 1.3rem;
+}
+html .pw .bl-head ~ * h2,
+html .pw .bl-prose h2 {
+    font-size: 1.25rem;
+}
+html .pw .bl-prose p,
+html .pw p.bl-closing,
+html .pw .cs-prose,
+html .pw .cs-section p {
+    font-size: 1rem;
+}
+html .pw .cs-grid h3,
+html .pw .cs-section h3,
+html .pw .svc2 h3 {
+    font-size: 1.1rem;
+}
+html .pw .svc2 .svc-d,
+html .pw .svc2 .checks li {
+    font-size: 0.875rem;
+}
+html .pw .svc2 .price2 b {
+    font-size: 1.45rem;
+}
