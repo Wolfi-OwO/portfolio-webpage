@@ -41,13 +41,11 @@ function Column({ title, items, loc }) {
     );
 }
 
-// Real profiles and the organisations named on the CV, so a reader can check the stations above.
+// Own profiles, so a reader can check the work behind the stations above.
 const ELSEWHERE = [
     { href: 'https://www.linkedin.com/in/kofler-phillip-8666ab338/', label: 'LinkedIn' },
     { href: 'https://github.com/Wolfi-OwO', label: 'GitHub' },
-    { href: 'https://www.infineon.com/', label: 'Infineon Technologies' },
-    { href: 'https://www.htl-villach.at/', label: 'HTL Villach' },
-    { href: 'https://www.bundesheer.at/', label: 'Austrian Armed Forces' },
+    { href: 'https://gitlab.com/woofi4', label: 'GitLab' },
 ];
 
 function CareerView() {
