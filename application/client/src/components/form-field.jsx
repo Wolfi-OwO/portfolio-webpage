@@ -2,7 +2,7 @@
 export function FormField({ label, required, children }) {
     return (
         <label className="block">
-            <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
+            <span className="mb-1.5 block text-xs font-semibold text-[var(--muted)]">
                 {label}
                 {required && <span className="text-[var(--down)]"> *</span>}
             </span>

@@ -4,6 +4,7 @@ import { LocaleProvider } from './i18n/LocaleContext.jsx';
 import StatusPage from './pages/status-page/status-page.jsx';
 import IncidentsPage from './pages/status-page/incidents-page.jsx';
 import './index.css';
+import './motion.css';
 
 // The standalone status bundle has no app shell (and thus no theme toggle),
 // so it follows the OS preference — same black/white look as the main site on

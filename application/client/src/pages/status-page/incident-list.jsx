@@ -34,7 +34,7 @@ export function IncidentList({ incidents, totalIncidents }) {
 
     return (
         <div className="mt-2 rounded-md border border-[var(--line)] px-3 py-2">
-            <p className="font-mono text-2xs font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">
+            <p className="font-mono text-2xs font-semibold text-[var(--muted)]">
                 <FormattedMessage
                     id="status.incidents.heading"
                     defaultMessage="Incidents in this period"

@@ -70,8 +70,6 @@
 .pw .kv dt {
     font: 500 0.72rem 'JetBrains Mono';
     color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
 }
 .pw .kv dd {
     font-weight: 700;

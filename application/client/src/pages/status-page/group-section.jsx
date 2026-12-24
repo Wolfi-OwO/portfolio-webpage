@@ -24,8 +24,8 @@ export function GroupSection({
                     <p className="truncate text-sm font-semibold text-[var(--text)]">
                         {group.name}
                     </p>
-                    <span className="rounded-full border border-[var(--line)] px-2 py-0.5 font-mono text-2xs font-medium text-[var(--muted)]">
-                        {group.monitors.length} services
+                    <span className="shrink-0 whitespace-nowrap rounded-full border border-[var(--line)] px-2 py-0.5 font-mono text-2xs font-medium text-[var(--muted)]">
+                        {group.monitors.length} service{group.monitors.length === 1 ? '' : 's'}
                     </span>
                 </div>
 

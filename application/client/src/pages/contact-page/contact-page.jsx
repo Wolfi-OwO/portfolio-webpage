@@ -135,7 +135,7 @@ export default function ContactPage() {
             <dl className="mt-8 grid gap-px overflow-hidden rounded-lg border border-[var(--line)] bg-[var(--line)] sm:grid-cols-3">
                 {facts.map(({ label, defaultMessage, value }) => (
                     <div key={label} className="bg-[var(--surface)] p-5">
-                        <dt className="text-xs uppercase tracking-wide text-[var(--muted)]">
+                        <dt className="text-xs text-[var(--muted)]">
                             <FormattedMessage id={label} defaultMessage={defaultMessage} />
                         </dt>
 

@@ -44,7 +44,7 @@ function Post({ post }) {
                         alt={post.coverAlt[locale]}
                         width="1200"
                         height="630"
-                        fetchpriority="high"
+                        fetchPriority="high"
                     />
                 </figure>
                 <div className="bl-layout">

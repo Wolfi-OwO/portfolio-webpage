@@ -30,7 +30,7 @@ export default function AvailabilityBadge({ badge }) {
 
     return (
         <span
-            className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-2xs font-semibold uppercase tracking-[0.16em] ${BADGE_TONE_CLASSES[tone]}`}
+            className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-2xs font-semibold ${BADGE_TONE_CLASSES[tone]}`}
         >
             <span className={`animate-live h-1.5 w-1.5 rounded-full ${BADGE_DOT_CLASSES[tone]}`} />
             <FormattedMessage id={badge.id} defaultMessage={badge.defaultMessage} />

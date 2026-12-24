@@ -85,7 +85,7 @@ export default function AdminPasskeysPage() {
 
     return (
         <div className="mx-auto w-full max-w-xl px-6 py-10 lg:py-14">
-            <p className="font-mono text-xs uppercase tracking-[0.3em] text-[var(--muted)]">
+            <p className="font-mono text-xs text-[var(--muted)]">
                 <FormattedMessage id="adminPasskeys.eyebrow" defaultMessage="Admin area" />
             </p>
             <h1 className="mt-2 text-3xl font-semibold tracking-tight text-[var(--text)]">

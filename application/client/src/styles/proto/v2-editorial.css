@@ -252,8 +252,6 @@
     font-family: 'JetBrains Mono';
     font-weight: 700;
     font-size: 0.9rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
 }
 .pw .ticker span::after {
     content: '✦';

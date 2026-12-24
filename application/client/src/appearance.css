@@ -389,8 +389,6 @@ html[data-motion='off'] [data-r] {
 .palfab small {
     font: 500 0.62rem 'JetBrains Mono';
     color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
 }
 .switch {
     flex-direction: row;

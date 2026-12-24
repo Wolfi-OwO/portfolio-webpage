@@ -278,8 +278,6 @@
 .pw .tr.th {
     font: 600 0.7rem 'JetBrains Mono';
     color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
     background: var(--surface-2);
 }
 .pw .tr .pen {
@@ -439,8 +437,6 @@
 }
 .pw .unit span {
     font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
 }
 .pw .gift .note {
     border-top: 1px solid var(--line);

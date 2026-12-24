@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
 import { usePublicPageMeta } from '../../hooks/usePublicPageMeta.js';
 import { useApiList } from '../../hooks/useApiList.js';
@@ -133,8 +134,15 @@ const technologies_list = [
     },
 ];
 
+// The entrance plays once per visit, not on every way back to the home page.
+let introPlayed = false;
+
 export default function Homepage() {
     const intl = useIntl();
+    const [intro] = useState(() => !introPlayed);
+    useEffect(() => {
+        introPlayed = true;
+    }, []);
     usePublicPageMeta('/');
 
     const [projects] = useApiList('/api/projects');
@@ -149,7 +157,7 @@ export default function Homepage() {
         <>
             <div className="pw">
                 <div className="page" style={{ padding: 0 }}>
-                    <section className="hero2">
+                    <section className={intro ? 'hero2 intro' : 'hero2'}>
                         <div className="hero2-main">
                             <div className="who">
                                 <img
@@ -277,8 +285,11 @@ export default function Homepage() {
                                 defaultMessage="Technologies I use"
                             />
                         </h2>
+                        {/* focusable so a tap or Tab pauses the marquee, like hover does */}
                         <div
                             className="tech-row"
+                            role="group"
+                            tabIndex={0}
                             aria-label={intl.formatMessage({
                                 id: 'homepage.techHeading',
                                 defaultMessage: 'Technologies I use',

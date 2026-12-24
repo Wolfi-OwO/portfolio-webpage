@@ -43,9 +43,8 @@ function CaseStudy({ study }) {
                 <section className="cs-section">
                     <h2>{copy.decisions}</h2>
                     <ol className="cs-decisions">
-                        {text.decisions.map((d, i) => (
+                        {text.decisions.map((d) => (
                             <li className="card" key={d.title}>
-                                <span className="cs-num">{String(i + 1).padStart(2, '0')}</span>
                                 <h3>{d.title}</h3>
                                 <p>{d.body}</p>
                             </li>

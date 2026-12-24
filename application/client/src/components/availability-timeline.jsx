@@ -284,7 +284,7 @@ export default function AvailabilityTimeline({
     return (
         <section className="mt-8 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-6 sm:p-9">
             <div className="flex flex-wrap items-center justify-between gap-3">
-                <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--muted)]">
+                <h2 className="font-mono text-xs text-[var(--muted)]">
                     <span className="text-[var(--accent)]">//</span>{' '}
                     <FormattedMessage id="availability.heading" defaultMessage="Availability" />
                 </h2>
@@ -389,7 +389,7 @@ function Rail({ segments, todayPercent, admin, intl, onEdit, onDelete }) {
                         className="absolute -top-1.5 h-5 w-px bg-[var(--text)]"
                         style={{ left: `${todayPercent}%` }}
                     >
-                        <span className="absolute -top-5 -translate-x-1/2 font-mono text-2xs uppercase tracking-wider text-[var(--text)]">
+                        <span className="absolute -top-5 -translate-x-1/2 font-mono text-2xs text-[var(--text)]">
                             <FormattedMessage id="availability.today" defaultMessage="today" />
                         </span>
                     </div>
@@ -427,17 +427,17 @@ function Rail({ segments, todayPercent, admin, intl, onEdit, onDelete }) {
                             <span className="font-semibold text-[var(--text)]">
                                 {entry.title}
                                 {!entry.published && (
-                                    <span className="ml-2 font-mono text-2xs uppercase text-[var(--muted)]">
+                                    <span className="ml-2 font-mono text-2xs text-[var(--muted)]">
                                         draft
                                     </span>
                                 )}
                             </span>
 
-                            <span className="font-mono text-2xs uppercase tracking-wider text-[var(--accent)]">
+                            <span className="font-mono text-2xs text-[var(--accent)]">
                                 {durationLabel(entry, intl)}
                             </span>
 
-                            <span className="font-mono text-2xs uppercase tracking-wider text-[var(--muted)]">
+                            <span className="font-mono text-2xs text-[var(--muted)]">
                                 <FormattedDate
                                     value={entry.startDate}
                                     day="2-digit"
@@ -466,7 +466,7 @@ function Rail({ segments, todayPercent, admin, intl, onEdit, onDelete }) {
                             )}
 
                             {state === 'current' && (
-                                <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--live)] px-2 py-0.5 font-mono text-2xs uppercase tracking-wider text-[var(--live)]">
+                                <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--live)] px-2 py-0.5 font-mono text-2xs text-[var(--live)]">
                                     <span className="animate-live h-1.5 w-1.5 rounded-full bg-[var(--live)]" />
                                     <FormattedMessage id="availability.now" defaultMessage="now" />
                                 </span>

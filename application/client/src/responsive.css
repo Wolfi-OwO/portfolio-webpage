@@ -12,7 +12,8 @@
     width: max-content;
     animation: tech-right 70s linear infinite;
 }
-.pw .tech-row:hover .tech-track {
+.pw .tech-row:hover .tech-track,
+.pw .tech-row:focus .tech-track {
     animation-play-state: paused;
 }
 .pw .tech-set {
@@ -343,8 +344,6 @@
     font-family: 'JetBrains Mono', ui-monospace, monospace;
     font-size: 0.76rem;
     line-height: 1.2;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
     padding: 5px 11px;
 }
 .pw .heat-h {
@@ -648,8 +647,6 @@ html .pw .cp-stats span {
     font-size: 0.72rem;
     color: var(--muted);
     font-family: 'JetBrains Mono', ui-monospace, monospace;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
 }
 html .pw .cp-cols {
     display: grid;
@@ -666,8 +663,6 @@ html .pw .cp-col {
 html .pw .cp-col > h2 {
     font-size: 0.78rem;
     font-family: 'JetBrains Mono', ui-monospace, monospace;
-    text-transform: uppercase;
-    letter-spacing: 0.16em;
     font-weight: 600;
     color: var(--muted);
     margin: 0 0 6px;
@@ -947,5 +942,39 @@ html .pw .cp-links a {
     /* The app shell's own min-h-dvh sits inside the zoomed root, so it renders 1.3x taller than the screen. */
     #root .min-h-dvh {
         min-height: calc(100dvh / 1.3);
+    }
+}
+
+/* The chart scrolls sideways: fading the edges says so, a hard cut reads as broken. */
+.pw .ch-scroll {
+    scroll-padding-inline: 16px;
+    mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent);
+}
+@media (max-width: 560px) {
+    .pw .ch-lab {
+        max-width: 280px;
+    }
+    /* a long school title would run into the work lane; the list below has it in full */
+    .pw .ch-lab b {
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+}
+
+/* Small labels start with a capital; they were tracked capitals before. */
+.pw .price2 small,
+.pw .glance span {
+    display: block;
+}
+.pw .price2 small::first-letter,
+.pw .glance span::first-letter {
+    text-transform: uppercase;
+}
+/* eight entries: two rows of four instead of 3 + 3 + 2 */
+@media (min-width: 1100px) {
+    html .pw .svc-segments ul {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 }

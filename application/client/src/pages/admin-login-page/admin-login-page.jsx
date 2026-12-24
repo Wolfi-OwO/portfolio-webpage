@@ -86,7 +86,7 @@ export default function AdminLoginPage() {
                             <LockClosedIcon className="h-6 w-6" aria-hidden="true" />
                         </div>
 
-                        <p className="mt-5 font-mono text-xs uppercase tracking-[0.3em] text-[var(--muted)]">
+                        <p className="mt-5 font-mono text-xs text-[var(--muted)]">
                             <FormattedMessage id="adminLogin.eyebrow" defaultMessage="Admin area" />
                         </p>
 
@@ -106,7 +106,7 @@ export default function AdminLoginPage() {
                         <div>
                             <label
                                 htmlFor="username"
-                                className="block text-xs font-semibold uppercase tracking-[0.18em] text-[var(--muted)]"
+                                className="block text-xs font-semibold text-[var(--muted)]"
                             >
                                 <FormattedMessage
                                     id="adminLogin.username"
@@ -141,7 +141,7 @@ export default function AdminLoginPage() {
                         <div>
                             <label
                                 htmlFor="password"
-                                className="block text-xs font-semibold uppercase tracking-[0.18em] text-[var(--muted)]"
+                                className="block text-xs font-semibold text-[var(--muted)]"
                             >
                                 <FormattedMessage
                                     id="adminLogin.password"

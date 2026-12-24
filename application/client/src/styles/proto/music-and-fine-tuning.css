@@ -46,8 +46,6 @@
     align-items: center;
     gap: 10px;
     font: 600 0.72rem 'JetBrains Mono';
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
     color: var(--accent);
 }
 .pw .eq {
@@ -233,8 +231,6 @@
     font:
         600 0.7rem 'JetBrains Mono',
         monospace;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
     cursor: pointer;
     transition: 0.2s;
 }
@@ -352,8 +348,6 @@
     font:
         600 0.72rem 'JetBrains Mono',
         monospace;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
     padding: 3px 9px;
     border-radius: 999px;
     border: 1px solid var(--line);
@@ -685,8 +679,6 @@
     font:
         600 0.72rem 'JetBrains Mono',
         monospace;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
     color: var(--muted);
 }
 .pw .profile dt i {
@@ -795,10 +787,12 @@
     padding: 28px;
     position: relative;
     overflow: hidden;
-    transition: 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition:
+        transform 0.25s var(--ease-out),
+        border-color 0.25s;
 }
 .pw .card.svc2:hover {
-    transform: translateY(-6px);
+    transform: translateY(-3px);
     border-color: var(--accent);
 }
 .pw .card.svc2:hover::before {
@@ -820,6 +814,7 @@
     color: var(--on-accent);
 }
 .pw .svc2 .pill {
+    text-transform: capitalize;
     position: absolute;
     top: 30px;
     right: 30px;
@@ -830,12 +825,7 @@
     font:
         600 0.7rem 'JetBrains Mono',
         monospace;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
     color: var(--muted);
-}
-.pw .svc2 .pill {
-    right: 104px;
 }
 .pw .svc2 h3 {
     font-size: 1.3rem;
@@ -883,8 +873,6 @@
 .pw .price2 small {
     font-size: 0.72rem;
     color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
 }
 .pw .price2 b {
     font-variant-numeric: tabular-nums;

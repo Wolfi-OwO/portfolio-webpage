@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { RouterProvider } from 'react-router-dom';
 import { router } from './routes.jsx';
 import './index.css';
+import './motion.css';
 import { setTestMode } from './utils/auth.js';
 
 // The status page lives on its own `status.` subdomain and its own standalone

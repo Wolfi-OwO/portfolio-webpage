@@ -53,7 +53,7 @@ export function MonitorForm({ editing, existingGroups, onSubmit, onCancel }) {
             onSubmit={handleSubmit}
             className="mb-6 flex flex-wrap items-end gap-3 rounded-lg border border-dashed border-[var(--line)] bg-[var(--surface)] p-4"
         >
-            <p className="basis-full font-mono text-2xs font-semibold uppercase tracking-[0.2em] text-[var(--muted)]">
+            <p className="basis-full font-mono text-2xs font-semibold text-[var(--muted)]">
                 Admin · {editing ? 'Edit monitor' : 'Add monitor'}
             </p>
 
