@@ -1,17 +1,29 @@
 import { useEffect, useState } from 'react';
+import { defineMessages, useIntl } from 'react-intl';
 
 // What is running right now, read from the same /api/status the status page uses. It is the
 // proof for the headline, so it shows measured numbers (30-day uptime, mean response time)
 // and nothing is invented: when the request fails the block is left out entirely.
-const LABEL = {
-    Burrow: 'private file drive',
-    Metrion: 'infrastructure metrics',
-    'Network Visualizer': 'network simulator',
-    Nutrilens: 'nutrition tracking',
-    Portfolio: 'this site',
-    'ML Visualizer': 'machine learning lessons',
-    Kontor: 'back office for one person',
-};
+const LABEL = defineMessages({
+    Burrow: { id: 'now.burrow', defaultMessage: 'private file drive' },
+    Metrion: { id: 'now.metrion', defaultMessage: 'infrastructure metrics' },
+    'Network Visualizer': { id: 'now.netviz', defaultMessage: 'network simulator' },
+    Nutrilens: { id: 'now.nutrilens', defaultMessage: 'nutrition tracking' },
+    Portfolio: { id: 'now.portfolio', defaultMessage: 'this site' },
+    'ML Visualizer': { id: 'now.ml', defaultMessage: 'machine learning lessons' },
+    Kontor: { id: 'now.kontor', defaultMessage: 'back office for one person' },
+});
+const TEXT = defineMessages({
+    title: { id: 'now.title', defaultMessage: 'running now' },
+    columns: { id: 'now.columns', defaultMessage: '30-day uptime · last response' },
+    aria: { id: 'now.aria', defaultMessage: 'Services running right now' },
+    checked: { id: 'now.checked', defaultMessage: 'checked {time}' },
+    live: { id: 'now.live', defaultMessage: 'live' },
+    operational: { id: 'now.operational', defaultMessage: 'all operational' },
+    page: { id: 'now.page', defaultMessage: 'status page' },
+});
+// Anything else (pending, unknown) stays the neutral grey dot.
+const DOT = { operational: 'ok', degraded: 'bad', down: 'bad', outage: 'bad' };
 const ORDER = [
     'Portfolio',
     'Burrow',
@@ -28,6 +40,8 @@ function meanLatency(group) {
 }
 
 export default function RunningNow() {
+    const intl = useIntl();
+    const t = (m, v) => intl.formatMessage(m, v);
     const [data, setData] = useState(null);
 
     useEffect(() => {
@@ -54,25 +68,25 @@ export default function RunningNow() {
         .filter(Number.isFinite)
         .sort((a, b) => b - a)[0];
     const checked = newest
-        ? new Date(newest).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        ? new Date(newest).toLocaleTimeString(intl.locale, { hour: '2-digit', minute: '2-digit' })
         : null;
 
     return (
-        <aside className="now" aria-label="Services running right now">
+        <aside className="now" aria-label={t(TEXT.aria)}>
             <div className="now-h">
-                <span>running now</span>
-                <span>30-day uptime · last response</span>
+                <span>{t(TEXT.title)}</span>
+                <span>{t(TEXT.columns)}</span>
             </div>
             <ul>
-                {rows.map((g) => (
-                    <li key={g.name}>
+                {rows.map((g, i) => (
+                    <li key={g.name} style={{ '--i': i }}>
                         <span
-                            className={`now-dot ${g.status === 'operational' ? 'ok' : 'bad'}`}
+                            className={`now-dot ${DOT[g.status] ?? ''}`}
                             role="img"
                             aria-label={g.status}
                         />
                         <b>{g.name}</b>
-                        <span className="now-d">{LABEL[g.name] ?? ''}</span>
+                        <span className="now-d">{LABEL[g.name] ? t(LABEL[g.name]) : ''}</span>
                         <span className="now-n">
                             {g.uptime?.d30 != null ? `${g.uptime.d30}%` : ''}
                             {meanLatency(g) != null ? ` · ${meanLatency(g)} ms` : ''}
@@ -82,10 +96,10 @@ export default function RunningNow() {
             </ul>
             <div className="now-f">
                 <span>
-                    {checked ? `checked ${checked}` : 'live'} ·{' '}
-                    {data.status === 'operational' ? 'all operational' : data.status}
+                    {checked ? t(TEXT.checked, { time: checked }) : t(TEXT.live)} ·{' '}
+                    {data.status === 'operational' ? t(TEXT.operational) : data.status}
                 </span>
-                <a href="https://status.woofi-developments.at">status page</a>
+                <a href="https://status.woofi-developments.at">{t(TEXT.page)}</a>
             </div>
         </aside>
     );
