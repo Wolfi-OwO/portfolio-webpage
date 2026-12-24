@@ -13,13 +13,13 @@ import {
     LockClosedIcon,
     MoonIcon,
     SunIcon,
-    XMarkIcon,
 } from '@heroicons/react/24/outline';
 import { isAdmin, logout } from '../../utils/auth.js';
 import { useLocale, SUPPORTED_LOCALES } from '../../i18n/LocaleContext.jsx';
 import { useSecretCombo } from '../../hooks/useSecretCombo.js';
 import useSavedLook from '../../hooks/useSavedLook.js';
 import '../../responsive.css';
+import MobileMenu from '../../components/mobile-menu.jsx';
 
 const themeOptions = [
     { id: 'light', labelId: 'theme.light', defaultLabel: 'Light', Icon: SunIcon },
@@ -441,135 +441,20 @@ export default function DefaultLayout() {
                 </nav>
             </header>
 
-            {/* Phone menu: slides in from the right. Below lg the header only keeps the wordmark and this button. */}
-            <div
-                className={`fixed inset-0 z-50 lg:hidden ${menuOpen ? '' : 'pointer-events-none'}`}
-                aria-hidden={!menuOpen}
-                // aria-hidden alone leaves the links tabbable while the menu is off screen; inert removes them from the tab order.
-                inert={!menuOpen}
-            >
-                <div
-                    onClick={() => setMenuOpen(false)}
-                    className={`absolute inset-0 bg-black/55 transition-opacity duration-300 ${menuOpen ? 'opacity-100' : 'opacity-0'}`}
-                />
-                <aside
-                    id="mobile-menu"
-                    className={`absolute right-0 top-0 flex h-dvh w-[min(20rem,86vw)] flex-col gap-6 overflow-y-auto border-l border-[var(--line)] bg-[var(--bg)] p-5 pt-[max(1.25rem,env(safe-area-inset-top))] transition-transform duration-300 [transition-timing-function:var(--ease-drawer)] motion-reduce:transition-none ${menuOpen ? 'translate-x-0' : 'translate-x-full'}`}
-                >
-                    <div className="flex items-center justify-between">
-                        <span className="font-mono text-xs text-[var(--muted)]">Menu</span>
-                        <button
-                            type="button"
-                            aria-label={intl.formatMessage({
-                                id: 'nav.menuClose',
-                                defaultMessage: 'Close menu',
-                            })}
-                            onClick={() => setMenuOpen(false)}
-                            className={CONTROL}
-                        >
-                            <XMarkIcon className="h-6 w-6" aria-hidden="true" />
-                        </button>
-                    </div>
-                    <nav
-                        className="flex flex-col"
-                        aria-label={intl.formatMessage({
-                            id: 'nav.main',
-                            defaultMessage: 'Main navigation',
-                        })}
-                    >
-                        {[
-                            ['/projects', 'nav.projects', 'Projects'],
-                            ['/career', 'nav.career', 'Career'],
-                            ['/services', 'nav.services', 'Services'],
-                            ['/case-studies', 'nav.caseStudies', 'Case studies'],
-                            ['/blog', 'nav.blog', 'Blog'],
-                            ['/contact', 'footer.contact', 'Contact'],
-                        ].map(([to, id, label]) => (
-                            <NavLink
-                                key={to}
-                                to={to}
-                                className={({ isActive }) =>
-                                    `flex min-h-12 items-center border-b border-[var(--line)] text-lg font-bold ${isActive && !to.includes('#') ? 'text-[var(--accent)]' : 'text-[var(--text)]'}`
-                                }
-                            >
-                                <FormattedMessage id={id} defaultMessage={label} />
-                            </NavLink>
-                        ))}
-                        {secretFound && (
-                            <NavLink
-                                to="/secret"
-                                className="flex min-h-12 items-center gap-2 border-b border-[var(--line)] text-lg font-bold text-[var(--text)]"
-                            >
-                                <HeartIcon className="h-5 w-5 text-[#e5675b]" aria-hidden="true" />
-                                <FormattedMessage
-                                    id="nav.secret"
-                                    defaultMessage="Another new Secret?!"
-                                />
-                            </NavLink>
-                        )}
-                    </nav>
-                    <div className="flex flex-col gap-4">
-                        <div>
-                            <p className="mb-2 font-mono text-2xs text-[var(--muted)]">
-                                <FormattedMessage id="language.label" defaultMessage="Language" />
-                            </p>
-                            <div className="flex gap-2">
-                                {SUPPORTED_LOCALES.map((code) => (
-                                    <button
-                                        key={code}
-                                        type="button"
-                                        onClick={() => setLocale(code)}
-                                        aria-pressed={locale === code}
-                                        className={`min-h-11 flex-1 rounded-lg border text-sm font-semibold ${locale === code ? 'border-[var(--accent)] text-[var(--accent)]' : 'border-[var(--line)] text-[var(--muted)]'}`}
-                                    >
-                                        {languageOptions[code]?.short ?? code.toUpperCase()}
-                                    </button>
-                                ))}
-                            </div>
-                        </div>
-                        <div>
-                            <p className="mb-2 font-mono text-2xs text-[var(--muted)]">
-                                <FormattedMessage id="theme.label" defaultMessage="Theme" />
-                            </p>
-                            <div className="flex gap-2">
-                                {themeOptions.map(({ id, labelId, defaultLabel, Icon }) => (
-                                    <button
-                                        key={id}
-                                        type="button"
-                                        onClick={() => setTheme(id)}
-                                        aria-pressed={theme === id}
-                                        aria-label={intl.formatMessage({
-                                            id: labelId,
-                                            defaultMessage: defaultLabel,
-                                        })}
-                                        className={`flex min-h-11 flex-1 items-center justify-center rounded-lg border ${theme === id ? 'border-[var(--accent)] text-[var(--accent)]' : 'border-[var(--line)] text-[var(--muted)]'}`}
-                                    >
-                                        <Icon className="h-5 w-5" aria-hidden="true" />
-                                    </button>
-                                ))}
-                            </div>
-                        </div>
-                        {loggedIn ? (
-                            <button
-                                type="button"
-                                onClick={handleLogout}
-                                className="flex min-h-11 items-center gap-2 rounded-lg border border-[var(--line)] px-3 text-sm font-semibold text-[var(--muted)]"
-                            >
-                                <ArrowRightOnRectangleIcon className="h-5 w-5" aria-hidden="true" />
-                                <FormattedMessage id="nav.logout" defaultMessage="Logout" />
-                            </button>
-                        ) : (
-                            <NavLink
-                                to="/admin/login"
-                                className="flex min-h-11 items-center gap-2 rounded-lg border border-[var(--line)] px-3 text-sm font-semibold text-[var(--muted)]"
-                            >
-                                <LockClosedIcon className="h-5 w-5" aria-hidden="true" />
-                                <FormattedMessage id="nav.admin" defaultMessage="Admin" />
-                            </NavLink>
-                        )}
-                    </div>
-                </aside>
-            </div>
+            <MobileMenu
+                open={menuOpen}
+                onClose={() => setMenuOpen(false)}
+                locales={SUPPORTED_LOCALES}
+                languageOptions={languageOptions}
+                locale={locale}
+                setLocale={setLocale}
+                themeOptions={themeOptions}
+                theme={theme}
+                setTheme={setTheme}
+                loggedIn={loggedIn}
+                onLogout={handleLogout}
+                secretFound={secretFound}
+            />
 
             {/* Below lg this is a plain flex child and the window scrolls; from lg up
                 it is the only scroll container (lg). Top padding is now ordinary page

@@ -1,0 +1,235 @@
+/* The phone menu. A whole screen on phones, a side panel from 480px up. Only transform and
+   opacity move; the lines of the list arrive one after another on opening and leave together. */
+.mm {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+}
+.mm.is-open {
+    pointer-events: auto;
+}
+.mm-scrim {
+    position: absolute;
+    inset: 0;
+    background: rgb(0 0 0 / 55%);
+    opacity: 0;
+    transition: opacity 300ms ease;
+}
+.mm.is-open .mm-scrim {
+    opacity: 1;
+}
+.mm-panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--bg);
+    color: var(--text);
+    transform: translateX(100%);
+    visibility: hidden;
+    transition:
+        transform 320ms var(--ease-drawer),
+        visibility 0s 320ms;
+}
+.mm.is-open .mm-panel {
+    transform: none;
+    visibility: visible;
+    transition: transform 320ms var(--ease-drawer);
+}
+@media (min-width: 480px) {
+    .mm-panel {
+        width: 22rem;
+        border-left: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+    }
+}
+
+/* Same height and edges as the site header, so the close button lands where the burger was. */
+.mm-top {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 56px;
+    padding: env(safe-area-inset-top) 8px 0 16px;
+}
+.mm-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+.mm-brand img {
+    border-radius: 6px;
+}
+.mm-close {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+.mm-close svg {
+    width: 24px;
+    height: 24px;
+}
+
+.mm-links {
+    display: flex;
+    flex-direction: column;
+    padding: 12px 12px 0;
+}
+.mm-links a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 0 12px;
+    border-radius: 12px;
+    font-size: 1.625rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+}
+.mm-links a[aria-current='page'] {
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 11%, transparent);
+}
+.mm-heart {
+    width: 20px;
+    height: 20px;
+    color: #e5675b;
+}
+
+.mm-dock {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: auto;
+    padding: 16px 20px max(12px, env(safe-area-inset-bottom));
+}
+.mm-settings {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+.mm-settings p {
+    margin: 0 0 6px 4px;
+    font-size: 0.75rem;
+    color: var(--muted);
+}
+.mm-seg {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--text) 7%, transparent);
+}
+.mm-seg button {
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 40px;
+    border-radius: 9px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    transition:
+        background-color 160ms ease,
+        color 160ms ease;
+}
+.mm-seg button[aria-pressed='true'] {
+    background: var(--bg);
+    color: var(--text);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 22%);
+}
+.mm-seg svg {
+    width: 20px;
+    height: 20px;
+}
+.mm-contact {
+    display: grid;
+    place-items: center;
+    min-height: 48px;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--accent) 80%, #000);
+    color: #fff;
+    font-weight: 700;
+}
+.mm-admin {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+}
+.mm-admin svg {
+    width: 18px;
+    height: 18px;
+}
+.mm :is(a, button):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+}
+.mm :is(a, button):active {
+    transform: scale(0.97);
+}
+
+/* A phone on its side: two columns, so the list and the dock still share one screen. */
+@media (max-height: 500px) {
+    .mm-links {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        padding-top: 4px;
+    }
+    .mm-links a {
+        min-height: 44px;
+        font-size: 1.25rem;
+    }
+    .mm-dock {
+        gap: 4px;
+        padding-block: 2px 6px;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .mm-links a,
+    .mm-dock {
+        transition:
+            opacity 120ms ease,
+            transform 160ms var(--ease-out, ease-out);
+        opacity: 0;
+        transform: translateX(16px);
+    }
+    .mm.is-open .mm-links a,
+    .mm.is-open .mm-dock {
+        opacity: 1;
+        transform: none;
+        transition:
+            opacity 240ms ease calc(60ms + var(--i) * 30ms),
+            transform 360ms var(--ease-drawer) calc(60ms + var(--i) * 30ms);
+    }
+    .mm.is-open .mm-links a:active {
+        transform: scale(0.97);
+        transition: transform 100ms ease-out;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .mm-panel,
+    .mm.is-open .mm-panel {
+        transition: none;
+    }
+}
