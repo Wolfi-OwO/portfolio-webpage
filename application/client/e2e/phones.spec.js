@@ -66,7 +66,7 @@ test('footer is compact: links and copyright fit in two short rows', async ({ pa
 
 test('technology strip is a single line and moves', async ({ page }) => {
     await page.goto('/', { waitUntil: 'networkidle' });
-    const track = page.locator('.marquee-track');
+    const track = page.locator('.tech-track');
     // scrollIntoViewIfNeeded waits for a stable element, and this one never holds still.
     await track.evaluate((el) => el.scrollIntoView({ block: 'center' }));
     const x0 = await track.evaluate((el) => el.getBoundingClientRect().x);
@@ -74,7 +74,7 @@ test('technology strip is a single line and moves', async ({ page }) => {
     const x1 = await track.evaluate((el) => el.getBoundingClientRect().x);
     expect(x1).toBeGreaterThan(x0);
     const rows = await page
-        .locator('.marquee .marquee-set')
+        .locator('.tech-row .tech-set')
         .first()
         .evaluate((el) => new Set([...el.children].map((c) => c.getBoundingClientRect().top)).size);
     expect(rows).toBe(1);
@@ -82,7 +82,7 @@ test('technology strip is a single line and moves', async ({ page }) => {
 
 test('hero portrait stays round and fits the screen', async ({ page }) => {
     await page.goto('/', { waitUntil: 'networkidle' });
-    const box = await page.locator('.portrait').boundingBox();
+    const box = await page.locator('.who img').boundingBox();
     expect(Math.abs(box.width - box.height)).toBeLessThan(2);
     expect(box.width).toBeLessThanOrEqual(page.viewportSize().width);
 });
@@ -119,5 +119,5 @@ test('career page scrolls all the way down with wheel and keyboard', async ({ pa
     const { top, max } = await reach();
     expect(max).toBeGreaterThan(0);
     expect(top).toBeGreaterThanOrEqual(max - 24);
-    await expect(page.getByText('BG/BRG Peraugymnasium')).toBeInViewport();
+    await expect(page.getByText('Peraugymnasium', { exact: false }).last()).toBeInViewport();
 });
