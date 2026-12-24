@@ -78,10 +78,10 @@ export default function AdminLoginPage() {
     }
 
     return (
-        <div className="flex min-h-[calc(100vh-8rem)] items-center justify-center py-10 lg:py-14">
+        <div className="auth flex min-h-[calc(100vh-8rem)] items-center justify-center py-10 lg:py-14">
             <div className="mx-auto w-full max-w-md px-6">
-                <div className="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-8 sm:p-10">
-                    <div className="flex flex-col items-center text-center">
+                <div className="auth-card rounded-xl border border-[var(--line)] bg-[var(--surface)] p-8 sm:p-10">
+                    <div className="auth-head flex flex-col items-center text-center">
                         <div className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-[var(--line)] text-[var(--accent)]">
                             <LockClosedIcon className="h-6 w-6" aria-hidden="true" />
                         </div>

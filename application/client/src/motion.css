@@ -148,7 +148,8 @@
 }
 
 /* Reading measure and 4K: long lines tire the eye, and 16px is small from a sofa. */
-main p {
+main p,
+main .whitespace-pre-line {
     max-width: 75ch;
 }
 @media (min-width: 3000px) {
@@ -179,6 +180,29 @@ html .pw :is(.pill, .metachip, .ch-m) {
         min-height: 44px;
     }
 }
+/* Controls that are tall enough but narrow, or small standalone links the rule above misses. */
+@media (pointer: coarse) {
+    html .pw :is(.heat-seg button, .tags button.tag.more),
+    input + button.absolute {
+        min-width: 44px;
+        min-height: 44px;
+        justify-content: center;
+    }
+    html .pw li > a:only-child {
+        min-width: 44px;
+    }
+    html .pw .now-f a,
+    a.inline-block.rounded-md,
+    p > a.underline-offset-4:only-child {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+    }
+    .bl-list h2 a {
+        display: inline-block;
+        padding-block: 10px;
+    }
+}
 html .pw .svc2 .pill {
     font-size: 0.75rem;
 }
@@ -190,4 +214,165 @@ html.dark .pw :is(a.btn:not(.ghost), button.btn:not(.ghost), .chips button.on) {
 }
 html:not(.dark) {
     --live: #146c39 !important;
+}
+
+/* Sign-in screens on a phone: header, form, every way of signing in and the footer share one screen. */
+@media (max-width: 480px) and (orientation: portrait) {
+    main:has(.auth) {
+        display: flex;
+        flex-direction: column;
+        padding-block: 8px;
+    }
+    main .auth {
+        flex: 1;
+        min-height: 0;
+        padding-block: 0;
+    }
+    main .auth > div {
+        padding-inline: 0;
+    }
+    main .auth .auth-card {
+        padding: 14px 18px;
+    }
+    main .auth .auth-head {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 12px;
+        text-align: left;
+    }
+    main .auth .auth-head > div {
+        grid-row: span 2;
+        align-self: center;
+    }
+    main .auth .auth-head > p,
+    main .auth .auth-head > h1 {
+        margin: 0;
+    }
+    main .auth .auth-head > h1 {
+        font-size: 1.5rem;
+        line-height: 1.2;
+    }
+    main .auth .auth-head > p:last-child {
+        grid-column: 1 / -1;
+        margin-top: 8px;
+        line-height: 1.4;
+    }
+    main .auth form {
+        margin-top: 10px;
+    }
+    main .auth form > * + * {
+        margin-top: 8px;
+    }
+    main .auth form label + div {
+        margin-top: 2px;
+    }
+    main .auth input {
+        min-height: 44px;
+        padding-block: 8px;
+    }
+    main .auth :is(button[type='submit'], form + button) {
+        min-height: 44px;
+        padding-block: 8px;
+    }
+    main .auth form + button {
+        margin-top: 8px;
+    }
+    main .auth .auth-card > p:last-child,
+    main .auth .auth-card + p {
+        margin-top: 8px;
+    }
+    main:has(.auth) + .shell-foot p {
+        padding-block: 0 4px;
+    }
+}
+/* The smallest phones drop the air around the lock as well. */
+@media (max-height: 600px) and (max-width: 480px) {
+    main .auth .auth-card > div:first-child:not(.auth-head) {
+        display: none;
+    }
+    main .auth .auth-card > h1 {
+        margin-top: 0;
+    }
+}
+@media (max-width: 360px) and (orientation: portrait) {
+    main:has(.auth) + .shell-foot ul {
+        column-gap: 12px;
+    }
+}
+@media (max-width: 360px) and (max-height: 600px) {
+    main:has(.auth) {
+        padding-block: 4px;
+    }
+    main .auth .auth-card {
+        padding: 10px 14px;
+    }
+    /* Title and area share one line; the lock is ornament and gives way. */
+    main .auth .auth-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        column-gap: 8px;
+    }
+    main .auth .auth-head > div {
+        display: none;
+    }
+    main .auth .auth-head > h1 {
+        order: -1;
+    }
+    main .auth .auth-head > p:last-child {
+        flex-basis: 100%;
+        margin-top: 2px;
+        font-size: 0.8125rem;
+    }
+    main .auth form {
+        margin-top: 6px;
+    }
+}
+@media (max-width: 480px) and (orientation: portrait) {
+    main .auth [role='alert'] {
+        padding: 4px 10px;
+    }
+}
+/* Room for the error message on the smallest phone: labels sit beside their fields. */
+@media (max-width: 360px) and (max-height: 600px) {
+    .shell-top:has(~ main .auth) nav > div {
+        min-height: 48px;
+    }
+    main .auth form > div:has(> label) {
+        display: grid;
+        grid-template-columns: 5.5rem 1fr;
+        align-items: center;
+        column-gap: 6px;
+    }
+    main .auth form label + div {
+        margin-top: 0;
+    }
+    main .auth .auth-card > p:last-child {
+        margin-top: 4px;
+    }
+}
+@media (max-width: 360px) and (orientation: portrait) {
+    main .auth form + button {
+        padding-inline: 10px;
+    }
+}
+
+/* Toolbar and admin buttons: a finger needs 44px even where the drawn button is smaller. */
+@media (pointer: coarse) {
+    #root :is(main, .max-w-4xl, .max-w-5xl, header) :is(button, a).rounded-md,
+    #root :is(main, .max-w-4xl, .max-w-5xl, header) :is(button, a).rounded-lg {
+        min-height: 44px;
+    }
+    #root main button.rounded-md,
+    #root .max-w-5xl button.rounded-md {
+        min-width: 44px;
+    }
+    #root button:is([aria-label^='Edit'], [aria-label^='Delete'], [aria-label^='Refresh']) {
+        min-width: 44px;
+        min-height: 44px;
+        justify-content: center;
+    }
+    .shell-foot li > a {
+        min-width: 44px;
+    }
 }

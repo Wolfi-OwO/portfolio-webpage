@@ -101,9 +101,9 @@ function PasswordGate({ onUnlocked }) {
     }
 
     return (
-        <div className="flex min-h-[calc(100vh-12rem)] items-center justify-center">
+        <div className="auth flex min-h-[calc(100vh-12rem)] items-center justify-center">
             <div className="animate-fade-up w-full max-w-sm px-6">
-                <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-8 text-center [box-shadow:var(--shadow-float)]">
+                <div className="auth-card rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-8 text-center [box-shadow:var(--shadow-float)]">
                     <div className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--line)] text-[var(--accent)]">
                         <LockClosedIcon className="h-5 w-5" aria-hidden="true" />
                     </div>
