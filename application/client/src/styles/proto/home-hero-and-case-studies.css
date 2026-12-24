@@ -477,6 +477,9 @@
     font-size: 0.95rem;
     line-height: 1.35;
     text-decoration: none;
+    /* An inline link keeps padding on its first line only, which left wrapped lines hanging out to the left. */
+    display: block;
+    padding: 0;
 }
 .pw .bl-toc a:hover {
     color: var(--text);
