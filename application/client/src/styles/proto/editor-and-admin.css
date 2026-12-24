@@ -123,7 +123,7 @@
     gap: 12px;
 }
 .pw .fld {
-    font-size: 0.76rem;
+    font-size: 0.75rem;
     color: var(--muted);
     font-family: 'JetBrains Mono', monospace;
     gap: 6px;
@@ -233,7 +233,7 @@
     background: #fff;
     color: var(--accent);
     border-radius: 999px;
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     padding: 1px 8px;
     font-weight: 800;
 }
@@ -436,7 +436,7 @@
     font-variant-numeric: tabular-nums;
 }
 .pw .unit span {
-    font-size: 0.72rem;
+    font-size: 0.75rem;
 }
 .pw .gift .note {
     border-top: 1px solid var(--line);

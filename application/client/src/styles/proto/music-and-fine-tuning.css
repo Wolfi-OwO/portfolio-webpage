@@ -162,7 +162,7 @@
 }
 .pw #pp-ctr button {
     padding: 5px 8px;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
 }
 /* old heatmap tooltip is replaced by the shared tooltip */
 /* popover buttons: undo the old row layout */
@@ -765,7 +765,7 @@
 }
 .pw .metachip.big {
     padding: 9px 16px;
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     color: var(--text);
 }
 .pw .metachip.live i {
@@ -871,7 +871,7 @@
     flex-direction: column;
 }
 .pw .price2 small {
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     color: var(--muted);
 }
 .pw .price2 b {

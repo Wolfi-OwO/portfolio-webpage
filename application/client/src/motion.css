@@ -146,3 +146,48 @@
         min-height: 40px;
     }
 }
+
+/* Reading measure and 4K: long lines tire the eye, and 16px is small from a sofa. */
+main p {
+    max-width: 75ch;
+}
+@media (min-width: 3000px) {
+    html {
+        font-size: 112.5%;
+    }
+}
+html .pw :is(.pill, .metachip, .ch-m) {
+    font-size: 0.75rem;
+}
+@media (pointer: coarse) {
+    html .pw :is(.btn, .btn.sm, .chips button, .tags button),
+    html .pw .hero2-links a,
+    html .pw .ch-years ~ * li > a,
+    .shell-foot a {
+        min-height: 44px;
+    }
+    html .pw :is(a.btn, .tags button),
+    .shell-foot a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+    html .pw .lead > a:only-child,
+    html .pw li > a:only-child {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+    }
+}
+html .pw .svc2 .pill {
+    font-size: 0.75rem;
+}
+
+/* Measured contrast: white on the dark-mode accent was 3.7:1, the light-mode green text 3.4:1.
+   !important because the saved look writes these tokens as inline styles. */
+html.dark .pw :is(a.btn:not(.ghost), button.btn:not(.ghost), .chips button.on) {
+    background-color: color-mix(in srgb, var(--accent) 80%, #000);
+}
+html:not(.dark) {
+    --live: #146c39 !important;
+}

@@ -64,7 +64,7 @@
     border: 1px solid var(--line);
     border-radius: 6px;
     font-family: 'JetBrains Mono', ui-monospace, monospace;
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     min-width: 0;
 }
 .pw .now-h,
@@ -85,7 +85,7 @@
 }
 .pw .now-f {
     border-top: 1px solid var(--line);
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     line-height: 1.5;
 }
 .pw .now ul {
@@ -127,7 +127,7 @@
 .pw .now-d {
     grid-area: desc;
     color: var(--muted);
-    font-size: 0.72rem;
+    font-size: 0.75rem;
 }
 .pw .now-n {
     grid-area: num;

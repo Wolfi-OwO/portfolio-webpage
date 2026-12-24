@@ -76,7 +76,7 @@
 }
 .ui-tip span {
     color: var(--tip-muted, var(--muted, #aaa));
-    font-size: 0.74rem;
+    font-size: 0.75rem;
 }
 .ui-tip em {
     font:
