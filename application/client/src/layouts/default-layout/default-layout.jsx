@@ -18,6 +18,7 @@ import { isAdmin, logout } from '../../utils/auth.js';
 import { useLocale, SUPPORTED_LOCALES } from '../../i18n/LocaleContext.jsx';
 import { useSecretCombo } from '../../hooks/useSecretCombo.js';
 import useSavedLook from '../../hooks/useSavedLook.js';
+import { setDark } from '../../utils/theme.js';
 import '../../responsive.css';
 import MobileMenu from '../../components/mobile-menu.jsx';
 
@@ -185,14 +186,12 @@ export default function DefaultLayout() {
     }, [openDropdown]);
 
     useLayoutEffect(() => {
-        const root = document.documentElement;
-
         const applyTheme = () => {
             const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 
             const isDark = theme === 'dark' || (theme === 'system' && systemDark);
 
-            root.classList.toggle('dark', isDark);
+            setDark(isDark);
         };
 
         applyTheme();
