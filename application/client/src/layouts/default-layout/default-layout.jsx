@@ -476,10 +476,10 @@ export default function DefaultLayout() {
                 the auto middle cell. In flow, never fixed; bottom padding clears the
                 iOS home indicator. */}
             <footer className="shell-foot relative z-20 shrink-0 border-t border-[color-mix(in_srgb,var(--text)_10%,transparent)] bg-[var(--bg)] px-4 pb-[env(safe-area-inset-bottom)] sm:px-6 lg:px-8">
-                <div className="grid w-full grid-cols-2 items-center gap-x-4 text-sm lg:h-10 lg:grid-cols-[1fr_auto_1fr] lg:gap-x-4 lg:text-xs">
+                <div className="flex w-full flex-wrap items-center justify-center gap-x-4 text-sm lg:grid lg:h-10 lg:grid-cols-[1fr_auto_1fr] lg:text-xs">
                     {/* Same size as the pill (house rule). nowrap because the old
                         copyright stacked "(c)" over "2026" at <=402px. */}
-                    <p className="order-last col-span-2 flex flex-wrap items-center justify-center gap-x-2 justify-self-center pb-1.5 pt-0.5 text-center text-2xs text-[var(--muted)] sm:col-span-1 sm:justify-self-start sm:text-left sm:text-xs lg:order-none lg:col-span-1 lg:py-0">
+                    <p className="order-last flex flex-wrap items-center justify-center gap-x-2 pb-1.5 pt-0.5 text-center text-2xs text-[var(--muted)] sm:py-2 sm:text-xs lg:order-none lg:justify-self-start lg:py-0 lg:text-left">
                         <span className="whitespace-nowrap">
                             <span className="font-mono">© 2026</span> Woofi-Developments
                         </span>
@@ -491,7 +491,7 @@ export default function DefaultLayout() {
                         </span>
                     </p>
 
-                    <div className="order-last hidden justify-self-end py-3 sm:block lg:order-none lg:justify-self-center lg:py-0">
+                    <div className="order-last hidden py-2 sm:block lg:order-none lg:justify-self-center lg:py-0">
                         {buildInfo && <BuildInfo info={buildInfo} />}
                     </div>
 
@@ -500,7 +500,7 @@ export default function DefaultLayout() {
                             id: 'footer.nav',
                             defaultMessage: 'Legal and contact',
                         })}
-                        className="order-first col-span-2 flex flex-wrap items-center justify-center gap-x-5 justify-self-stretch font-medium text-[var(--muted)] lg:order-none lg:col-span-1 lg:flex lg:items-center lg:gap-4 lg:justify-self-end"
+                        className="order-first flex w-full flex-wrap items-center justify-center gap-x-5 font-medium text-[var(--muted)] lg:order-none lg:w-auto lg:gap-4 lg:justify-self-end"
                     >
                         <li>
                             {/* Status lives on its own `status.` subdomain, not an in-app route.
