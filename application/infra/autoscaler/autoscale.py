@@ -18,7 +18,7 @@ DRY = "--dry-run" in sys.argv
 
 APPS = [
     {"name": "netviz", "dir": "/opt/netviz", "compose": "docker-compose.prod.yml", "project": "netviz", "prefix": "netviz", "max": 4},
-    {"name": "nutrilens", "dir": "/opt/nutrilens", "compose": "docker-compose.prod.yml", "project": "nutrilens", "prefix": "nutrilens", "max": 4},
+    {"name": "nutrilens", "dir": "/opt/nutrilens", "compose": "docker-compose.prod.yml", "project": "nutrilens", "prefix": "nutrilens", "min": 2, "max": 4},
     # One copy only: unfinished uploads and zip unpacking live on the replica that serves them. Removing a replica
     # under load on 2026-12-25 lost a 546 MB upload. Raise "max" again once Burrow hands that work over.
     {"name": "burrow", "dir": "/opt/burrow", "compose": "docker-compose.prod.yml", "project": "burrow", "prefix": "burrow", "max": 1, "slots": False},
@@ -89,15 +89,17 @@ def main():
         s["up"] = s["up"] + 1 if load >= UP_AT else 0
         # Only CPU divides over fewer replicas; a replica's own memory stays where it is.
         projected = max(mem, cpu * n / (n - 1)) if n > 1 else 100.0
-        s["down"] = s["down"] + 1 if (n > 1 and projected < DOWN_AT) else 0
+        floor = app.get("min", 1)
+        s["down"] = s["down"] + 1 if (n > floor and projected < DOWN_AT) else 0
         target = n
         since = now - s["last_change"]
-        if s["up"] >= UP_CHECKS and n < app["max"] and since >= UP_COOLDOWN:
+        # Below the floor (a deploy starts one copy) no load is needed to add the next one.
+        if 0 < n < floor or (s["up"] >= UP_CHECKS and n < app["max"] and since >= UP_COOLDOWN):
             if mem_available_mb() >= limit_mb + HOST_RESERVE_MB:
                 target = n + 1
             else:
                 print(f"{app['name']}: wants {n + 1} replicas but the host has {mem_available_mb()} MB available, not scaling")
-        elif s["down"] >= DOWN_CHECKS and n > 1 and since >= DOWN_COOLDOWN:
+        elif s["down"] >= DOWN_CHECKS and n > floor and since >= DOWN_COOLDOWN:
             target = n - 1
         print(f"{app['name']}: service={service} replicas={n} load={load:.0f}% up={s['up']} down={s['down']} -> {target}")
         if target != n and not DRY:
