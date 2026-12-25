@@ -94,6 +94,7 @@ export default function DefaultLayout() {
         });
     }, [location.pathname, location.state]);
     const menuOpen = menuPath === location.pathname;
+    if (menuPath !== null && !menuOpen) setMenuPath(null);
     const setMenuOpen = (open) => setMenuPath(open ? location.pathname : null);
 
     useEffect(() => {

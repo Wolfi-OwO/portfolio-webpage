@@ -611,7 +611,7 @@ html .pw .pbody .tags {
         zoom: 1.3;
     }
     html .pw .page {
-        max-width: 1520px;
+        max-width: 1840px;
     }
 }
 
@@ -1073,4 +1073,46 @@ html .pw .now-link {
 }
 html .pw .now-link > span:nth-child(2)::first-letter {
     text-transform: uppercase;
+}
+
+/* German card titles are long words: the column may not grow past the screen to hold them. */
+html .pw .svc-segments ul {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+}
+html .pw .svc-segments ul li {
+    min-width: 0;
+}
+html .pw .svc-segments ul a :is(b, span) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+}
+
+/* "Schnittstellenentwicklung" is wider than a small phone at title size. */
+html .pw .page-h h1 {
+    overflow-wrap: anywhere;
+    hyphens: auto;
+}
+/* As above for 8K: svh ignores the zoom, so take it out of the heights. */
+@media (min-width: 6000px) and (min-height: 3000px) {
+    html #root {
+        min-height: calc(100svh / 2.6);
+    }
+    html .pw .hero2 {
+        min-height: min(calc(100svh / 2.6 - 150px), 880px);
+    }
+}
+/* The viewport-tall shell is inside the zoomed root, so its height has to be shrunk by the same
+   factor or the footer ends up below the screen. */
+@media (min-width: 3000px) and (min-height: 1800px) {
+    html #root > div.min-h-dvh {
+        height: calc(100dvh / 1.3);
+        min-height: calc(100dvh / 1.3);
+    }
+}
+@media (min-width: 6000px) and (min-height: 3000px) {
+    html #root > div.min-h-dvh {
+        height: calc(100dvh / 2.6);
+        min-height: calc(100dvh / 2.6);
+    }
 }

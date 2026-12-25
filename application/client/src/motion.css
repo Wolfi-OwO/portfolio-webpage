@@ -370,9 +370,35 @@ html:not(.dark) {
     #root button:is([aria-label^='Edit'], [aria-label^='Delete'], [aria-label^='Refresh']) {
         min-width: 44px;
         min-height: 44px;
+    }
+    /* The taller box keeps its icon or word in the middle. :not(.hidden) leaves hidden ones hidden. */
+    #root a.rounded-md:not(.hidden, .block, .flex, .grid),
+    #root
+        button:is([aria-label^='Edit'], [aria-label^='Delete'], [aria-label^='Refresh']):not(
+            .hidden
+        ) {
+        display: inline-flex;
+        align-items: center;
         justify-content: center;
     }
     .shell-foot li > a {
         min-width: 44px;
+    }
+}
+
+/* 8K televisions report 7680 CSS pixels: without this the page is a small column in an empty wall. */
+@media (min-width: 6000px) and (min-height: 3000px) {
+    html #root {
+        zoom: 2.6;
+    }
+}
+/* The longest message ("too many attempts") runs to two lines. */
+@media (max-width: 480px) and (max-height: 660px) and (orientation: portrait) {
+    main .auth .auth-card {
+        padding-block: 8px;
+    }
+    main .auth [role='alert'] {
+        font-size: 0.8125rem;
+        line-height: 1.25;
     }
 }

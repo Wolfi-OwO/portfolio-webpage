@@ -83,12 +83,12 @@ export default function MobileMenu({
                     })}
                 >
                     {LINKS.map(([to, id, label], i) => (
-                        <NavLink key={to} to={to} style={{ '--i': i }}>
+                        <NavLink key={to} to={to} style={{ '--i': i }} onClick={onClose}>
                             <FormattedMessage id={id} defaultMessage={label} />
                         </NavLink>
                     ))}
                     {secretFound && (
-                        <NavLink to="/secret" style={{ '--i': LINKS.length }}>
+                        <NavLink to="/secret" style={{ '--i': LINKS.length }} onClick={onClose}>
                             <FormattedMessage
                                 id="nav.secret"
                                 defaultMessage="Another new Secret?!"
@@ -140,17 +140,24 @@ export default function MobileMenu({
                         </div>
                     </div>
 
-                    <NavLink to="/contact" className="mm-contact">
+                    <NavLink to="/contact" className="mm-contact" onClick={onClose}>
                         <FormattedMessage id="footer.contact" defaultMessage="Contact" />
                     </NavLink>
 
                     {loggedIn ? (
-                        <button type="button" className="mm-admin" onClick={onLogout}>
+                        <button
+                            type="button"
+                            className="mm-admin"
+                            onClick={() => {
+                                onClose();
+                                onLogout();
+                            }}
+                        >
                             <ArrowRightOnRectangleIcon aria-hidden="true" />
                             <FormattedMessage id="nav.logout" defaultMessage="Logout" />
                         </button>
                     ) : (
-                        <NavLink to="/admin/login" className="mm-admin">
+                        <NavLink to="/admin/login" className="mm-admin" onClick={onClose}>
                             <LockClosedIcon aria-hidden="true" />
                             <FormattedMessage id="nav.admin" defaultMessage="Admin" />
                         </NavLink>
