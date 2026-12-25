@@ -28,22 +28,23 @@ export function DayBar({ day, index = 0, total = 90, subDaily = false }) {
     // sub-daily buckets get a time on the tooltip too.
     const dateLabel = subDaily ? fmtDateTime(day.day) : fmtDate(day.day);
 
-    // A centred w-60 popover overhangs the container on the first and last few
-    // bars; pin those to the bar's edge so the tooltip stays on-screen.
-    const anchor =
-        index < 4 ? 'left-0' : index >= total - 4 ? 'right-0' : 'left-1/2 -translate-x-1/2';
+    // Centred on its bar but clamped to the whole track (the tooltip is positioned against the
+    // figure's row, 15rem wide), so no bar can push it off a phone screen.
+    const mid = `${((index + 0.5) / total) * 100}%`;
+    const left = `clamp(0px, calc(${mid} - 7.5rem), calc(100% - min(15rem, 100%)))`;
 
     return (
         <div
             role="img"
             tabIndex={0}
             aria-label={`${dateLabel}: ${label}`}
-            className="group/bar relative flex-1 rounded-[2px] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+            className="group/bar flex-1 rounded-[2px] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
         >
             <div className="h-7 rounded-[2px] transition-colors" style={{ background: info.bar }} />
 
             <div
-                className={`pointer-events-none absolute bottom-full z-20 mb-2 w-60 max-w-[80vw] opacity-0 transition-opacity duration-150 group-hover/bar:opacity-100 group-focus/bar:opacity-100 ${anchor}`}
+                className={`pointer-events-none absolute bottom-full z-20 mb-2 w-60 max-w-full opacity-0 transition-opacity duration-150 group-hover/bar:opacity-100 group-focus/bar:opacity-100`}
+                style={{ left }}
             >
                 <div className="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-3 shadow-lg">
                     <p className="text-xs font-semibold text-[var(--text)]">{dateLabel}</p>
@@ -58,8 +59,6 @@ export function DayBar({ day, index = 0, total = 90, subDaily = false }) {
                         )}
                     </div>
                 </div>
-
-                <div className="absolute left-1/2 top-full h-2.5 w-2.5 -translate-x-1/2 -translate-y-1.5 rotate-45 border-b border-r border-[var(--line)] bg-[var(--surface)]" />
             </div>
         </div>
     );
@@ -72,7 +71,7 @@ export function UptimeBar({ history, subDaily = false }) {
     return (
         <figure className="m-0">
             <figcaption className="sr-only">{summarizeHistory(history, subDaily)}</figcaption>
-            <div className="flex h-7 items-stretch gap-[2px]">
+            <div className="relative flex h-7 items-stretch gap-[2px]">
                 {history.map((day, index) => (
                     <DayBar
                         key={index}

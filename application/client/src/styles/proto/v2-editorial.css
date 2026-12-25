@@ -58,7 +58,7 @@
     grid-auto-flow: column;
 }
 .pw #lang b {
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     font-family: 'JetBrains Mono';
 }
 /* type, scaled down */
@@ -80,7 +80,7 @@
     font-size: 1.2rem;
 }
 .pw .sec-label {
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     border: 0;
     padding: 0;
 }
@@ -118,7 +118,7 @@
     display: grid;
     place-items: center;
     font-family: 'JetBrains Mono';
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     color: var(--on-accent);
     animation: float 6s ease-in-out infinite;
 }
@@ -130,7 +130,7 @@
 .pw .badge {
     border-radius: 999px;
     padding: 7px 14px;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
 }
 .pw .badge i {
     animation: pulse 2s infinite;
@@ -252,8 +252,6 @@
     font-family: 'JetBrains Mono';
     font-weight: 700;
     font-size: 0.9rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
 }
 .pw .ticker span::after {
     content: '✦';

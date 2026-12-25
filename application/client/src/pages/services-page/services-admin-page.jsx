@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
+import { localize } from '../../i18n/localize.js';
 import {
     CheckIcon,
     PencilSquareIcon,
@@ -223,7 +224,7 @@ export default function ServicesPage() {
         <div className="animate-fade-up mx-auto w-full max-w-5xl">
             <section className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
                 <div className="max-w-2xl">
-                    <p className="font-mono text-xs uppercase tracking-[0.24em] text-[var(--accent)]">
+                    <p className="font-mono text-xs text-[var(--accent)]">
                         <FormattedMessage id="services.label" defaultMessage="What I build" />
                     </p>
 
@@ -305,14 +306,17 @@ export default function ServicesPage() {
     );
 }
 
-function ServiceCard({ service, admin, onEdit, onDelete }) {
+function ServiceCard({ service: record, admin, onEdit, onDelete }) {
+    const { locale } = useIntl();
+    // shown in the reader's language; editing still gets the record as written
+    const service = localize(record, locale);
     const category = CATEGORIES.find((c) => c.id === service.category);
 
     return (
         <article className="flex flex-col rounded-xl border border-[var(--line)] bg-[var(--surface)] p-6 transition hover:border-[var(--accent)]">
             <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                    <p className="font-mono text-2xs uppercase tracking-[0.2em] text-[var(--accent)]">
+                    <p className="font-mono text-2xs text-[var(--accent)]">
                         {category && (
                             <FormattedMessage
                                 id={category.labelId}
@@ -378,9 +382,7 @@ function ServiceCard({ service, admin, onEdit, onDelete }) {
                 </p>
 
                 {service.duration && (
-                    <p className="font-mono text-2xs uppercase tracking-wider text-[var(--muted)]">
-                        {service.duration}
-                    </p>
+                    <p className="font-mono text-2xs text-[var(--muted)]">{service.duration}</p>
                 )}
             </div>
         </article>

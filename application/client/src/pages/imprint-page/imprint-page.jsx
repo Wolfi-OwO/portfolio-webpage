@@ -19,7 +19,7 @@ export default function ImprintPage() {
 
     return (
         <div className="animate-fade-up mx-auto max-w-5xl">
-            <p className="font-mono text-xs uppercase tracking-[0.24em] text-[var(--accent)]">
+            <p className="font-mono text-xs text-[var(--accent)]">
                 <FormattedMessage id="privacy.label" defaultMessage="Legal" />
             </p>
 

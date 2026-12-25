@@ -4,6 +4,8 @@ import { LocaleProvider } from './i18n/LocaleContext.jsx';
 import StatusPage from './pages/status-page/status-page.jsx';
 import IncidentsPage from './pages/status-page/incidents-page.jsx';
 import './index.css';
+import './motion.css';
+import useSavedLook from './hooks/useSavedLook.js';
 
 // The standalone status bundle has no app shell (and thus no theme toggle),
 // so it follows the OS preference — same black/white look as the main site on
@@ -20,8 +22,17 @@ darkQuery.addEventListener('change', applyTheme);
 // needs — no router library for one extra path.
 const isIncidents = window.location.pathname === '/incidents';
 
+// The same colours as the main site; index.css alone made this page look like another product.
+// eslint-disable-next-line react-refresh/only-export-components -- an entry file exports nothing
+function StatusApp() {
+    useSavedLook();
+    return isIncidents ? <IncidentsPage /> : <StatusPage />;
+}
+
 createRoot(document.getElementById('root')).render(
     <StrictMode>
-        <LocaleProvider>{isIncidents ? <IncidentsPage /> : <StatusPage />}</LocaleProvider>
+        <LocaleProvider>
+            <StatusApp />
+        </LocaleProvider>
     </StrictMode>,
 );

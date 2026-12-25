@@ -64,7 +64,7 @@
     border: 1px solid var(--line);
     border-radius: 6px;
     font-family: 'JetBrains Mono', ui-monospace, monospace;
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     min-width: 0;
 }
 .pw .now-h,
@@ -85,7 +85,7 @@
 }
 .pw .now-f {
     border-top: 1px solid var(--line);
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     line-height: 1.5;
 }
 .pw .now ul {
@@ -127,7 +127,7 @@
 .pw .now-d {
     grid-area: desc;
     color: var(--muted);
-    font-size: 0.72rem;
+    font-size: 0.75rem;
 }
 .pw .now-n {
     grid-area: num;
@@ -170,6 +170,11 @@
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
     gap: 16px;
+}
+@media (min-width: 720px) {
+    .pw .cs-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 .pw .cs-card {
     display: flex;
@@ -446,9 +451,9 @@
 .pw .bl-closing {
     margin-top: 48px;
     padding: 16px 24px;
-    border-left: 3px solid var(--accent);
-    background: var(--surface-2, transparent);
-    border-radius: 0 var(--r-s, 8px) var(--r-s, 8px) 0;
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
+    border-radius: var(--r-s, 16px);
 }
 .pw .bl-toc {
     position: sticky;
@@ -460,8 +465,6 @@
     margin: 0 0 16px;
     color: var(--muted);
     font-size: 0.8rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
 }
 .pw .bl-toc ol {
     font-family: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif;
@@ -511,5 +514,12 @@
     .pw .bl-card:hover,
     .pw .bl-card:hover .bl-cover img {
         transform: none;
+    }
+}
+
+/* The first entry spans both columns, so an even count would leave the last one alone. */
+@media (min-width: 720px) {
+    .pw .cs-decisions li:last-child:nth-child(even) {
+        grid-column: 1 / -1;
     }
 }

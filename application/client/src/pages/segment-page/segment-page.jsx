@@ -36,9 +36,8 @@ function Segment({ segment }) {
                 <section className="cs-section">
                     <h2>{copy.problems}</h2>
                     <ol className="cs-decisions">
-                        {text.problems.map((d, i) => (
+                        {text.problems.map((d) => (
                             <li className="card" key={d.title}>
-                                <span className="cs-num">{String(i + 1).padStart(2, '0')}</span>
                                 <h3>{d.title}</h3>
                                 <p>{d.body}</p>
                             </li>

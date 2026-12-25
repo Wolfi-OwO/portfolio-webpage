@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link } from '../i18n/router-links.jsx';
 import { FormattedDate, FormattedMessage, useIntl } from 'react-intl';
+import { localize } from '../i18n/localize.js';
+import { translationToForm, translationToPayload } from '../utils/translation-form.js';
 import { PencilSquareIcon, PlusIcon, TrashIcon, XMarkIcon } from '@heroicons/react/24/outline';
 import { authHeaders, isAdmin } from '../utils/auth.js';
 import { FormField } from './form-field.jsx';
@@ -49,7 +51,10 @@ const EMPTY_FORM = {
     endDate: '',
     kind: 'work',
     published: true,
+    translations: null,
+    translation: { title: '', description: '' },
 };
+const TRANSLATION_FIELDS = [{ key: 'title' }, { key: 'description' }];
 
 function toForm(entry) {
     return {
@@ -58,6 +63,7 @@ function toForm(entry) {
         description: entry.description || '',
         startDate: toDateInput(entry.startDate),
         endDate: toDateInput(entry.endDate),
+        translation: translationToForm(entry.translations, 'en', TRANSLATION_FIELDS),
     };
 }
 
@@ -70,6 +76,12 @@ function toPayload(form) {
         endDate: form.endDate || null,
         kind: form.kind,
         published: Boolean(form.published),
+        translations: translationToPayload(
+            form.translations,
+            'en',
+            form.translation,
+            TRANSLATION_FIELDS,
+        ),
     };
 }
 
@@ -276,7 +288,9 @@ export default function AvailabilityTimeline({
     // with the hero badge) still need career rows kept off this rail.
     const nonCareer = entries.filter((e) => e.track !== 'career');
     const visible = admin ? nonCareer : nonCareer.filter((e) => e.published);
-    const { segments, todayPercent } = layout(visible);
+    const { segments, todayPercent } = layout(
+        visible.map((e) => ({ ...localize(e, intl.locale), original: e })),
+    );
 
     // Nothing to say and nothing to edit: don't render an empty box.
     if (!visible.length && !admin) return null;
@@ -284,7 +298,7 @@ export default function AvailabilityTimeline({
     return (
         <section className="mt-8 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-6 sm:p-9">
             <div className="flex flex-wrap items-center justify-between gap-3">
-                <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--muted)]">
+                <h2 className="font-mono text-xs text-[var(--muted)]">
                     <span className="text-[var(--accent)]">//</span>{' '}
                     <FormattedMessage id="availability.heading" defaultMessage="Availability" />
                 </h2>
@@ -362,7 +376,7 @@ function Rail({ segments, todayPercent, admin, intl, onEdit, onDelete }) {
         <div className="mt-8">
             {/* The rail itself: one bar per block, widths proportional to real duration. */}
             <div className="relative">
-                <div className="flex h-2 w-full overflow-hidden rounded-full bg-[var(--line)]">
+                <div className="av-rail flex h-2 w-full origin-left overflow-hidden rounded-full bg-[var(--line)]">
                     {segments.map(({ entry, width, state, openEnded }) => {
                         const kind = KINDS.find((k) => k.id === entry.kind) || KINDS[0];
 
@@ -389,7 +403,7 @@ function Rail({ segments, todayPercent, admin, intl, onEdit, onDelete }) {
                         className="absolute -top-1.5 h-5 w-px bg-[var(--text)]"
                         style={{ left: `${todayPercent}%` }}
                     >
-                        <span className="absolute -top-5 -translate-x-1/2 font-mono text-2xs uppercase tracking-wider text-[var(--text)]">
+                        <span className="absolute -top-5 -translate-x-1/2 font-mono text-2xs text-[var(--text)]">
                             <FormattedMessage id="availability.today" defaultMessage="today" />
                         </span>
                     </div>
@@ -427,17 +441,17 @@ function Rail({ segments, todayPercent, admin, intl, onEdit, onDelete }) {
                             <span className="font-semibold text-[var(--text)]">
                                 {entry.title}
                                 {!entry.published && (
-                                    <span className="ml-2 font-mono text-2xs uppercase text-[var(--muted)]">
+                                    <span className="ml-2 font-mono text-2xs text-[var(--muted)]">
                                         draft
                                     </span>
                                 )}
                             </span>
 
-                            <span className="font-mono text-2xs uppercase tracking-wider text-[var(--accent)]">
+                            <span className="font-mono text-2xs text-[var(--accent)]">
                                 {durationLabel(entry, intl)}
                             </span>
 
-                            <span className="font-mono text-2xs uppercase tracking-wider text-[var(--muted)]">
+                            <span className="font-mono text-2xs text-[var(--muted)]">
                                 <FormattedDate
                                     value={entry.startDate}
                                     day="2-digit"
@@ -466,7 +480,7 @@ function Rail({ segments, todayPercent, admin, intl, onEdit, onDelete }) {
                             )}
 
                             {state === 'current' && (
-                                <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--live)] px-2 py-0.5 font-mono text-2xs uppercase tracking-wider text-[var(--live)]">
+                                <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--live)] px-2 py-0.5 font-mono text-2xs text-[var(--live)]">
                                     <span className="animate-live h-1.5 w-1.5 rounded-full bg-[var(--live)]" />
                                     <FormattedMessage id="availability.now" defaultMessage="now" />
                                 </span>
@@ -476,7 +490,7 @@ function Rail({ segments, todayPercent, admin, intl, onEdit, onDelete }) {
                                 <span className="ml-auto flex shrink-0 gap-1">
                                     <button
                                         type="button"
-                                        onClick={() => onEdit(entry)}
+                                        onClick={() => onEdit(entry.original)}
                                         aria-label={`Edit ${entry.title}`}
                                         className="cursor-pointer rounded-md border border-[var(--line)] p-1 text-[var(--muted)] transition hover:text-[var(--text)]"
                                     >
@@ -561,6 +575,27 @@ function EntryForm({ form, setForm, saving, onSubmit, onCancel }) {
                     className={INPUT}
                 />
             </FormField>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+                <FormField label="Title in English">
+                    <input
+                        value={form.translation.title}
+                        onChange={(e) =>
+                            set('translation', { ...form.translation, title: e.target.value })
+                        }
+                        className={INPUT}
+                    />
+                </FormField>
+                <FormField label="Description in English">
+                    <input
+                        value={form.translation.description}
+                        onChange={(e) =>
+                            set('translation', { ...form.translation, description: e.target.value })
+                        }
+                        className={INPUT}
+                    />
+                </FormField>
+            </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
                 <FormField label="Start" required>

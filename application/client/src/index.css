@@ -274,6 +274,9 @@
 
 /* Skip link: off screen until it takes keyboard focus. */
 .skip-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     position: fixed;
     top: 12px;
     left: 12px;

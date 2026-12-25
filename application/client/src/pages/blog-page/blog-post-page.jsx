@@ -42,9 +42,10 @@ function Post({ post }) {
                     <img
                         src={post.cover}
                         alt={post.coverAlt[locale]}
+                        style={{ viewTransitionName: `cover-${post.slug}` }}
                         width="1200"
                         height="630"
-                        fetchpriority="high"
+                        fetchPriority="high"
                     />
                 </figure>
                 <div className="bl-layout">

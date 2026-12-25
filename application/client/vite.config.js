@@ -6,8 +6,19 @@ import react from '@vitejs/plugin-react';
 const __dirname = import.meta.dirname;
 
 // https://vite.dev/config/
+// The server serves status.html at /incidents; without this the dev server showed the 404 page there.
+const statusPages = {
+    name: 'status-pages',
+    configureServer(server) {
+        server.middlewares.use((req, _res, next) => {
+            if (/^\/incidents\/?(\?|$)/.test(req.url)) req.url = '/status.html';
+            next();
+        });
+    },
+};
+
 export default defineConfig({
-    plugins: [react()],
+    plugins: [react(), statusPages],
     css: {
         devSourcemap: false,
     },

@@ -1,0 +1,406 @@
+/* Motion and touch polish shared by the site and the status page. Only transform and opacity move,
+   and everything that travels sits behind prefers-reduced-motion: no-preference. */
+:root {
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@keyframes m-rise {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+}
+@keyframes m-pop {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+}
+@keyframes m-draw {
+    from {
+        transform: scaleX(0);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    /* Dropdowns grow out of the button that opened them. */
+    .menu-pop {
+        transform-origin: top right;
+        animation: m-pop 0.16s var(--ease-out);
+    }
+
+    /* Press feedback: the interface answers on pointer down, not after the click. */
+    :where(button:not(:disabled), .btn, a.btn):active,
+    html .pw :where(.btn, .chips button):active {
+        transform: scale(0.97);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        html .pw .proj-shot img {
+            transition: transform 0.5s var(--ease-out);
+        }
+        html .pw .proj:hover .proj-shot img {
+            transform: scale(1.035);
+        }
+    }
+
+    html .pw .svc-segments ul a,
+    html .pw .svc-segments .seg-go {
+        transition:
+            transform 0.18s var(--ease-out),
+            border-color 0.18s;
+    }
+    html .pw .svc-segments ul a:active {
+        transform: scale(0.98);
+    }
+    @media (hover: hover) and (pointer: fine) {
+        html .pw .svc-segments ul a:hover {
+            transform: translateY(-2px);
+        }
+        html .pw .svc-segments ul a:hover .seg-go {
+            transform: translateX(3px);
+        }
+    }
+
+    /* The one orchestrated moment: the first home screen of a visit. */
+    html .pw .hero2.intro .hero2-main > * {
+        animation: m-rise 0.6s var(--ease-out) backwards;
+    }
+    html .pw .hero2.intro .hero2-main > :nth-child(2) {
+        animation-delay: 70ms;
+    }
+    html .pw .hero2.intro .hero2-main > :nth-child(3) {
+        animation-delay: 140ms;
+    }
+    html .pw .hero2.intro .hero2-main > :nth-child(4) {
+        animation-delay: 190ms;
+    }
+    html .pw .hero2.intro .hero2-main > :nth-child(5) {
+        animation-delay: 240ms;
+    }
+    /* Live rows arrive one after another when the status answer lands. */
+    html .pw .hero2.intro .now li {
+        animation: m-rise 0.4s var(--ease-out) backwards;
+        animation-delay: calc(var(--i) * 45ms + 120ms);
+    }
+    /* Card lists settle in reading order, once per visit to the page. */
+    html .pw :is(.pgrid, .bl-list, .cs-grid) > *,
+    .m-list > * {
+        animation: m-rise 0.45s var(--ease-out) backwards;
+    }
+    html .pw :is(.pgrid, .bl-list, .cs-grid) > :nth-child(2),
+    .m-list > :nth-child(2) {
+        animation-delay: 60ms;
+    }
+    html .pw :is(.pgrid, .bl-list, .cs-grid) > :nth-child(3),
+    .m-list > :nth-child(3) {
+        animation-delay: 110ms;
+    }
+    html .pw :is(.pgrid, .bl-list, .cs-grid) > :nth-child(n + 4),
+    .m-list > :nth-child(n + 4) {
+        animation-delay: 150ms;
+    }
+
+    /* The blog cover travels from its card into the article. */
+    ::view-transition-group(*) {
+        animation-duration: 0.32s;
+        animation-timing-function: var(--ease-drawer);
+    }
+
+    /* Named so they stay above the travelling cover. */
+    .shell-top {
+        view-transition-name: shell-top;
+    }
+    .shell-foot {
+        view-transition-name: shell-foot;
+    }
+
+    /* Career lines and the availability rail draw from their first month to their last. */
+    .av-rail,
+    html .pw .ch-line {
+        transform-origin: left center;
+        animation: m-draw 0.9s var(--ease-out) backwards;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation: none !important;
+    }
+}
+
+/* Fingers need 44px; a mouse keeps the compact look. */
+@media (pointer: coarse) {
+    html .pw .hero2-links {
+        gap: 4px 26px;
+    }
+    html .pw .hero2-links a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+    }
+    html .pw .chips button {
+        min-height: 40px;
+    }
+}
+
+/* Reading measure and 4K: long lines tire the eye, and 16px is small from a sofa. */
+main p,
+main .whitespace-pre-line {
+    max-width: 75ch;
+}
+@media (min-width: 3000px) {
+    html {
+        font-size: 112.5%;
+    }
+}
+html .pw :is(.pill, .metachip, .ch-m) {
+    font-size: 0.75rem;
+}
+@media (pointer: coarse) {
+    html .pw :is(.btn, .btn.sm, .chips button, .tags button),
+    html .pw .hero2-links a,
+    html .pw .ch-years ~ * li > a,
+    .shell-foot a {
+        min-height: 44px;
+    }
+    html .pw :is(a.btn, .tags button),
+    .shell-foot a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+    html .pw li > a:only-child {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+    }
+}
+/* Controls that are tall enough but narrow, or small standalone links the rule above misses. */
+@media (pointer: coarse) {
+    html .pw :is(.heat-seg button, .tags button.tag.more),
+    input + button.absolute {
+        min-width: 44px;
+        min-height: 44px;
+        justify-content: center;
+    }
+    html .pw li > a:only-child {
+        min-width: 44px;
+    }
+    html .pw .now-f a,
+    a.inline-block.rounded-md {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+    }
+    html .pw .lead > a:only-child,
+    p > a.underline-offset-4:only-child {
+        padding-block: 12px;
+    }
+    .bl-list h2 a {
+        display: inline-block;
+        padding-block: 10px;
+    }
+}
+html .pw .svc2 .pill {
+    font-size: 0.75rem;
+}
+
+/* Measured contrast: white on the dark-mode accent was 3.7:1, the light-mode green text 3.4:1.
+   !important because the saved look writes these tokens as inline styles. */
+html.dark .pw :is(a.btn:not(.ghost), button.btn:not(.ghost), .chips button.on) {
+    background-color: color-mix(in srgb, var(--accent) 80%, #000);
+}
+html:not(.dark) {
+    --live: #146c39 !important;
+}
+
+/* Sign-in screens on a phone: header, form, every way of signing in and the footer share one screen. */
+@media (max-width: 480px) and (orientation: portrait) {
+    main:has(.auth) {
+        display: flex;
+        flex-direction: column;
+        padding-block: 8px;
+    }
+    main .auth {
+        flex: 1;
+        min-height: 0;
+        padding-block: 0;
+    }
+    main .auth > div {
+        padding-inline: 0;
+    }
+    main .auth .auth-card {
+        padding: 14px 18px;
+    }
+    main .auth .auth-head {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 12px;
+        text-align: left;
+    }
+    main .auth .auth-head > div {
+        grid-row: span 2;
+        align-self: center;
+    }
+    main .auth .auth-head > p,
+    main .auth .auth-head > h1 {
+        margin: 0;
+    }
+    main .auth .auth-head > h1 {
+        font-size: 1.5rem;
+        line-height: 1.2;
+    }
+    main .auth .auth-head > p:last-child {
+        grid-column: 1 / -1;
+        margin-top: 8px;
+        line-height: 1.4;
+    }
+    main .auth form {
+        margin-top: 10px;
+    }
+    main .auth form > * + * {
+        margin-top: 8px;
+    }
+    main .auth form label + div {
+        margin-top: 2px;
+    }
+    main .auth input {
+        min-height: 44px;
+        padding-block: 8px;
+    }
+    main .auth :is(button[type='submit'], form + button) {
+        min-height: 44px;
+        padding-block: 8px;
+    }
+    main .auth form + button {
+        margin-top: 8px;
+    }
+    main .auth .auth-card > p:last-child,
+    main .auth .auth-card + p {
+        margin-top: 8px;
+    }
+    main:has(.auth) + .shell-foot p {
+        padding-block: 0 4px;
+    }
+}
+/* The smallest phones drop the air around the lock as well. */
+@media (max-height: 600px) and (max-width: 480px) {
+    main .auth .auth-card > div:first-child:not(.auth-head) {
+        display: none;
+    }
+    main .auth .auth-card > h1 {
+        margin-top: 0;
+    }
+}
+@media (max-width: 360px) and (orientation: portrait) {
+    main:has(.auth) + .shell-foot ul {
+        column-gap: 12px;
+    }
+}
+@media (max-width: 360px) and (max-height: 600px) {
+    main:has(.auth) {
+        padding-block: 4px;
+    }
+    main .auth .auth-card {
+        padding: 10px 14px;
+    }
+    /* Title and area share one line; the lock is ornament and gives way. */
+    main .auth .auth-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        column-gap: 8px;
+    }
+    main .auth .auth-head > div {
+        display: none;
+    }
+    main .auth .auth-head > h1 {
+        order: -1;
+    }
+    main .auth .auth-head > p:last-child {
+        flex-basis: 100%;
+        margin-top: 2px;
+        font-size: 0.8125rem;
+    }
+    main .auth form {
+        margin-top: 6px;
+    }
+}
+@media (max-width: 480px) and (orientation: portrait) {
+    main .auth [role='alert'] {
+        padding: 4px 10px;
+    }
+}
+/* Room for the error message on the smallest phone: labels sit beside their fields. */
+@media (max-width: 360px) and (max-height: 600px) {
+    .shell-top:has(~ main .auth) nav > div {
+        min-height: 48px;
+    }
+    main .auth form > div:has(> label) {
+        display: grid;
+        grid-template-columns: 5.5rem 1fr;
+        align-items: center;
+        column-gap: 6px;
+    }
+    main .auth form label + div {
+        margin-top: 0;
+    }
+    main .auth .auth-card > p:last-child {
+        margin-top: 4px;
+    }
+}
+@media (max-width: 360px) and (orientation: portrait) {
+    main .auth form + button {
+        padding-inline: 10px;
+    }
+}
+
+/* Toolbar and admin buttons: a finger needs 44px even where the drawn button is smaller. */
+@media (pointer: coarse) {
+    #root :is(main, .max-w-4xl, .max-w-5xl, header) :is(button, a).rounded-md,
+    #root :is(main, .max-w-4xl, .max-w-5xl, header) :is(button, a).rounded-lg {
+        min-height: 44px;
+    }
+    #root main button.rounded-md,
+    #root .max-w-5xl button.rounded-md {
+        min-width: 44px;
+    }
+    #root button:is([aria-label^='Edit'], [aria-label^='Delete'], [aria-label^='Refresh']) {
+        min-width: 44px;
+        min-height: 44px;
+    }
+    /* The taller box keeps its icon or word in the middle. :not(.hidden) leaves hidden ones hidden. */
+    #root a.rounded-md:not(.hidden, .block, .flex, .grid),
+    #root
+        button:is([aria-label^='Edit'], [aria-label^='Delete'], [aria-label^='Refresh']):not(
+            .hidden
+        ) {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .shell-foot li > a {
+        min-width: 44px;
+    }
+}
+
+/* 8K televisions report 7680 CSS pixels: without this the page is a small column in an empty wall. */
+@media (min-width: 6000px) and (min-height: 3000px) {
+    html #root {
+        zoom: 2.6;
+    }
+}
+/* The longest message ("too many attempts") runs to two lines. */
+@media (max-width: 480px) and (max-height: 660px) and (orientation: portrait) {
+    main .auth .auth-card {
+        padding-block: 8px;
+    }
+    main .auth [role='alert'] {
+        font-size: 0.8125rem;
+        line-height: 1.25;
+    }
+}

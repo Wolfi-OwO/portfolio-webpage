@@ -90,7 +90,7 @@
     width: 34px;
     height: 30px;
     cursor: pointer;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     font-family: 'JetBrains Mono', monospace;
     color: var(--muted);
 }
@@ -128,15 +128,11 @@
     margin-bottom: 10px;
 }
 .pw .kicker {
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.18em;
+    font-size: 0.75rem;
     color: var(--accent);
 }
 .pw .sec-label {
-    font-size: 0.74rem;
-    text-transform: uppercase;
-    letter-spacing: 0.18em;
+    font-size: 0.75rem;
     color: var(--muted);
     font-weight: 500;
     display: flex;
@@ -247,7 +243,7 @@
     display: inline-flex;
     gap: 8px;
     align-items: center;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     padding: 5px 12px;
     border: 1px solid var(--line);
     border-radius: 999px;
@@ -267,7 +263,7 @@
     flex-wrap: wrap;
 }
 .pw .social a {
-    font-size: 0.76rem;
+    font-size: 0.75rem;
     font-family: 'JetBrains Mono', monospace;
     padding: 5px 12px;
     border: 1px solid var(--line);
@@ -329,7 +325,7 @@
     margin-bottom: 8px;
 }
 .pw .when {
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     padding-top: 3px;
 }
 .pw .tl {
@@ -375,7 +371,7 @@
     display: block;
 }
 .pw .tl .mono {
-    font-size: 0.76rem;
+    font-size: 0.75rem;
     display: block;
 }
 .pw .tl p {
@@ -402,7 +398,7 @@
     padding: 3px;
     gap: 2px;
     flex-wrap: wrap;
-    font-size: 0.74rem;
+    font-size: 0.75rem;
 }
 .pw .seg button,
 .pw .chips button {
@@ -425,7 +421,7 @@
 }
 .pw .chips button {
     border: 1px solid var(--line);
-    font-size: 0.78rem;
+    font-size: 0.75rem;
 }
 .pw .heat-scroll {
     overflow-x: auto;
@@ -434,7 +430,7 @@
 .pw .heat-months {
     display: flex;
     justify-content: space-between;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     color: var(--muted);
     min-width: 720px;
     margin-bottom: 6px;
@@ -470,7 +466,7 @@
 .pw .heat-foot {
     display: flex;
     justify-content: space-between;
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     margin-top: 8px;
     align-items: center;
 }
@@ -490,7 +486,7 @@
     border: 1px solid var(--line);
     border-radius: 999px;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.74rem;
+    font-size: 0.75rem;
 }
 
 /* forms & contact */
@@ -519,7 +515,7 @@
     gap: 10px;
 }
 .pw .facts dt {
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     color: var(--muted);
     font-family: 'JetBrains Mono', monospace;
 }
@@ -585,7 +581,7 @@
     letter-spacing: -0.03em;
 }
 .pw .stat span {
-    font-size: 0.72rem;
+    font-size: 0.75rem;
 }
 .pw .svc-list {
     display: grid;
@@ -605,7 +601,7 @@
 }
 .pw .sname span {
     margin-left: auto;
-    font-size: 0.76rem;
+    font-size: 0.75rem;
 }
 .pw .ubars {
     display: grid;

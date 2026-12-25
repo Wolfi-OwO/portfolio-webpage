@@ -179,9 +179,7 @@ function renderSegment(route, locale) {
 const CAREER_LINKS = [
     ['https://www.linkedin.com/in/kofler-phillip-8666ab338/', 'LinkedIn'],
     ['https://github.com/Wolfi-OwO', 'GitHub'],
-    ['https://www.infineon.com/', 'Infineon Technologies'],
-    ['https://www.htl-villach.at/', 'HTL Villach'],
-    ['https://www.bundesheer.at/', 'Austrian Armed Forces'],
+    ['https://gitlab.com/woofi4', 'GitLab'],
 ];
 
 function renderBody(route, locale, data) {

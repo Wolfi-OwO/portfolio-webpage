@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useReducer, useState } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
+import { localize } from '../../i18n/localize.js';
 import { initialState, reducer } from './projectsReducer.js';
 import { PencilSquareIcon, PlusIcon, TrashIcon, XMarkIcon } from '@heroicons/react/24/outline';
 import { authHeaders, isAdmin } from '../../utils/auth.js';
@@ -192,7 +193,7 @@ export default function ProjectsPage() {
     const views = state.projects.map((project) => ({
         project,
         view: {
-            ...project,
+            ...localize(project, intl.locale),
             technologies: (project.technologies || []).map((t) => {
                 const key = t._id ?? t.tech;
                 techNames[key] = t.tech;
@@ -330,7 +331,7 @@ function ProjectForm({ state, dispatch, onSubmit }) {
             <div className="rounded-[2rem] border border-[var(--line)] bg-[var(--surface)] p-6 shadow-sm sm:p-8">
                 <div className="flex items-start justify-between gap-4">
                     <div>
-                        <p className="text-xs uppercase tracking-[0.24em] text-[var(--muted)]">
+                        <p className="text-xs text-[var(--muted)]">
                             {isEdit
                                 ? intl.formatMessage({
                                       id: 'adminProjects.form.editEyebrow',
@@ -462,7 +463,7 @@ function ProjectForm({ state, dispatch, onSubmit }) {
                     </FormField>
 
                     <div>
-                        <p className="block text-xs font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">
+                        <p className="block text-xs font-semibold text-[var(--muted)]">
                             <FormattedMessage
                                 id="adminProjects.technologies"
                                 defaultMessage="Technologies"
@@ -481,7 +482,7 @@ function ProjectForm({ state, dispatch, onSubmit }) {
                                         >
                                             {t.tech}
                                             {!t._id && (
-                                                <span className="ml-1 rounded-full bg-white/40 px-1.5 text-2xs uppercase tracking-wider">
+                                                <span className="ml-1 rounded-full bg-white/40 px-1.5 text-2xs">
                                                     new
                                                 </span>
                                             )}

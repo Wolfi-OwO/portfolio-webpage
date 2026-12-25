@@ -40,7 +40,7 @@
     inset: -5px 5px 5px -5px;
 }
 .pw .avatar.sm .ph {
-    font-size: 0.72rem;
+    font-size: 0.75rem;
 }
 .pw .teaser {
     display: flex;
@@ -70,8 +70,6 @@
 .pw .kv dt {
     font: 500 0.72rem 'JetBrains Mono';
     color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
 }
 .pw .kv dd {
     font-weight: 700;
@@ -231,7 +229,7 @@
         gap: 5px;
     }
     .pw .tool.lang b {
-        font-size: 0.7rem;
+        font-size: 0.75rem;
     }
     .pw .editpill {
         height: 36px;
@@ -309,11 +307,11 @@
     gap: 6px;
 }
 .pw .tool.lang b {
-    font-size: 0.7rem;
+    font-size: 0.75rem;
 }
 .pw .editpill {
     height: 36px;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     border-radius: 10px;
     padding: 0 12px 0 10px;
 }

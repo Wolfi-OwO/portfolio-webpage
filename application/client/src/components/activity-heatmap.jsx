@@ -323,7 +323,7 @@ export default function ActivityHeatmap() {
     return (
         <section className="heat-sec mt-8 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-6 sm:p-9">
             <div className="flex flex-wrap items-center justify-between gap-3">
-                <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--muted)]">
+                <h2 className="font-mono text-xs text-[var(--muted)]">
                     <span className="text-[var(--accent)]">//</span>{' '}
                     <FormattedMessage
                         id="activity.heading"
@@ -337,7 +337,7 @@ export default function ActivityHeatmap() {
                             key={option.id}
                             type="button"
                             onClick={() => setSource(option.id)}
-                            className={`cursor-pointer rounded-md px-2.5 py-1 font-mono text-2xs uppercase tracking-wider transition ${
+                            className={`cursor-pointer rounded-md px-2.5 py-1 font-mono text-2xs transition ${
                                 source === option.id
                                     ? 'bg-[color-mix(in_srgb,var(--accent)_16%,transparent)] text-[var(--text)]'
                                     : 'text-[var(--muted)] hover:text-[var(--text)]'
@@ -366,22 +366,22 @@ export default function ActivityHeatmap() {
                     }}
                 />
                 {loading && (
-                    <span className="ml-2 font-mono text-2xs uppercase tracking-wider text-[var(--accent)]">
+                    <span className="ml-2 font-mono text-2xs text-[var(--accent)]">
                         <FormattedMessage id="activity.loading" defaultMessage="loading…" />
                     </span>
                 )}
             </p>
 
-            <p className="mt-1 font-mono text-2xs uppercase tracking-wider text-[var(--muted)]">
+            <p className="mt-1 font-mono text-2xs text-[var(--muted)]">
                 {exhausted ? (
                     <FormattedMessage
                         id="activity.startReached"
-                        defaultMessage="beginning of history"
+                        defaultMessage="Beginning of history"
                     />
                 ) : (
                     <FormattedMessage
                         id="activity.scrollHint"
-                        defaultMessage="← scroll for older years"
+                        defaultMessage="← Scroll for older years"
                     />
                 )}
             </p>
@@ -404,7 +404,7 @@ export default function ActivityHeatmap() {
                             />
                         </p>
 
-                        <p className="whitespace-nowrap font-mono text-2xs uppercase tracking-wider text-[var(--muted)]">
+                        <p className="whitespace-nowrap font-mono text-2xs text-[var(--muted)]">
                             <FormattedDate
                                 value={hovered.day.date}
                                 weekday="long"
@@ -535,8 +535,8 @@ export default function ActivityHeatmap() {
                 </div>
             </div>
 
-            <div className="mt-3 flex items-center gap-2 font-mono text-2xs uppercase tracking-wider text-[var(--muted)]">
-                <FormattedMessage id="activity.less" defaultMessage="less" />
+            <div className="mt-3 flex items-center gap-2 font-mono text-2xs text-[var(--muted)]">
+                <FormattedMessage id="activity.less" defaultMessage="Less" />
                 {LEVEL_STYLE.map((style, i) => (
                     <span
                         key={i}
@@ -544,7 +544,7 @@ export default function ActivityHeatmap() {
                         className={`rounded-[2px] ${style}`}
                     />
                 ))}
-                <FormattedMessage id="activity.more" defaultMessage="more" />
+                <FormattedMessage id="activity.more" defaultMessage="More" />
             </div>
 
             {meta && <Sources sources={meta.sources} intl={intl} />}
@@ -577,7 +577,7 @@ function Sources({ sources, intl }) {
                         </span>
 
                         {/* An unconfigured source says so, instead of quietly reading as "0 commits". */}
-                        <span className="block font-mono text-2xs uppercase tracking-wider text-[var(--muted)]">
+                        <span className="block font-mono text-2xs text-[var(--muted)]">
                             {ok
                                 ? intl.formatMessage(
                                       {
@@ -607,7 +607,7 @@ function Repos({ repos }) {
     const dateLocale = useIntl().locale.startsWith('de') ? 'de-AT' : 'en-GB';
     return (
         <div className="heat-recent mt-6">
-            <h3 className="heat-h font-mono text-2xs uppercase tracking-[0.2em] text-[var(--muted)]">
+            <h3 className="heat-h font-mono text-2xs text-[var(--muted)]">
                 <FormattedMessage id="activity.recent" defaultMessage="Recently touched" />
             </h3>
 
@@ -634,7 +634,7 @@ function Repos({ repos }) {
                                     </span>
 
                                     {repo.lastActivity && (
-                                        <span className="block font-mono text-2xs uppercase tracking-wider text-[var(--muted)]">
+                                        <span className="block font-mono text-2xs text-[var(--muted)]">
                                             {new Intl.DateTimeFormat(dateLocale, {
                                                 day: '2-digit',
                                                 month: '2-digit',

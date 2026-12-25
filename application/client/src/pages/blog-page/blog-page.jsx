@@ -3,6 +3,9 @@ import { Link } from '../../i18n/router-links.jsx';
 import { usePublicPageMeta } from '../../hooks/usePublicPageMeta.js';
 import { BLOG_POSTS, BLOG_COPY, readingMinutes } from '../../../../server/src/seo/blog.js';
 
+// tells the layout the browser is already animating this navigation
+const MORPH = { morph: true };
+
 export default function BlogPage() {
     const { locale } = useIntl();
     usePublicPageMeta('/blog');
@@ -17,10 +20,17 @@ export default function BlogPage() {
                 <div className="bl-list">
                     {BLOG_POSTS.map((p) => (
                         <article className="bl-card" key={p.slug}>
-                            <Link className="bl-cover" to={`/blog/${p.slug}`} tabIndex={-1}>
+                            <Link
+                                className="bl-cover"
+                                to={`/blog/${p.slug}`}
+                                tabIndex={-1}
+                                viewTransition
+                                state={MORPH}
+                            >
                                 <img
                                     src={p.cover}
                                     alt={p.coverAlt[locale]}
+                                    style={{ viewTransitionName: `cover-${p.slug}` }}
                                     width="1200"
                                     height="630"
                                     loading="lazy"
@@ -37,10 +47,17 @@ export default function BlogPage() {
                                     <span>{copy.minutes(readingMinutes(p[locale]))}</span>
                                 </p>
                                 <h2>
-                                    <Link to={`/blog/${p.slug}`}>{p[locale].title}</Link>
+                                    <Link to={`/blog/${p.slug}`} viewTransition state={MORPH}>
+                                        {p[locale].title}
+                                    </Link>
                                 </h2>
                                 <p className="bl-desc">{p[locale].description}</p>
-                                <Link className="btn" to={`/blog/${p.slug}`}>
+                                <Link
+                                    className="btn"
+                                    to={`/blog/${p.slug}`}
+                                    viewTransition
+                                    state={MORPH}
+                                >
                                     {copy.read}
                                 </Link>
                             </div>

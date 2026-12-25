@@ -194,7 +194,7 @@ export default function CareerTimeline({
     return (
         <section className="mt-8 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-6 sm:p-9">
             <div className="flex flex-wrap items-center justify-between gap-3">
-                <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--muted)]">
+                <h2 className="font-mono text-xs text-[var(--muted)]">
                     <span className="text-[var(--accent)]">//</span>{' '}
                     <FormattedMessage id="career.heading" defaultMessage="Career & education" />
                 </h2>
@@ -407,7 +407,7 @@ function EntryDescription({ text }) {
                 type="button"
                 onClick={() => setExpanded((current) => !current)}
                 aria-expanded={expanded}
-                className="mt-1 cursor-pointer font-mono text-2xs uppercase tracking-wider text-[var(--accent)] hover:underline"
+                className="mt-1 cursor-pointer font-mono text-2xs text-[var(--accent)] hover:underline"
             >
                 {expanded ? (
                     <FormattedMessage id="career.showLess" defaultMessage="Show less" />
@@ -471,7 +471,7 @@ function CareerEntry({ entry, admin, onEdit, onDelete }) {
                     <span className="font-semibold text-[var(--text)]">{entry.title}</span>
 
                     {isCurrent && (
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--live)] px-2 py-0.5 font-mono text-2xs uppercase tracking-wider text-[var(--live)]">
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--live)] px-2 py-0.5 font-mono text-2xs text-[var(--live)]">
                             <span className="animate-live h-1.5 w-1.5 rounded-full bg-[var(--live)]" />
                             <FormattedMessage id="availability.now" defaultMessage="now" />
                         </span>
@@ -502,7 +502,7 @@ function CareerEntry({ entry, admin, onEdit, onDelete }) {
                 {/* Icon + label, not just lane position — the mobile single column
                     has no "left vs right" left to read, and it shouldn't be color-only
                     either. */}
-                <p className="mt-1 flex items-center gap-1.5 font-mono text-2xs uppercase tracking-wider text-[var(--accent)]">
+                <p className="mt-1 flex items-center gap-1.5 font-mono text-2xs text-[var(--accent)]">
                     <Icon className="h-3.5 w-3.5" />
                     {isWork ? (
                         <FormattedMessage id="career.kind.work" defaultMessage="Work" />
@@ -516,7 +516,7 @@ function CareerEntry({ entry, admin, onEdit, onDelete }) {
                     {entry.location ? ` · ${entry.location}` : ''}
                 </p>
 
-                {/* Plain (not uppercase/wide-tracked like the kind eyebrow above) so
+                {/* Plain (not/wide-tracked like the kind eyebrow above) so
                     the two mono lines don't read as duplicate labels — this one is
                     data to scan, not a tag. */}
                 <p className="mt-1 font-mono text-xs text-[var(--muted)]">

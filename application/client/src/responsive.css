@@ -12,7 +12,8 @@
     width: max-content;
     animation: tech-right 70s linear infinite;
 }
-.pw .tech-row:hover .tech-track {
+.pw .tech-row:hover .tech-track,
+.pw .tech-row:focus .tech-track {
     animation-play-state: paused;
 }
 .pw .tech-set {
@@ -77,7 +78,7 @@
     }
     html .pw .btn {
         padding: 10px 16px;
-        font-size: 0.74rem;
+        font-size: 0.75rem;
     }
 
     html .pw .page-h h1 {
@@ -276,12 +277,12 @@
 .pw .ch .org {
     display: block;
     color: var(--muted);
-    font-size: 0.72rem;
+    font-size: 0.75rem;
 }
 .pw .ch .when {
     display: block;
     color: var(--muted);
-    font-size: 0.72rem;
+    font-size: 0.75rem;
 }
 @media (max-width: 640px) {
     html .pw .ch-logo {
@@ -341,15 +342,13 @@
    mockup (toggle 0.74rem mono, cards 0.9rem names, 0.7rem meta). */
 .pw .heat-seg button {
     font-family: 'JetBrains Mono', ui-monospace, monospace;
-    font-size: 0.76rem;
+    font-size: 0.75rem;
     line-height: 1.2;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
     padding: 5px 11px;
 }
 .pw .heat-h {
     font-family: 'JetBrains Mono', ui-monospace, monospace;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.16em;
 }
@@ -373,7 +372,7 @@
 }
 .pw .heat-src a > span > span:last-child,
 .pw .heat-repos a > span > span:last-child {
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     line-height: 1.3;
     letter-spacing: 0.05em;
 }
@@ -446,7 +445,7 @@ html .pw .pbody .tags {
     align-items: center;
 }
 html .pw .pbody .tag {
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     line-height: 1;
     padding: 6px 10px;
 }
@@ -612,7 +611,7 @@ html .pw .pbody .tags {
         zoom: 1.3;
     }
     html .pw .page {
-        max-width: 1520px;
+        max-width: 1840px;
     }
 }
 
@@ -645,11 +644,9 @@ html .pw .cp-stats > div:last-child b {
     line-height: 1.4;
 }
 html .pw .cp-stats span {
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     color: var(--muted);
     font-family: 'JetBrains Mono', ui-monospace, monospace;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
 }
 html .pw .cp-cols {
     display: grid;
@@ -664,10 +661,8 @@ html .pw .cp-col {
     padding: 22px 24px 8px;
 }
 html .pw .cp-col > h2 {
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     font-family: 'JetBrains Mono', ui-monospace, monospace;
-    text-transform: uppercase;
-    letter-spacing: 0.16em;
     font-weight: 600;
     color: var(--muted);
     margin: 0 0 6px;
@@ -688,7 +683,7 @@ html .pw .cp-item h3 {
     line-height: 1.25;
 }
 html .pw .cp-when {
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     letter-spacing: 0.05em;
 }
 html .pw .cp-org,
@@ -947,5 +942,177 @@ html .pw .cp-links a {
     /* The app shell's own min-h-dvh sits inside the zoomed root, so it renders 1.3x taller than the screen. */
     #root .min-h-dvh {
         min-height: calc(100dvh / 1.3);
+    }
+}
+
+/* eight entries: two rows of four instead of 3 + 3 + 2 */
+@media (min-width: 1100px) {
+    html .pw .svc-segments ul {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    /* four across: the icon goes above the name so the text keeps its width */
+    html .pw .svc-segments ul a {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-rows: auto auto 1fr;
+    }
+    html .pw .svc-segments .seg-icon {
+        grid-column: 1;
+        grid-row: 1;
+        margin-bottom: 10px;
+    }
+    html .pw .svc-segments ul a span {
+        grid-column: 1 / -1;
+    }
+    html .pw .svc-segments .seg-go {
+        grid-column: 2;
+        grid-row: 1;
+        align-self: start;
+    }
+}
+
+/* A calmer type scale: 62px page titles and 30px card titles shouted over the text they introduce. */
+html .pw .page-h {
+    font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+}
+html .pw .bl-head h1 {
+    font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.25rem);
+}
+html .pw .bl-body h2,
+html .pw .bl-body h2 a {
+    font-size: 1.3rem;
+}
+html .pw .cs-grid h2,
+html .pw h2.cs-section,
+html .pw .cs-section h2 {
+    font-size: 1.3rem;
+}
+html .pw .bl-head ~ * h2,
+html .pw .bl-prose h2 {
+    font-size: 1.25rem;
+}
+html .pw .bl-prose p,
+html .pw p.bl-closing,
+html .pw .cs-prose,
+html .pw .cs-section p {
+    font-size: 1rem;
+}
+html .pw .cs-grid h3,
+html .pw .cs-section h3,
+html .pw .svc2 h3 {
+    font-size: 1.1rem;
+}
+html .pw .svc2 .svc-d,
+html .pw .svc2 .checks li {
+    font-size: 0.875rem;
+}
+html .pw .svc2 .price2 b {
+    font-size: 1.45rem;
+}
+
+/* "Running now" is a glance, not a section: tight rows, and one line per app where the panel
+   is wide enough to hold the name, what it is and its numbers side by side. */
+html .pw .now {
+    container-type: inline-size;
+    line-height: 1.35;
+}
+html .pw .now-h,
+html .pw .now-f {
+    align-items: center;
+    padding: 7px 12px;
+}
+html .pw .now-f a {
+    flex-shrink: 0;
+    margin-block: -12px;
+}
+html .pw .now li {
+    padding: 5px 12px;
+    column-gap: 10px;
+    row-gap: 0;
+}
+@container (min-width: 500px) {
+    html .pw .now li {
+        grid-template-columns: 8px 11rem minmax(0, 1fr) auto;
+        grid-template-areas: 'dot name desc num';
+        min-height: 32px;
+    }
+}
+@media (min-width: 901px) {
+    html .pw .now-slot {
+        min-height: 19rem;
+    }
+}
+html .pw .now-link {
+    display: none;
+}
+@media (max-width: 900px) {
+    html .pw .hero2 .now {
+        display: none;
+    }
+    html .pw .now-link {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 44px;
+        padding: 0 14px;
+        border: 1px solid var(--line-soft);
+        border-radius: 10px;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--text);
+    }
+    html .pw .now-link .now-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+    }
+    html .pw .now-link .now-state {
+        margin-left: auto;
+        font-weight: 400;
+        color: var(--muted);
+    }
+}
+html .pw .now-link > span:nth-child(2)::first-letter {
+    text-transform: uppercase;
+}
+
+/* German card titles are long words: the column may not grow past the screen to hold them. */
+html .pw .svc-segments ul {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+}
+html .pw .svc-segments ul li {
+    min-width: 0;
+}
+html .pw .svc-segments ul a :is(b, span) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+}
+
+/* "Schnittstellenentwicklung" is wider than a small phone at title size. */
+html .pw .page-h h1 {
+    overflow-wrap: anywhere;
+    hyphens: auto;
+}
+/* As above for 8K: svh ignores the zoom, so take it out of the heights. */
+@media (min-width: 6000px) and (min-height: 3000px) {
+    html #root {
+        min-height: calc(100svh / 2.6);
+    }
+    html .pw .hero2 {
+        min-height: min(calc(100svh / 2.6 - 150px), 880px);
+    }
+}
+/* The viewport-tall shell is inside the zoomed root, so its height has to be shrunk by the same
+   factor or the footer ends up below the screen. */
+@media (min-width: 3000px) and (min-height: 1800px) {
+    html #root > div.min-h-dvh {
+        height: calc(100dvh / 1.3);
+        min-height: calc(100dvh / 1.3);
+    }
+}
+@media (min-width: 6000px) and (min-height: 3000px) {
+    html #root > div.min-h-dvh {
+        height: calc(100dvh / 2.6);
+        min-height: calc(100dvh / 2.6);
     }
 }

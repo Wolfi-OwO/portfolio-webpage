@@ -143,9 +143,7 @@ export default function TailwindColorPicker({ value, onChange }) {
                     aria-hidden="true"
                 />
 
-                <span className="text-xs uppercase tracking-[0.18em] text-[var(--muted)]">
-                    Mapped to
-                </span>
+                <span className="text-xs text-[var(--muted)]">Mapped to</span>
 
                 <span
                     className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-medium ring-1 ring-inset ring-black/10 dark:ring-white/10 ${resolved.classes}`}
@@ -177,9 +175,7 @@ export default function TailwindColorPicker({ value, onChange }) {
                     <div className="relative z-10 flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-[2rem] border border-[var(--line)] bg-[var(--surface)] [box-shadow:var(--shadow-float)]">
                         <div className="flex items-start justify-between gap-4 border-b border-[var(--line)] px-6 py-4">
                             <div>
-                                <p className="text-xs uppercase tracking-[0.24em] text-[var(--muted)]">
-                                    Quick Picks
-                                </p>
+                                <p className="text-xs text-[var(--muted)]">Quick Picks</p>
                                 <h3 className="mt-1 text-lg font-semibold text-[var(--text)]">
                                     Choose a Tailwind color
                                 </h3>

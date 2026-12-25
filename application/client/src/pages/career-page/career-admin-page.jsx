@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
+import { localizeAll } from '../../i18n/localize.js';
 import { PlusIcon } from '@heroicons/react/24/outline';
 import CareerChart from '../../components/career-chart.jsx';
 import { CareerEntryForm } from '../../components/career-timeline.jsx';
@@ -186,9 +187,9 @@ export default function CareerAdminPage() {
             )}
             <div className="pw">
                 <CareerChart
-                    entries={entries}
+                    entries={localizeAll(entries, intl.locale)}
                     admin
-                    onEdit={(entry) => setForm(toForm(entry))}
+                    onEdit={(shown) => setForm(toForm(entries.find((e) => e._id === shown._id)))}
                     onDelete={handleDelete}
                 />
             </div>

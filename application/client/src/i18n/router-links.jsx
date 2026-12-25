@@ -1,4 +1,4 @@
-import { forwardRef } from 'react';
+import { forwardRef, useCallback } from 'react';
 import {
     Link as RouterLink,
     NavLink as RouterNavLink,
@@ -25,6 +25,13 @@ export const NavLink = forwardRef(function NavLink({ to, end, ...rest }, ref) {
 export function useNavigate() {
     const navigate = useRouterNavigate();
     const { locale } = useLocale();
-    return (to, options) =>
-        typeof to === 'string' ? navigate(localizeTo(to, locale), options) : navigate(to, options);
+    // Stable across renders: effects depend on it, and a new function each time made the passkeys
+    // page refetch without end until the server's rate limit answered.
+    return useCallback(
+        (to, options) =>
+            typeof to === 'string'
+                ? navigate(localizeTo(to, locale), options)
+                : navigate(to, options),
+        [navigate, locale],
+    );
 }

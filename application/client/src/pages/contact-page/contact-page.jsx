@@ -23,17 +23,17 @@ const facts = [
     {
         label: 'contact.replyTime',
         defaultMessage: 'Reply time',
-        value: '1-2 days',
+        value: { id: 'contact.replyTimeValue', defaultMessage: '1-2 days' },
     },
     {
         label: 'contact.location',
         defaultMessage: 'Location',
-        value: 'Carinthia, Austria',
+        value: { id: 'contact.locationValue', defaultMessage: 'Carinthia, Austria' },
     },
     {
         label: 'contact.availability',
         defaultMessage: 'Availability',
-        value: 'Open to work',
+        value: { id: 'contact.availabilityValue', defaultMessage: 'Open to work' },
     },
 ];
 
@@ -124,7 +124,7 @@ export default function ContactPage() {
                 />
             </p>
 
-            <section className="mt-8 rounded-lg border border-[var(--line)] bg-[var(--surface)] p-6">
+            <section className="m-list mt-8 rounded-lg border border-[var(--line)] bg-[var(--surface)] p-6">
                 {SOCIALS.map((social) => (
                     <Channel key={social.key} social={social} note={notes[social.key]} />
                 ))}
@@ -135,11 +135,13 @@ export default function ContactPage() {
             <dl className="mt-8 grid gap-px overflow-hidden rounded-lg border border-[var(--line)] bg-[var(--line)] sm:grid-cols-3">
                 {facts.map(({ label, defaultMessage, value }) => (
                     <div key={label} className="bg-[var(--surface)] p-5">
-                        <dt className="text-xs uppercase tracking-wide text-[var(--muted)]">
+                        <dt className="text-xs text-[var(--muted)]">
                             <FormattedMessage id={label} defaultMessage={defaultMessage} />
                         </dt>
 
-                        <dd className="mt-1.5 text-sm font-medium text-[var(--text)]">{value}</dd>
+                        <dd className="mt-1.5 text-sm font-medium text-[var(--text)]">
+                            <FormattedMessage id={value.id} defaultMessage={value.defaultMessage} />
+                        </dd>
                     </div>
                 ))}
             </dl>

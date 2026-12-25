@@ -123,7 +123,7 @@ html:root[data-contrast='high'] a:not(.btn):not(.brand):hover {
     padding: 10px 12px;
     border-radius: 14px;
     background: var(--surface-2);
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     line-height: 1.45;
     color: var(--muted);
 }
@@ -138,7 +138,7 @@ html:root[data-contrast='high'] a:not(.btn):not(.brand):hover {
 }
 #pp-ctr button {
     padding: 5px 8px;
-    font-size: 0.68rem;
+    font-size: 0.75rem;
 }
 /* old heatmap tooltip is replaced by the shared tooltip */
 .tip {
@@ -160,7 +160,7 @@ html:root[data-contrast='high'] a:not(.btn):not(.brand):hover {
     border-radius: 999px;
     border: 0;
     background: none;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     cursor: pointer;
 }
 .palpop .seg button.on {
@@ -389,8 +389,6 @@ html[data-motion='off'] [data-r] {
 .palfab small {
     font: 500 0.62rem 'JetBrains Mono';
     color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
 }
 .switch {
     flex-direction: row;
@@ -435,7 +433,7 @@ html[data-motion='off'] [data-r] {
     padding: 3px;
     gap: 2px;
     flex-wrap: wrap;
-    font-size: 0.74rem;
+    font-size: 0.75rem;
 }
 .seg button,
 .chips button {
@@ -501,10 +499,10 @@ html[data-motion='off'] [data-r] {
     color: var(--muted);
 }
 .drawer .small {
-    font-size: 0.72rem;
+    font-size: 0.75rem;
 }
 .drawer .pnote {
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     color: var(--muted);
     margin: 0;
 }
