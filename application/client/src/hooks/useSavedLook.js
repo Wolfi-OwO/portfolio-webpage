@@ -23,6 +23,11 @@ export default function useSavedLook() {
             '--glass',
         ];
         const sync = () => {
+            // Every colour variable changes here: without this each element animates on its own.
+            root.classList.add('look-applying');
+            requestAnimationFrame(() =>
+                requestAnimationFrame(() => root.classList.remove('look-applying')),
+            );
             // Drop the colours the head script painted from the cache; they are recomputed below.
             TOKENS.forEach((t) => root.style.removeProperty(t));
             root.dataset.palette = 'cobalt';
@@ -43,15 +48,12 @@ export default function useSavedLook() {
                 // storage blocked: the page just paints a frame later
             }
         };
-        // First visit: the palette is applied after mount, which changes every colour variable
-        // at once. Without this guard each of the ~900 elements with a colour transition animated
-        // that change on the main thread (2.2 s of blocking time on a cold mobile load).
-        root.classList.add('look-applying');
         sync();
-        requestAnimationFrame(() =>
-            requestAnimationFrame(() => root.classList.remove('look-applying')),
-        );
-        const mo = new MutationObserver(sync);
+        // Only a flip of light and dark: sync sets a class itself and would otherwise loop.
+        const mo = new MutationObserver(() => {
+            const now = root.classList.contains('dark') ? 'dark' : 'light';
+            if (now !== root.dataset.theme) sync();
+        });
         mo.observe(root, { attributes: true, attributeFilter: ['class'] });
         return () => mo.disconnect();
     }, []);

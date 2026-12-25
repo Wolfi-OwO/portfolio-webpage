@@ -6,12 +6,13 @@ import IncidentsPage from './pages/status-page/incidents-page.jsx';
 import './index.css';
 import './motion.css';
 import useSavedLook from './hooks/useSavedLook.js';
+import { setDark } from './utils/theme.js';
 
 // The standalone status bundle has no app shell (and thus no theme toggle),
 // so it follows the OS preference — same black/white look as the main site on
 // a dark system. Set before render to avoid a flash of the wrong theme.
 const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
-const applyTheme = () => document.documentElement.classList.toggle('dark', darkQuery.matches);
+const applyTheme = () => setDark(darkQuery.matches);
 applyTheme();
 darkQuery.addEventListener('change', applyTheme);
 

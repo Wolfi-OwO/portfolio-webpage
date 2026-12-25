@@ -537,7 +537,7 @@ html:root[data-palette][data-theme='light'][data-contrast='low'] {
     --line: color-mix(in srgb, var(--c-text) 14%, transparent);
 }
 
-/* Set by useSavedLook for the first two frames, see there. */
+/* Set by useSavedLook for two frames whenever the colours are swapped, see there. */
 html.look-applying *,
 html.look-applying *::before,
 html.look-applying *::after {
