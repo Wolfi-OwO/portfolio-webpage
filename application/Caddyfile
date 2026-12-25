@@ -704,8 +704,8 @@ http://127.0.0.1:9444 {
 # deploy.sh rewrites the dsai-blue/green name on the reverse_proxy line below,
 # so keep that line's shape exactly.
 #
-# No strict script-src CSP: Streamlit serves inline bootstrap scripts and talks
-# to itself over a websocket, so a 'self'-only policy would break the app.
+# Streamlit serves inline bootstrap scripts and talks to itself over a websocket, so the policy
+# below allows inline scripts from the same origin only.
 app.ml-visualizer.at {
     encode zstd gzip
 
@@ -714,7 +714,8 @@ app.ml-visualizer.at {
         Strict-Transport-Security "max-age=31536000; includeSubDomains"
         # No other site may put the app in a frame (found missing on 2026-12-25).
         X-Frame-Options "SAMEORIGIN"
-        Content-Security-Policy "frame-ancestors 'self'; object-src 'none'; base-uri 'self'"
+        # Streamlit needs inline and wasm scripts and blob workers; checked on all five pages over wss.
+        Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
         X-Content-Type-Options "nosniff"
         Referrer-Policy "strict-origin-when-cross-origin"
         Permissions-Policy "camera=(), microphone=(), geolocation=()"
