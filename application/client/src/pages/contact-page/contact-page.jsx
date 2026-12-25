@@ -23,17 +23,17 @@ const facts = [
     {
         label: 'contact.replyTime',
         defaultMessage: 'Reply time',
-        value: '1-2 days',
+        value: { id: 'contact.replyTimeValue', defaultMessage: '1-2 days' },
     },
     {
         label: 'contact.location',
         defaultMessage: 'Location',
-        value: 'Carinthia, Austria',
+        value: { id: 'contact.locationValue', defaultMessage: 'Carinthia, Austria' },
     },
     {
         label: 'contact.availability',
         defaultMessage: 'Availability',
-        value: 'Open to work',
+        value: { id: 'contact.availabilityValue', defaultMessage: 'Open to work' },
     },
 ];
 
@@ -139,7 +139,9 @@ export default function ContactPage() {
                             <FormattedMessage id={label} defaultMessage={defaultMessage} />
                         </dt>
 
-                        <dd className="mt-1.5 text-sm font-medium text-[var(--text)]">{value}</dd>
+                        <dd className="mt-1.5 text-sm font-medium text-[var(--text)]">
+                            <FormattedMessage id={value.id} defaultMessage={value.defaultMessage} />
+                        </dd>
                     </div>
                 ))}
             </dl>

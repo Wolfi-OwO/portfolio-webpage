@@ -269,7 +269,7 @@ function IncidentRow({ incident }) {
     return (
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-[var(--line)] px-4 py-3 font-mono text-2xs last:border-0">
             <StatusDot status="down" />
-            <span className="min-w-0 flex-1 truncate text-sm font-semibold text-[var(--text)]">
+            <span className="min-w-0 flex-1 basis-3/4 truncate text-sm font-semibold text-[var(--text)] sm:basis-0">
                 {incident.monitorName}
             </span>
             <span className="text-[var(--text)]">

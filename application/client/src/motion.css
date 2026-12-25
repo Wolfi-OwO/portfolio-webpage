@@ -173,7 +173,6 @@ html .pw :is(.pill, .metachip, .ch-m) {
         align-items: center;
         justify-content: center;
     }
-    html .pw .lead > a:only-child,
     html .pw li > a:only-child {
         display: inline-flex;
         align-items: center;
@@ -192,11 +191,14 @@ html .pw :is(.pill, .metachip, .ch-m) {
         min-width: 44px;
     }
     html .pw .now-f a,
-    a.inline-block.rounded-md,
-    p > a.underline-offset-4:only-child {
+    a.inline-block.rounded-md {
         display: inline-flex;
         align-items: center;
         min-height: 44px;
+    }
+    html .pw .lead > a:only-child,
+    p > a.underline-offset-4:only-child {
+        padding-block: 12px;
     }
     .bl-list h2 a {
         display: inline-block;

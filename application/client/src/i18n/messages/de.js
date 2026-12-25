@@ -172,6 +172,9 @@ export default {
     'contact.copied': 'In die Zwischenablage kopiert',
 
     'contact.replyTime': 'Antwortzeit',
+    'contact.replyTimeValue': '1 bis 2 Tage',
+    'contact.locationValue': 'Kärnten, Österreich',
+    'contact.availabilityValue': 'Offen für Arbeit',
     'contact.location': 'Standort',
     'contact.availability': 'Verfügbarkeit',
 
