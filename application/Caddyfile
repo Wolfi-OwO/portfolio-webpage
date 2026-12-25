@@ -712,6 +712,9 @@ app.ml-visualizer.at {
     header {
         X-Robots-Tag "noindex"
         Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        # No other site may put the app in a frame (found missing on 2026-12-25).
+        X-Frame-Options "SAMEORIGIN"
+        Content-Security-Policy "frame-ancestors 'self'; object-src 'none'; base-uri 'self'"
         X-Content-Type-Options "nosniff"
         Referrer-Policy "strict-origin-when-cross-origin"
         Permissions-Policy "camera=(), microphone=(), geolocation=()"
