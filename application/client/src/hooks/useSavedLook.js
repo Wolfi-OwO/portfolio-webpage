@@ -28,7 +28,9 @@ export default function useSavedLook() {
             root.dataset.palette = 'cobalt';
             root.dataset.contrast = 'medium';
             root.dataset.theme = root.classList.contains('dark') ? 'dark' : 'light';
-            applyCustom(FACTORY);
+            // The background depth was chosen on the dark look; on the light one it only mixes
+            // black into the paper and the cards and turns both grey.
+            applyCustom(root.dataset.theme === 'light' ? { ...FACTORY, depth: 0 } : FACTORY);
             try {
                 const cs = getComputedStyle(root);
                 const mode = root.dataset.theme;
