@@ -2,6 +2,10 @@
 
 All notable changes to this project, taken from the commit history.
 
+## Unreleased
+
+- Kept the status page out of search results instead of marking it as a copy of www
+
 ## v7.26.3 - 2026-12-26
 
 - Let search engines index app.ml-visualizer.at again
