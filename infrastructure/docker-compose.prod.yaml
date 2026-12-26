@@ -1,0 +1,327 @@
+version: '3.8'
+
+# Production stack for the 0€ Oracle Cloud Always Free VM. Run with:
+#   docker compose -f docker-compose.prod.yaml up -d
+#
+# ── How this differs from docker-compose.yaml (local dev) ───────────────────
+#   * Caddy terminates TLS at the edge (ports 80/443) and reverse-proxies to
+#     the web container. No Express port is published to the host: the whole
+#     VM exposes exactly four ports — 80, 443 TCP and 443/udp for HTTP/3.
+#   * Images are NOT built here in the happy path. They are pulled from the
+#     private Azure Container Registry, where the release pipeline pushes the
+#     `portfolio-web` and `portfolio-jobs` images (see the deployment doc).
+#     The `build:` blocks are the fallback for a machine without registry
+#     access; with both `image` and `build` present, `docker compose pull`
+#     wins during deploys and `up -d --build` still works in emergencies.
+#   * MongoDB stays on Atlas (same connection string as the Azure deploy) —
+#     running a database on a 1-4 OCPU VM would eat the entire free tier.
+#     Only the blob storage for the Functions runtime is emulated (azurite),
+#     because that is what the jobs service needs and Oracle has no Azure
+#     equivalent that speaks the Azure Storage protocol.
+#   * Secrets live in .env (gitignored, chmod 600) next to this file. Compose
+#     interpolates them at parse time; nothing secret is baked into an image.
+#     Container names use the Compose project directory (_application), so do
+#     not rely on `container_name:` here — leave auto-naming alone.
+#
+# ── Why the images come from a private registry ──────────────────────────────
+# The app is proprietary — there is no public image. The host pulls using the
+# `deploy` user's cached `docker login ghcr.io` (logged in once outside of
+# this repo, not read from .env), never passed into a
+# container. The pull happens at `docker compose pull` time. Host .env only
+# needs REGISTRY; no registry credential lives in this repo or in .env.
+
+# ── Where the resource limits come from ─────────────────────────────────────
+# The VM is 4 vCPU / 8 GB shared with preussen (docker-compose.prod.yml in the
+# Preussenbot repo), the OS, the Docker daemon, page cache and restic. This
+# stack's share is 1.5 vCPU / 1664 MiB; preussen's is 1.0 / 1024 MiB.
+#
+# `web` and `jobs` are sized from MEASURED Azure Monitor peaks (see the comment
+# on each). `caddy` and `azurite` have never run outside a laptop, so their
+# numbers are BUDGET ALLOCATIONS, not measurements — labelled as such so nobody
+# reads them as evidence. After the cutover, replace them with a week of
+# `docker stats --no-stream --format '{{.Name}} {{.MemUsage}}'`.
+#
+# `memswap_limit` is set equal to `mem_limit` on every service on purpose.
+# Docker's default is to grant swap equal to mem_limit AGAIN, so a container
+# that leaks past its ceiling starts swapping instead of dying: one leaking
+# container then degrades every other container on the box through disk I/O.
+# Equal values mean zero swap — a runaway gets OOM-killed and restarted by
+# `restart: unless-stopped`, which is loud, local and recoverable.
+
+# ── The Express web server ───────────────────────────────────────────────────
+# Serves the SPA plus its /api. Not published on the host — Caddy reaches
+# whichever slot is active as `web-blue:8080` / `web-green:8080`. The long
+# list of env vars are the ones the server reads at boot; the defaults match
+# docker-compose.yaml so behaviour stays identical between local and VM
+# deploys. Secrets come from .env, interpolated here.
+#
+# Two identical services, `web-blue` and `web-green` below (this `x-web`
+# anchor holds the one shared spec — a top-level `x-` key, not nested under
+# `services:`, is Compose's documented way to define a YAML anchor without
+# it being mistaken for an actual service), not a single `web` service —
+# this is blue-green: deploy.sh on the VPS starts whichever slot is
+# currently idle alongside the live one, waits for its `/readyz` to answer
+# 200, only then flips Caddy's upstream in this repo's own Caddyfile from
+# the old slot to the new one (`caddy validate` + a live reload via the
+# admin API — see /opt/caddy-reload.sh on the VPS — never a container
+# restart), and only after that removes the old slot.
+# `/opt/portfolio/active_slot` on the VPS records which one Caddy currently
+# points at. The image is `portfolio-webpage` (a `portfolio-web` repository
+# never existed): the production image, a single combined build (see the
+# `jobs` note below for why there is no second one).
+x-web: &web-base
+  image: ${REGISTRY:-ghcr.io/wolfi-owo}/portfolio-webpage:${IMAGE_TAG:-latest}
+  build:
+    context: ..
+    dockerfile: infrastructure/Dockerfile
+  restart: unless-stopped
+  # MEASURED: Azure Monitor WorkingSetBytes for the portfolio-app container
+  # app, 2026-08-28 → 2026-09-04 (172 hourly samples): peak 160,403,456 B
+  # (153 MiB), mean 146 MiB. UsageNanoCores peaked at 16.7M — 0.017 vCPU.
+  # 512m is ~3.3x the observed peak, which covers a V8 heap that grows under
+  # a traffic spike this window never saw. The CPU share is far above need;
+  # it is a ceiling against a runaway loop, not a reservation. Applies per
+  # slot — the two slots only overlap for the seconds deploy.sh takes to
+  # confirm /readyz, so budget one slot's worth at rest plus a brief
+  # doubling during that window (see the VPS capacity notes in
+  # docs/MIGRATION_CONTABO.md).
+  mem_limit: 768m
+  memswap_limit: 768m
+  cpus: 2.0
+  # /api/live, not /api/ready: this Docker-level HEALTHCHECK only ever gates
+  # `restart:`/`docker ps` status, so it stays on liveness — the readiness
+  # probe fails while Mongoose is reconnecting, and an Atlas blip should not
+  # get a serving container restarted. `/readyz` (DB-connected,
+  # traffic-worthy) is deploy.sh's own concern, polled directly via
+  # `docker exec … node -e 'fetch(...)'` against whichever slot it just
+  # started — a Docker HEALTHCHECK has no way to gate which slot Caddy
+  # points at, which is the whole reason this file has two slots instead of
+  # one. wget is busybox's, present in the node:alpine base; no curl there.
+  healthcheck:
+    test: ['CMD-SHELL', 'wget -q -O /dev/null http://127.0.0.1:8080/api/live || exit 1']
+    interval: 30s
+    timeout: 5s
+    retries: 3
+    start_period: 40s
+  environment:
+    - MONGODB_CONNECTION_STRING=mongodb+srv://woofi:${MONGODB_PASSWORD}@portfolio.lorxr25.mongodb.net/portfolio
+    - JWT_SECRET=${JWT_SECRET}
+    - JWT_EXPIRES_IN=1h
+    - ADMIN_USER=${ADMIN_USER}
+    - ADMIN_PASSWORD_HASH=${ADMIN_PASSWORD_HASH}
+    - SECRET_EXPIRES_IN=${SECRET_EXPIRES_IN:-30m}
+    # Azure Blob the server proxies for the gift-receipt download. Same
+    # variables as every other deploy — the storage is still Azure, because
+    # the VM has no object store and the blob already sits there.
+    - STORAGE_ACCOUNT=${STORAGE_ACCOUNT}
+    - STORAGE_KEY=${STORAGE_KEY}
+    - GIFT_CONTAINER=${GIFT_CONTAINER:-secret-gifts}
+    - GIFT_BLOB=${GIFT_BLOB:-voucher-receipt.pdf}
+    - STATUS_CHECK_INTERVAL_SECONDS=${STATUS_CHECK_INTERVAL_SECONDS:-60}
+    # Public Metrion uptime source for the status page (mona task 11 of the
+    # public-status-page plan). Unset = feature off, Mongo-only, same as
+    # local dev — see application/src/utils/metrion-source.js.
+    - METRION_STATUS_URL=${METRION_STATUS_URL:-}
+    # Selects which backing store getStatusReport() reads from -
+    # 'mongo' (default) or 'metrion'. Flipped to metrion 2026-09-26
+    # after the Metrion adapter's staleness guard, idle/latency overlay
+    # and range support all shipped and were verified end to end;
+    # Mongo's write path and the VPS checker keep running as a
+    # fallback until a separate follow-up task retires them.
+    - STATUS_SOURCE=${STATUS_SOURCE:-mongo}
+    # Forge credentials for the activity heatmap. All optional: without them
+    # /api/activity still answers, just with an empty GitHub half.
+    - GITHUB_USER=${GITHUB_USER:-Wolfi-OwO}
+    - GITHUB_TOKEN=${GITHUB_TOKEN:-}
+    - GITLAB_HOST=${GITLAB_HOST:-https://gitlab.com}
+    - GITLAB_USER=${GITLAB_USER:-WoofiOwO}
+    - GITLAB_TOKEN=${GITLAB_TOKEN:-}
+  networks:
+    - portfolio-net
+
+services:
+  # ── Edge / TLS ──────────────────────────────────────────────────────────────
+  # Caddy is the whole inbound surface of the VM. It obtains and renews the
+  # Let's Encrypt / ZeroSSL certificate automatically (state persists in the
+  # caddy_data volume), serves HTTP/3, and talks to the backend only over the
+  # private Docker network. Logs go to stdout so `docker compose logs caddy`
+  # is the single place to look at request traffic.
+  caddy:
+    image: caddy:alpine
+    restart: unless-stopped
+    # BUDGET ALLOCATION, not a measurement — Caddy has never run on this VM.
+    # A reverse proxy with no application heap; the certificate store lives on
+    # disk, not in memory. If it ever approaches this, something is wrong.
+    # Measured, not a budget: at 300 virtual users it was OOM-killed at 512 MB (it reaches about 1.5 GB at 500) and
+    # every connection dropped with it. No cpus cap on purpose: a cap makes Go use fewer threads (1.5 cores gave
+    # GOMAXPROCS=1); the weight wins when the host is busy.
+    mem_limit: 2g
+    memswap_limit: 2g
+    cpu_shares: 4096
+    # `0.0.0.0:` is not decoration and must not be dropped. The VPS runs
+    # /etc/docker/daemon.json with `"ip": "127.0.0.1"`, because a published
+    # port bypasses ufw entirely: a test container with `-p 0.0.0.0:9999:80`
+    # answered from off-box while ufw was default-deny and had never allowed
+    # 9999 (measured from outside, see docs/MIGRATION_CONTABO.md). That daemon
+    # setting makes loopback the DEFAULT bind address, so a bare '80:80' here
+    # binds 127.0.0.1 and the sites are dead from the internet while
+    # `docker ps` says Up, the containers are healthy and the logs are empty —
+    # and Caddy could not answer an ACME HTTP-01 challenge either.
+    # Caddy is the only service on this box that is meant to be public, which
+    # is why 0.0.0.0 appears here and on no other service in this file.
+    ports:
+      - '0.0.0.0:80:80' # HTTP challenge + http→https redirect
+      - '0.0.0.0:443:443' # HTTPS
+      - '0.0.0.0:443:443/udp' # HTTP/3 (QUIC); without it browsers just use TCP
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data # certs, private keys, OCSP staples — must survive restarts
+      - caddy_config:/config # the Caddy config API's state
+      # Read-only on purpose: the internal 127.0.0.1:9444 ask endpoint (see
+      # Caddyfile) only ever needs to check whether a file exists here, and
+      # must never be able to write into /opt/previews/registry itself —
+      # only create.sh/destroy.sh on the host do that. See
+      # docs/PREVIEWS.md in this repo for the full preview architecture.
+      - /opt/previews/registry:/etc/caddy/previews-registry:ro
+    depends_on:
+      - web-blue
+      - web-green
+    networks:
+      - portfolio-net
+      # Reaches preussen-web (a separate compose project, docker-compose.prod.yml
+      # in the Preussenbot repo) by name for the preussen.woofi-developments.at
+      # site block in Caddyfile. Only caddy joins this network here — web/jobs/
+      # azurite have no reason to be reachable from the preussen stack, and
+      # portfolio's own `web` service name would collide with preussen's if
+      # both were on the same network without the alias preussen sets.
+      - edge-net
+
+  # ── The Express web server ──────────────────────────────────────────────────
+  # `web-blue` / `web-green` share the `x-web` spec defined above (a
+  # top-level anchor, outside `services:`, so Compose doesn't mistake it for
+  # a real service) — see that comment for the full blue-green mechanism.
+  web-blue:
+    <<: *web-base
+  web-green:
+    <<: *web-base
+
+  # ── Azure Storage emulator for the Functions runtime ────────────────────────
+  # The Azure Functions host REQUIRES an AzureWebJobsStorage backend for Timer
+  # triggers (it persists the schedule/singleton state in a queue + table).
+  # On Azure that is a real storage account; on Oracle there is none, so the
+  # well-known emulator stands in. It is the same image and account the local
+  # stack uses, and the dev account credentials are public constants — those
+  # are not a secret to keep.
+  #
+  # No host ports: nothing on the internet may talk to it. `jobs` reaches it
+  # as `azurite` on the private network only. State lives in azurite_data so
+  # the timer bookkeeping survives container restarts/recreates.
+  azurite:
+    image: mcr.microsoft.com/azure-storage/azurite:latest
+    # Its only consumer, `jobs`, is already gated behind `profiles: ['jobs']`
+    # (see the comment on that service below) — without this, `docker compose
+    # up -d` started azurite unconditionally for a consumer that never runs.
+    profiles: ['jobs']
+    restart: unless-stopped
+    command: azurite --blobHost 0.0.0.0 --queueHost 0.0.0.0 --tableHost 0.0.0.0 --location /data
+    # BUDGET ALLOCATION, not a measurement — the emulator has no Azure-side
+    # counterpart to measure. It holds only the timer singleton/queue
+    # bookkeeping for two triggers, so the working set is small and flat.
+    mem_limit: 256m
+    memswap_limit: 256m
+    cpus: 0.25
+    volumes:
+      - azurite_data:/data
+    networks:
+      - portfolio-net
+
+  # ── Background jobs (Azure Functions, timer triggers) ───────────────────────
+  # Runs the same code as the Function App in Azure: one timer checks every
+  # monitored page once a minute, the other syncs the GitHub/GitLab
+  # contribution history. Both write to the same Atlas database the web reads.
+  #
+  # DISABLED via `profiles:` below — not deleted, not fixed, disabled.
+  # `portfolio-jobs` has never been pushed to any registry under any name:
+  # `az acr repository list --name globalcr01` (2026-09-04) lists no
+  # `portfolio-jobs` repo, and the Azure equivalent of this job
+  # (`woofi-monitor-checker`) is a native `functionapp,linux` resource
+  # running `linuxFxVersion: Node|22` — a zip/native deploy, not a
+  # container — so there never was an image to measure this against in the
+  # first place. `docker compose pull` for this service fails, and the
+  # `build:` fallback below then fails too (no VPS build allowed, and the
+  # compose file is deployed here without the surrounding source tree
+  # anyway). `profiles: [jobs]` keeps `docker compose up -d` (the systemd
+  # unit's exact command, no `--profile` flag) from touching this service
+  # at all, instead of failing the whole stack the way an unresolvable
+  # `image:` on an always-on service just did. Once a real `portfolio-jobs`
+  # image is pushed to ghcr.io, delete this `profiles:` key
+  # (or start it explicitly with `COMPOSE_PROFILES=jobs docker compose ...`).
+  jobs:
+    profiles: ['jobs']
+    image: ${REGISTRY:-ghcr.io/wolfi-owo}/portfolio-jobs:${IMAGE_TAG:-latest}
+    build:
+      context: ../jobs
+      dockerfile: dockerfile
+    restart: unless-stopped
+    # MEASURED: Azure Monitor MemoryWorkingSet for the woofi-monitor-checker
+    # Function App, 2026-08-28 → 2026-09-04 (180 hourly samples): peak
+    # 558,379,008 B (533 MiB). This is the largest allocation in the stack
+    # because the Functions host itself is the bulk of it, not the job code —
+    # the same runtime ships in this container. 768m is 1.44x that peak;
+    # anything under ~600m would OOM-kill it on a bad minute.
+    mem_limit: 768m
+    memswap_limit: 768m
+    cpus: 0.5
+    depends_on:
+      - azurite
+    environment:
+      - MONGODB_CONNECTION_STRING=mongodb+srv://woofi:${MONGODB_PASSWORD}@portfolio.lorxr25.mongodb.net/portfolio
+      # Blob/queue/table all point at the azurite service; only the queue
+      # endpoint (10001) is actually used by the timers. The account key is
+      # the emulator's well-known public constant.
+      - AzureWebJobsStorage=DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://azurite:10000/devstoreaccount1;QueueEndpoint=http://azurite:10001/devstoreaccount1;TableEndpoint=http://azurite:10002/devstoreaccount1
+      - FUNCTIONS_WORKER_RUNTIME=node
+      - AzureWebJobsFeatureFlags=EnableWorkerIndexing
+      # ARM access for the Container App control-plane checks. The Azure SDK's
+      # DefaultAzureCredential reads TENANT/CLIENT_ID/CLIENT_SECRET from the
+      # environment itself, which is why they are listed even though no source
+      # line references them. Without all four, the ARM-backed monitors fail
+      # per-check (caught) and only plain URL checks run.
+      - AZURE_SUBSCRIPTION_ID=${AZURE_SUBSCRIPTION_ID}
+      - AZURE_TENANT_ID=${AZURE_TENANT_ID}
+      - AZURE_CLIENT_ID=${AZURE_CLIENT_ID}
+      - AZURE_CLIENT_SECRET=${AZURE_CLIENT_SECRET}
+      - CONTAINER_APP_RESOURCE_GROUPS=${CONTAINER_APP_RESOURCE_GROUPS:-portfolio-webpage-rg,netviz-rg,dsai-5bhif-app}
+      # Forge credentials for syncContributions — without the tokens the
+      # private repos (and therefore the older history) stay invisible.
+      - GITHUB_USER=${GITHUB_USER:-Wolfi-OwO}
+      - GITHUB_TOKEN=${GITHUB_TOKEN:-}
+      - GITLAB_HOST=${GITLAB_HOST:-https://gitlab.com}
+      - GITLAB_USER=${GITLAB_USER:-WoofiOwO}
+      - GITLAB_TOKEN=${GITLAB_TOKEN:-}
+      - CONTRIBUTIONS_CRON=${CONTRIBUTIONS_CRON:-0 * * * * *}
+      # Metrion dual-write for uptime checks (mona's docs/adr/0007). Both
+      # optional: unset either and metrion-sink.js stays a no-op, same as
+      # local dev. See .env.example for what each one is.
+      - METRION_INGEST_URL=${METRION_INGEST_URL:-}
+      - METRION_API_KEY=${METRION_API_KEY:-}
+    networks:
+      - portfolio-net
+
+networks:
+  # Reverse-proxying to Atlas and the forges needs outbound internet, so this
+  # is a plain bridge — NOT `internal: true`. "Internal" here means only that
+  # no host port is published for web/azurite/jobs; caddy is the single door
+  # to the outside.
+  portfolio-net:
+    driver: bridge
+  # Created once on the host with `docker network create edge-net` — not
+  # managed by either compose project, so bringing one stack down never
+  # deletes the network the other stack's Caddy still needs.
+  edge-net:
+    external: true
+
+volumes:
+  caddy_data:
+  caddy_config:
+  azurite_data:

@@ -4,21 +4,19 @@
 
 Everything that runs lives under `application/`, which is an npm workspace:
 
-```txt
-application/
-├─ package.json          workspace root — tooling only, no application code
-├─ dockerfile            builds the server image (with the client bundle inside)
-├─ docker-compose.yaml   the local stack
-├─ scripts/              repo tooling (version sync)
-├─ server/               Express + Mongoose — the API, and it serves client/dist
-├─ client/               React + Vite + Tailwind
-└─ jobs/                 Azure Functions (timer triggers)
+```
+application/       Express + Mongoose API (src/, tests/); it serves client/dist
+  client/          React + Vite + Tailwind
+jobs/              Azure Functions (timer triggers)
+infrastructure/    Dockerfile, compose files, Caddyfile, deploy scripts
+e2e/               Playwright phone tests
+organizational/    use cases, designs, screenshots, version scripts
 ```
 
 Three deployables, three `package.json` files:
 
 - **server** and **client** are one npm workspace. One `npm install` at
-  `application/` installs both, and their dependencies are hoisted into a single
+  the repository root installs both, and their dependencies are hoisted into a single
   `node_modules`.
 - **jobs** deliberately sits _outside_ the workspace. The Azure Functions deploy
   zips that folder including its `node_modules`, so a hoisted install would hand
@@ -28,13 +26,12 @@ Three deployables, three `package.json` files:
 ## Getting it running
 
 ```bash
-cd application
 npm install            # server + client
 npm ci --prefix jobs   # the Azure Functions package
 
-cp .env.example .env   # then fill it in — see the comments in the file
+cp infrastructure/.env.example infrastructure/.env   # then fill it in — see the comments in the file
 
-docker compose up      # mongodb (+ azurite, jobs and web under the production profile)
+docker compose -f infrastructure/docker-compose.yaml up      # mongodb (+ azurite, jobs and web under the production profile)
 npm run dev            # the client, with /api proxied to localhost:8080
 npm start              # the server
 ```

@@ -2,7 +2,7 @@ import { useIntl } from 'react-intl';
 import { useParams } from 'react-router-dom';
 import { Link } from '../../i18n/router-links.jsx';
 import { usePublicPageMeta } from '../../hooks/usePublicPageMeta.js';
-import { INDEX_COPY, studyBySlug } from '../../../../server/src/seo/case-studies.js';
+import { INDEX_COPY, studyBySlug } from '../../../../src/seo/case-studies.js';
 
 export default function CaseStudyPage() {
     const { slug } = useParams();

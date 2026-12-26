@@ -1,7 +1,7 @@
 import { useIntl } from 'react-intl';
 import { Link } from '../../i18n/router-links.jsx';
 import { usePublicPageMeta } from '../../hooks/usePublicPageMeta.js';
-import { BLOG_POSTS, BLOG_COPY, readingMinutes } from '../../../../server/src/seo/blog.js';
+import { BLOG_POSTS, BLOG_COPY, readingMinutes } from '../../../../src/seo/blog.js';
 
 // tells the layout the browser is already animating this navigation
 const MORPH = { morph: true };

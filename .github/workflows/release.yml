@@ -62,7 +62,7 @@ jobs:
       - name: Write the version into every file that records it
         env:
           TAG: ${{ github.event.release.tag_name }}
-        run: node scripts/set-version.mjs "${TAG#v}"
+        run: node organizational/scripts/set-version.mjs "${TAG#v}"
       - name: Land the bump on main and move the tag onto it
         env:
           GH_TOKEN: ${{ secrets.RELEASE_PLEASE_TOKEN }}
@@ -105,7 +105,7 @@ jobs:
         run: |
           git fetch --force origin "refs/tags/${TAG}:refs/tags/${TAG}"
           git checkout --force "$TAG"
-          node scripts/check-version-sync.mjs
+          node organizational/scripts/check-version-sync.mjs
 
   resolve-metadata:
     name: Resolve image metadata
@@ -141,17 +141,20 @@ jobs:
   build-client:
     name: Build client bundle
     runs-on: ubuntu-latest
+    needs: sync-version
+    if: ${{ !cancelled() && !failure() }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.release.tag_name || github.ref }}
 
       - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: application/package-lock.json
+          cache-dependency-path: package-lock.json
 
       - name: Build client bundle
-        working-directory: application
         run: |
           npm ci
           npm run build
@@ -169,21 +172,11 @@ jobs:
     name: Push image to GHCR
     runs-on: ubuntu-latest
     needs: [resolve-metadata, build-client]
+    if: ${{ !cancelled() && !failure() }}
     steps:
       - uses: actions/checkout@v7
-
-      - uses: actions/setup-node@v7
         with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: application/package-lock.json
-
-      # The tag is the source of truth for the version: it is stamped into the
-      # build context only (never committed), so main stays protected by required
-      # checks and the image still carries the right package.json version.
-      - name: Stamp the version into the build context
-        working-directory: application
-        run: npm run version:sync -- "${{ needs.resolve-metadata.outputs.tag }}"
+          ref: ${{ github.event.release.tag_name || github.ref }}
 
       - name: Download client bundle
         uses: actions/download-artifact@v8
@@ -211,8 +204,8 @@ jobs:
       - name: Build and push image
         uses: docker/build-push-action@v7
         with:
-          context: application
-          file: application/dockerfile
+          context: .
+          file: infrastructure/Dockerfile
           push: true
           platforms: linux/amd64,linux/arm64
           # Push a plain multi-platform image manifest, no attestations.
@@ -235,7 +228,7 @@ jobs:
           build-args: |
             APP_VERSION=${{ needs.resolve-metadata.outputs.tag }}
             BUILD_DATE=${{ needs.resolve-metadata.outputs.build_date }}
-            VCS_REF=${{ github.sha }}
+            VCS_REF=${{ github.event.release.tag_name || github.sha }}
             APP_SOURCE=${{ github.server_url }}/${{ github.repository }}
           labels: |
             org.opencontainers.image.title=Woofi Developments website
@@ -256,8 +249,11 @@ jobs:
     name: Push jobs image to GHCR
     runs-on: ubuntu-latest
     needs: resolve-metadata
+    if: ${{ !cancelled() && !failure() }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.release.tag_name || github.ref }}
 
       - name: Log in to GHCR
         uses: docker/login-action@v4
@@ -275,8 +271,8 @@ jobs:
       - name: Build and push jobs image
         uses: docker/build-push-action@v7
         with:
-          context: application/jobs
-          file: application/jobs/dockerfile
+          context: jobs
+          file: jobs/dockerfile
           push: true
           # amd64 only: mcr.microsoft.com/azure-functions/node:4-node22 (the
           # base image, mirroring the Consumption plan this Function App runs
@@ -321,6 +317,7 @@ jobs:
     # that isn't yet would mean every release silently stops shipping the
     # moment that job's image gets treated as ready before it is.
     needs: [resolve-metadata, push-image]
+    if: ${{ !cancelled() && !failure() }}
     environment: production
     steps:
       # The stack moved off the Oracle Cloud VM to the shared Contabo VPS

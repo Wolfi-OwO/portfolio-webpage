@@ -5,7 +5,7 @@ import { useApiList } from '../../hooks/useApiList.js';
 import { localizeAll } from '../../i18n/localize.js';
 import { isAdmin } from '../../utils/auth.js';
 import { Link } from '../../i18n/router-links.jsx';
-import { INDEX_COPY } from '../../../../server/src/seo/case-studies.js';
+import { INDEX_COPY } from '../../../../src/seo/case-studies.js';
 import { ProjectCard } from '../../components/design-bits.jsx';
 import { hasShot, rowSpans } from '../../components/project-layout.js';
 import ProjectsAdminPage from './projects-admin-page.jsx';

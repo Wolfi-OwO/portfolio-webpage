@@ -2,12 +2,7 @@ import { useIntl } from 'react-intl';
 import { useParams } from 'react-router-dom';
 import { Link } from '../../i18n/router-links.jsx';
 import { usePublicPageMeta } from '../../hooks/usePublicPageMeta.js';
-import {
-    BLOG_COPY,
-    postBySlug,
-    readingMinutes,
-    paragraphs,
-} from '../../../../server/src/seo/blog.js';
+import { BLOG_COPY, postBySlug, readingMinutes, paragraphs } from '../../../../src/seo/blog.js';
 
 export default function BlogPostPage() {
     const { slug } = useParams();

@@ -3,7 +3,7 @@ import { FormattedMessage, useIntl } from 'react-intl';
 import { PaperClipIcon, TrashIcon } from '@heroicons/react/24/outline';
 import { authHeaders } from '../utils/auth.js';
 
-// What the server accepts (server/src/utils/attachment-rules.js); the input offers only these.
+// What the server accepts (src/utils/attachment-rules.js); the input offers only these.
 const ACCEPT = [
     'application/pdf',
     'image/png',

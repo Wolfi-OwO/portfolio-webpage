@@ -17,7 +17,7 @@ import { useApiList } from '../../hooks/useApiList.js';
 import { localizeAll } from '../../i18n/localize.js';
 import { isAdmin } from '../../utils/auth.js';
 import { Icon } from '../../components/design-bits.jsx';
-import { SEGMENTS, SEGMENT_COPY } from '../../../../server/src/seo/segments.js';
+import { SEGMENTS, SEGMENT_COPY } from '../../../../src/seo/segments.js';
 import ServicesAdminPage from './services-admin-page.jsx';
 
 const ICON = {

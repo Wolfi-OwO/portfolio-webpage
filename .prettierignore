@@ -1,0 +1,12 @@
+node_modules/
+application/client/dist/
+application/coverage/
+package-lock.json
+jobs/package-lock.json
+application/results.sarif
+organizational/
+prototype/
+.github/
+infrastructure/
+*.md
+.impeccable/
