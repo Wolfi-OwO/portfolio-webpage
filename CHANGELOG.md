@@ -2,6 +2,10 @@
 
 All notable changes to this project, taken from the commit history.
 
+## Unreleased
+
+- Let search engines index app.ml-visualizer.at again
+
 ## v7.26.1 - 2026-12-26
 
 - Got the apps ready for 500 users and tightened the ML Visualizer headers (#175)
