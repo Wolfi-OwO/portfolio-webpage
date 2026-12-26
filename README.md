@@ -1,6 +1,8 @@
+<p align="center"><img src=".github/brand/cover.png" alt="portfolio-webpage" width="100%"></p>
+
 <div align="center">
 
-# Woofi Developments — Portfolio Website
+# <img src=".github/brand/icon.svg" width="32" height="32" alt=""> Woofi Developments — Portfolio Website
 
 My personal developer portfolio: projects, skills, background, and a live status page for monitoring uptime.
 
