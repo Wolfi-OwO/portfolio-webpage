@@ -716,7 +716,6 @@ app.ml-visualizer.at {
     encode zstd gzip
 
     header {
-        X-Robots-Tag "noindex"
         Strict-Transport-Security "max-age=31536000; includeSubDomains"
         # No other site may put the app in a frame (found missing on 2026-12-25).
         X-Frame-Options "SAMEORIGIN"
