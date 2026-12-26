@@ -87,7 +87,7 @@ x-web: &web-base
   # docs/MIGRATION_CONTABO.md).
   mem_limit: 768m
   memswap_limit: 768m
-  cpus: 1.0
+  cpus: 2.0
   # /api/live, not /api/ready: this Docker-level HEALTHCHECK only ever gates
   # `restart:`/`docker ps` status, so it stays on liveness — the readiness
   # probe fails while Mongoose is reconnecting, and an Atlas blip should not
