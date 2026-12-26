@@ -18,10 +18,10 @@ DRY = "--dry-run" in sys.argv
 
 APPS = [
     {"name": "netviz", "dir": "/opt/netviz", "compose": "docker-compose.prod.yml", "project": "netviz", "prefix": "netviz", "max": 4},
-    {"name": "nutrilens", "dir": "/opt/nutrilens", "compose": "docker-compose.prod.yml", "project": "nutrilens", "prefix": "nutrilens", "min": 2, "max": 4},
-    # One copy only: unfinished uploads and zip unpacking live on the replica that serves them. Removing a replica
-    # under load on 2026-12-25 lost a 546 MB upload. Raise "max" again once Burrow hands that work over.
-    {"name": "burrow", "dir": "/opt/burrow", "compose": "docker-compose.prod.yml", "project": "burrow", "prefix": "burrow", "max": 1, "slots": False},
+    {"name": "nutrilens", "dir": "/opt/nutrilens", "compose": "docker-compose.prod.yml", "project": "nutrilens", "prefix": "nutrilens", "min": 3, "max": 4},
+    # Two copies from the start: one Node process is one core, and at 500 users a single copy was full.
+    # Burrow 1.29.1 hands unfinished uploads and unpacking over, so removing a copy loses nothing.
+    {"name": "burrow", "dir": "/opt/burrow", "compose": "docker-compose.prod.yml", "project": "burrow", "prefix": "burrow", "min": 2, "max": 3, "slots": False},
     # The viewer is addressed as `viewer` on edge-net (its compose service name), which resolves to every replica.
     {"name": "metrion-viewer", "dir": "/opt/metrion", "compose": "docker-compose.prod.yml", "project": "metrion", "prefix": "viewer", "max": 2, "slots": False},
     {"name": "portfolio-web", "dir": "/opt/portfolio", "compose": "docker-compose.prod.yaml", "project": "portfolio", "prefix": "web", "max": 3},
