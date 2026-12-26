@@ -2,7 +2,7 @@
 
 All notable changes to this project, taken from the commit history.
 
-## Unreleased
+## v7.26.3 - 2026-12-26
 
 - Let search engines index app.ml-visualizer.at again
 
