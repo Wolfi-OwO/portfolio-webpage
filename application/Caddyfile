@@ -495,6 +495,8 @@ metrion.woofi-developments.at {
         lb_policy least_conn
         lb_try_duration 3s
         lb_try_interval 250ms
+        # A replica that was just removed stays in DNS for up to 5 s; without this it keeps being picked.
+        fail_duration 5s
         import edge_upstream_errors
     }
 }
@@ -556,6 +558,8 @@ nutrilens.woofi-developments.at {
         lb_policy least_conn
         lb_try_duration 3s
         lb_try_interval 250ms
+        # A replica that was just removed stays in DNS for up to 5 s; without this it keeps being picked.
+        fail_duration 5s
         import edge_upstream_errors
     }
 }
@@ -638,6 +642,8 @@ burrow.woofi-developments.at {
         lb_policy least_conn
         lb_try_duration 3s
         lb_try_interval 250ms
+        # A replica that was just removed stays in DNS for up to 5 s; without this it keeps being picked.
+        fail_duration 5s
         import edge_upstream_errors
         # A large upload on a slow line must not be cut off mid-body.
         transport http {
