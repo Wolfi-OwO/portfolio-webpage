@@ -1,9 +1,9 @@
 {
   "name": "@portfolio/workspace",
-  "version": "7.26.3",
+  "version": "7.26.4",
   "private": true,
   "type": "module",
-  "description": "Workspace root for the Woofi Developments portfolio. Holds no application code \u2014 it ties the deployables together so they share one install, one formatter and one lint command.",
+  "description": "Workspace root for the Woofi Developments portfolio. Holds no application code — it ties the deployables together so they share one install, one formatter and one lint command.",
   "license": "MIT",
   "repository": {
     "type": "git",
