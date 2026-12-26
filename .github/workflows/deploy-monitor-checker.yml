@@ -3,7 +3,7 @@ name: Deploy Monitor Checker
 # Manual/break-glass only. The Oracle VM's `jobs` container (built and
 # deployed by release.yml, see docs/DEPLOYMENT_ORACLE_0EUR.md §14) is now the
 # sole owner of these timer triggers — it runs the exact same
-# application/jobs source against the same Atlas database. This Function App
+# jobs source against the same Atlas database. This Function App
 # is not retired outright (it still exists in Azure and this workflow can
 # still push to it on demand), but it must never auto-deploy again: an
 # automatic push here would race the VM's checker against a second live copy
@@ -51,13 +51,13 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: application/jobs/package-lock.json
+          cache-dependency-path: jobs/package-lock.json
 
       # `jobs` sits outside the npm workspace on purpose: the Functions action
       # zips this folder, node_modules included, so its dependencies have to live
       # here rather than hoisted to application/.
       - name: Install dependencies
-        working-directory: application/jobs
+        working-directory: jobs
         run: npm ci --omit=dev
 
       - name: Azure Login (OIDC)
@@ -71,7 +71,7 @@ jobs:
         uses: Azure/functions-action@v1
         with:
           app-name: woofi-monitor-checker
-          package: application/jobs
+          package: jobs
 
       # A green deploy does not prove the app registered its functions (see the
       # 2026-09-20 note above), so assert it. Azure indexes a fresh package

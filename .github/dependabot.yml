@@ -17,8 +17,10 @@ updates:
   # The glob covers server/ and client/ too — both were previously unmonitored.
   - package-ecosystem: npm
     directories:
+      - /
       - /application
-      - /application/*
+      - /application/client
+      - /jobs
     schedule:
       interval: monthly
       day: monday
@@ -58,7 +60,7 @@ updates:
           - "*"
 
   - package-ecosystem: docker
-    directory: /application
+    directory: /infrastructure
     schedule:
       interval: monthly
     open-pull-requests-limit: 1

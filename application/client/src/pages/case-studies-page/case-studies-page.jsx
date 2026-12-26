@@ -1,7 +1,7 @@
 import { useIntl } from 'react-intl';
 import { Link } from '../../i18n/router-links.jsx';
 import { usePublicPageMeta } from '../../hooks/usePublicPageMeta.js';
-import { CASE_STUDIES, INDEX_COPY } from '../../../../server/src/seo/case-studies.js';
+import { CASE_STUDIES, INDEX_COPY } from '../../../../src/seo/case-studies.js';
 
 export default function CaseStudiesPage() {
     const { locale } = useIntl();

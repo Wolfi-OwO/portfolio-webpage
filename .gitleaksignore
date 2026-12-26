@@ -1,14 +1,14 @@
 # Azurite emulator's well-known public account key, published as
 # DevelopmentConnectionString in @azure/storage-blob. Targets the local
 # azurite container only; authenticates against nothing real.
-application/docker-compose.yaml:generic-api-key:97
-application/docker-compose.prod.yaml:generic-api-key:282
+infrastructure/docker-compose.yaml:generic-api-key:97
+infrastructure/docker-compose.prod.yaml:generic-api-key:282
 
 # Test fixture signed with the throwaway secret in
-# tests/helpers/env-setup.js:9. Verified: HMAC matches that literal only.
+# application/tests/helpers/env-setup.js:9. Verified: HMAC matches that literal only.
 # Production is guarded against ever using this secret (see server.js's
 # boot-time check added alongside this entry).
-application/server/tests/tokens.js:jwt:4
+application/tests/auth/common.js:jwt:4
 
 # History-scan fingerprints (commit:file:rule:line) for the same two reviewed
 # findings in older commits. Azurite account key, a public constant that

@@ -2,7 +2,7 @@ import { useIntl } from 'react-intl';
 import { useParams } from 'react-router-dom';
 import { Link } from '../../i18n/router-links.jsx';
 import { usePublicPageMeta } from '../../hooks/usePublicPageMeta.js';
-import { SEGMENT_COPY, segmentBySlug } from '../../../../server/src/seo/segments.js';
+import { SEGMENT_COPY, segmentBySlug } from '../../../../src/seo/segments.js';
 
 export default function SegmentPage() {
     const { slug } = useParams();

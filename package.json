@@ -1,0 +1,47 @@
+{
+  "name": "@portfolio/workspace",
+  "version": "7.26.3",
+  "private": true,
+  "type": "module",
+  "description": "Workspace root for the Woofi Developments portfolio. Holds no application code \u2014 it ties the deployables together so they share one install, one formatter and one lint command.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Wolfi-OwO/portfolio-webpage.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "application",
+    "application/client"
+  ],
+  "scripts": {
+    "lint": "npm run lint --workspaces --if-present && npm run lint --prefix jobs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "npm run test --workspaces --if-present",
+    "build": "npm run build --workspace @portfolio/client",
+    "dev": "npm run dev --workspace @portfolio/client",
+    "start": "npm run start --workspace @portfolio/server",
+    "jobs:install": "npm ci --omit=dev --prefix jobs",
+    "test:e2e": "playwright test -c e2e"
+  },
+  "devDependencies": {
+    "prettier": "^3.9.10",
+    "prettier-plugin-tailwindcss": "^0.8.1"
+  },
+  "overrides": {
+    "mocha": {
+      "glob": "^14.0.6",
+      "minimatch": "^11.0.5"
+    },
+    "test-exclude": {
+      "glob": "^14.0.6",
+      "minimatch": "^11.0.5"
+    },
+    "nodemon": {
+      "minimatch": "^11.0.5"
+    }
+  }
+}

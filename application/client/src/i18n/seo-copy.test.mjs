@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import de from './messages/de.js';
-import { COPY } from '../../../server/src/seo/pages.js';
+import { COPY } from '../../../src/seo/pages.js';
 
-// The server writes each page's headline and lead into the HTML before the app starts (server/src/seo/pages.js).
+// The server writes each page's headline and lead into the HTML before the app starts (src/seo/pages.js).
 // Those words repeat what the pages say; this fails when one side is edited and the other is not.
 const plain = (text) =>
     text

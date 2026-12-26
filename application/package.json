@@ -1,47 +1,60 @@
 {
-  "name": "@portfolio/workspace",
+  "name": "@portfolio/server",
   "version": "7.26.3",
-  "private": true,
+  "description": "Personal developer portfolio website showcasing projects, skills, and experience.",
+  "main": "src/server.js",
   "type": "module",
-  "description": "Workspace root for the Woofi Developments portfolio. Holds no application code — it ties the deployables together so they share one install, one formatter and one lint command.",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "fill-demo-data": "node src/database/fill-demo-data.js",
+    "test": "cross-env LOG_LEVEL=error MONGODB_CONNECTION_STRING=mongodb://127.0.0.1:50000/portfolio-webpage?retryWrites=false c8 --reporter html --reporter text-summary mocha --require tests/helpers/env-setup.js 'tests/**/*.test.js' --ignore 'tests/**/common.js' --ignore 'tests/helpers/**' --timeout 10000 --exit",
+    "lint": "eslint . -f @microsoft/eslint-formatter-sarif -o results.sarif",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "keywords": [
+    "portfolio",
+    "webpage",
+    "developer",
+    "web-development"
+  ],
+  "author": "Wolfi-OwO",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Wolfi-OwO/portfolio-webpage.git"
+    "url": "https://github.com/Wolfi-OwO/portfolio-webpage.git",
+    "directory": "application"
+  },
+  "homepage": "https://woofi-developments.at",
+  "bugs": {
+    "url": "https://github.com/Wolfi-OwO/portfolio-webpage/issues"
   },
   "engines": {
     "node": ">=22"
   },
-  "workspaces": [
-    "server",
-    "client"
-  ],
-  "scripts": {
-    "lint": "npm run lint --workspaces --if-present && npm run lint --prefix jobs",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "test": "npm run test --workspaces --if-present",
-    "build": "npm run build --workspace @portfolio/client",
-    "dev": "npm run dev --workspace @portfolio/client",
-    "start": "npm run start --workspace @portfolio/server",
-    "jobs:install": "npm ci --omit=dev --prefix jobs",
-    "version:sync": "node scripts/sync-version.mjs"
+  "dependencies": {
+    "@azure/identity": "^4.14.0",
+    "@azure/storage-blob": "^12.34.0",
+    "@godaddy/terminus": "^4.12.1",
+    "@simplewebauthn/server": "^14.0.0",
+    "bcryptjs": "^3.0.3",
+    "cross-env": "^10.1.0",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.1",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.1",
+    "supertest": "^7.3.1",
+    "winston": "^3.19.0"
   },
   "devDependencies": {
-    "prettier": "^3.9.10",
-    "prettier-plugin-tailwindcss": "^0.8.1"
-  },
-  "overrides": {
-    "mocha": {
-      "glob": "^14.0.6",
-      "minimatch": "^11.0.5"
-    },
-    "test-exclude": {
-      "glob": "^14.0.6",
-      "minimatch": "^11.0.5"
-    },
-    "nodemon": {
-      "minimatch": "^11.0.5"
-    }
+    "@microsoft/eslint-formatter-sarif": "^3.1.0",
+    "assert": "^2.1.0",
+    "c8": "^11.0.0",
+    "eslint": "^9.39.4",
+    "mocha": "^12.0.3",
+    "nodemon": "^3.1.14",
+    "prettier": "^3.9.10"
   }
 }

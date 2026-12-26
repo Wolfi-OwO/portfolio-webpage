@@ -32,8 +32,8 @@ dist-ssr
 ## application
 
 application/client/dist
-application/server/coverage
-application/jobs/dist.playwright-mcp/
-application/client/test-results/
-application/client/playwright-report/
+application/coverage
+jobs/dist.playwright-mcp/
+test-results/
+playwright-report/
 .caos/

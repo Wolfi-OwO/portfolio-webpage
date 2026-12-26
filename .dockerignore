@@ -1,0 +1,7 @@
+# Allow-list: the image needs the manifests, the server source and the built client only.
+**
+!package.json
+!package-lock.json
+!application/package.json
+!application/src/**
+!application/client/dist/**
