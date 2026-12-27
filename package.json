@@ -28,7 +28,7 @@
     "test:e2e": "playwright test -c e2e"
   },
   "devDependencies": {
-    "prettier": "^3.9.10",
+    "prettier": "^3.10.3",
     "prettier-plugin-tailwindcss": "^0.8.1"
   },
   "overrides": {
