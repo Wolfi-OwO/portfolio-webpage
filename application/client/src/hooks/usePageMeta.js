@@ -45,8 +45,11 @@ export function usePageMeta(title, description) {
         document.title = title ? `${title} - ${SITE_NAME}` : SITE_NAME;
 
         const canonical = document.querySelector('link[rel="canonical"]');
-        if (canonical) canonical.setAttribute('href', canonicalUrl(window.location.pathname));
-        setAlternates(window.location.pathname);
+        // The status bundle has no canonical tag: it is noindex and must not point at www.
+        if (canonical) {
+            canonical.setAttribute('href', canonicalUrl(window.location.pathname));
+            setAlternates(window.location.pathname);
+        }
 
         if (description) {
             const meta = document.querySelector('meta[name="description"]');
