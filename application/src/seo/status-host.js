@@ -17,8 +17,9 @@ export const STATUS_PAGES = {
 
 export const isStatusHost = (req) => /^status\./i.test(req.hostname);
 
-export function renderStatusPage(template, path) {
-    const page = STATUS_PAGES[path];
+export function renderStatusPage(template, requested) {
+    // The path written into the HTML is our own key, never the request's string.
+    const [path, page] = Object.entries(STATUS_PAGES).find(([key]) => key === requested) ?? [];
     // Any other path shows the overview again: keep those copies out of the index.
     if (!page) return template.replace('content="index, follow"', 'content="noindex, follow"');
     return template
