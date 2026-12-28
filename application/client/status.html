@@ -4,8 +4,8 @@
         <meta charset="UTF-8" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <!-- A live status page has nothing to rank for, and Google saw it as a copy of www. -->
-        <meta name="robots" content="noindex, follow" />
+        <meta name="robots" content="index, follow" />
+        <link rel="canonical" href="https://status.woofi-developments.at/" />
         <!--
           Same flash as the main app (see index.html): status-main.jsx already
           sets `.dark` before its own render, but that's still inside a module
@@ -59,10 +59,6 @@
                 "sameAs": ["https://github.com/Wolfi-OwO", "https://gitlab.com/woofi4"]
             }
         </script>
-        <meta
-            name="description"
-            content="Live uptime status for Woofi Developments and its monitored services."
-        />
     </head>
     <body>
         <div id="root"></div>

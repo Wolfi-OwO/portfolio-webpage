@@ -22,7 +22,10 @@ import { MonitorRow, MonitorSkeleton } from './monitor-row.jsx';
 import { MonitorForm } from './monitor-form.jsx';
 import { GroupSection } from './group-section.jsx';
 export default function StatusPage() {
-    usePageMeta('Status', 'Live uptime status for Woofi Developments and its monitored services.');
+    usePageMeta(
+        'Service status',
+        'Live uptime for NetViz, Burrow, Metrion, Kontor, nutrilens and the Woofi Developments website.',
+    );
     const intl = useIntl();
 
     const [report, setReport] = useState(null);

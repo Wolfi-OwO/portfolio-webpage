@@ -10,6 +10,7 @@ import express from 'express';
 import helmet from 'helmet';
 import { createServer } from 'http';
 import path from 'path';
+import { readFile } from 'fs/promises';
 
 /* ***************** IMPORT LIBS *************************** */
 import { logger } from './utils/logger.js';
@@ -38,6 +39,7 @@ import { staticFileLimiter } from './middlewares/static-file-limit.js';
 import { apiRootLinks } from './utils/hateoas.js';
 import { KNOWN_CLIENT_ROUTES } from './client-routes.js';
 import { servePublicPage } from './seo/serve.js';
+import { isStatusHost, renderStatusPage, statusRobots, statusSitemap } from './seo/status-host.js';
 
 /* ***************** CONFIG and CONSTS ********************* */
 /* Take configuration from environment variables or use hardcoded default value */
@@ -142,6 +144,16 @@ app.use(
     }),
 );
 
+// Ahead of express.static, which would answer with the www files.
+app.get('/sitemap.xml', (req, res, next) => {
+    if (!isStatusHost(req)) return next();
+    res.type('application/xml').send(statusSitemap());
+});
+app.get('/robots.txt', (req, res, next) => {
+    if (!isStatusHost(req)) return next();
+    res.type('text/plain').send(statusRobots());
+});
+
 // use build folder of vite as static directory
 // `index: false` — the SPA fallback below picks index.html vs status.html by
 // hostname, so static must not shortcut `/` to index.html on its own.
@@ -240,11 +252,18 @@ app.use('/api', (req, _res, next) => {
 // page unconditionally) -- it never had per-path 404 handling, and adding
 // one is out of scope here, so its 200-for-everything behaviour is unchanged.
 app.get(/^(?!\/api).*/, async (req, res) => {
-    const isStatusHost = /^status\./i.test(req.hostname);
-    if (!isStatusHost && (await servePublicPage(req, res, CLIENT_DIST))) return;
-    const entry = isStatusHost ? 'status.html' : 'index.html';
-    const knownPath = isStatusHost || KNOWN_CLIENT_ROUTES.has(req.path);
-    res.status(knownPath ? 200 : 404).sendFile(path.join(CLIENT_DIST, entry));
+    if (isStatusHost(req)) {
+        try {
+            const template = await readFile(path.join(CLIENT_DIST, 'status.html'), 'utf8');
+            res.set('Cache-Control', 'no-cache');
+            return res.type('html').send(renderStatusPage(template, req.path));
+        } catch (_error) {
+            return res.sendFile(path.join(CLIENT_DIST, 'status.html'));
+        }
+    }
+    if (await servePublicPage(req, res, CLIENT_DIST)) return;
+    const knownPath = KNOWN_CLIENT_ROUTES.has(req.path);
+    res.status(knownPath ? 200 : 404).sendFile(path.join(CLIENT_DIST, 'index.html'));
 });
 
 // setup error handling middleware

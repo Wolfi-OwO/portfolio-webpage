@@ -22,7 +22,10 @@ import { collectIncidents, sortByStartedAtDesc, groupByDay } from './incidents-s
 const DEFAULT_RANGE_DAYS = 30;
 
 export default function IncidentsPage() {
-    usePageMeta('Incidents', 'Incident history for Woofi Developments and its monitored services.');
+    usePageMeta(
+        'Incident history',
+        'Past outages of NetViz, Burrow, Metrion, Kontor, nutrilens and the Woofi Developments website, with start and duration.',
+    );
     const intl = useIntl();
 
     const [report, setReport] = useState(null);
