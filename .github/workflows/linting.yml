@@ -2,7 +2,6 @@ name: Lint
 
 permissions:
   contents: read
-  security-events: write
 
 on:
   push:
@@ -16,6 +15,9 @@ jobs:
   lint:
     name: Lint
     runs-on: ubuntu-latest
+    permissions:
+        contents: read
+        security-events: write
 
     steps:
       - uses: actions/checkout@v7

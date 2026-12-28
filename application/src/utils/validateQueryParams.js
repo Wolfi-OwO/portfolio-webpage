@@ -15,6 +15,15 @@ function validateQueryParams(query, ...allowedFields) {
     let { sort, limit, offset, embed, ...filter } = query;
     const error = new mongoose.Error.ValidationError();
 
+    // A repeated parameter arrives as an array; both of these are used as one string.
+    if (sort !== undefined && typeof sort !== 'string') {
+        addError(error, 'sorting', 'Sort may only be given once.');
+        sort = undefined;
+    }
+    if (embed !== undefined && typeof embed !== 'string') {
+        addError(error, 'embed', 'Embed may only be given once.');
+    }
+
     addError(error, 'sorting', validateSortingParameters(sort, allowedFields));
 
     addError(error, 'paging', validatePaging(offset, limit));
@@ -53,8 +62,30 @@ function convertFilterParams(filter) {
         return String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     }
 
+    // `?field=["a","b"]`: only plain values, or an element could be an operator object.
+    function parseList(text) {
+        let list;
+        try {
+            list = JSON.parse(text);
+        } catch (_error) {
+            list = null;
+        }
+        const plain = (v) => ['string', 'number', 'boolean'].includes(typeof v);
+        if (!Array.isArray(list) || !list.every(plain)) {
+            const error = new mongoose.Error.ValidationError();
+            addError(error, 'filter', 'A list filter has to be a JSON array of plain values.');
+            throw error;
+        }
+        return list;
+    }
+
     for (const key in filter) {
         let filterValue = filter[key];
+
+        // Field names only: nothing that could name an operator or reach the prototype.
+        if (!/^[A-Za-z_][\w.]*$/.test(key) || key === '__proto__') {
+            continue;
+        }
 
         // Express's `qs` parser turns `?published[$ne]=true` into
         // `{ published: { $ne: 'true' } }` — an attacker-controlled Mongo
@@ -88,7 +119,7 @@ function convertFilterParams(filter) {
             filterValue.startsWith('[') &&
             filterValue.endsWith(']')
         ) {
-            filterValue = JSON.parse(filterValue);
+            filterValue = parseList(filterValue);
         }
 
         if (key === 'labels' && typeof filterValue === 'string' && filterValue.length > 0) {

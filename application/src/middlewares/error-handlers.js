@@ -91,11 +91,19 @@ const errorHandler = (error, req, resp, _next) => {
     error.instance = error.instance || req.path;
     error.method = error.method || req.method;
 
+    // body-parser attaches the raw request text, which on a broken sign-in request holds the password.
+    delete error.body;
+
     log({ ...error });
 
     resp.header('Content-Type', 'application/json');
 
     delete error.innerErr;
+    if (error.status >= 500) {
+        // An unwrapped driver or library error would otherwise serialise its internals to the caller.
+        const { status, instance, method } = error;
+        return resp.status(status).json({ status, message: 'Unexpected', instance, method });
+    }
     resp.status(error.status).json(error);
 };
 
