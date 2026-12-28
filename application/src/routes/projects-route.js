@@ -11,14 +11,14 @@ import {
 } from '../handlers/projects-handlers.js';
 
 import { authMiddleware } from '../middlewares/authMiddleware.js';
-import { adminWriteLimiter } from '../middlewares/attachment-limits.js';
+import { adminWriteLimiter, publicReadLimiter } from '../middlewares/attachment-limits.js';
 
 /* ***************** CONFIG and CONSTS ********************* */
 const projectsRouter = express.Router();
 
 /* ***************** PUBLIC ROUTES ************************* */
-projectsRouter.get('/', getAllProjects);
-projectsRouter.get('/:id', getProjectById);
+projectsRouter.get('/', publicReadLimiter, getAllProjects);
+projectsRouter.get('/:id', publicReadLimiter, getProjectById);
 
 /* ***************** PROTECTED ROUTES ********************** */
 projectsRouter.post('/', adminWriteLimiter, authMiddleware, createNewProject);
