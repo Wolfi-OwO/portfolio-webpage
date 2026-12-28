@@ -45,8 +45,10 @@ export function usePageMeta(title, description) {
         document.title = title ? `${title} - ${SITE_NAME}` : SITE_NAME;
 
         const canonical = document.querySelector('link[rel="canonical"]');
-        // The status bundle has no canonical tag: it is noindex and must not point at www.
-        if (canonical) {
+        // The status host is its own site: its canonical must not point at www, and it has no German URLs.
+        if (window.location.hostname.startsWith('status.')) {
+            canonical?.setAttribute('href', window.location.origin + window.location.pathname);
+        } else if (canonical) {
             canonical.setAttribute('href', canonicalUrl(window.location.pathname));
             setAlternates(window.location.pathname);
         }
