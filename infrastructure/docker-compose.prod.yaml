@@ -85,6 +85,9 @@ x-web: &web-base
   # confirm /readyz, so budget one slot's worth at rest plus a brief
   # doubling during that window (see the VPS capacity notes in
   # docs/MIGRATION_CONTABO.md).
+  # The app runs as `node` on :8080 and needs no privilege at all.
+  cap_drop: [ALL]
+  security_opt: ['no-new-privileges:true']
   mem_limit: 768m
   memswap_limit: 768m
   cpus: 2.0

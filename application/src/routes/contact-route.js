@@ -9,6 +9,7 @@ import {
     deleteContactMessageById,
 } from '../handlers/contact-handlers.js';
 import { authMiddleware } from '../middlewares/authMiddleware.js';
+import { adminWriteLimiter } from '../middlewares/attachment-limits.js';
 
 /**
  * Builds the router. `create` is injectable so the rate-limit test can mount it with a stub
@@ -31,8 +32,8 @@ function createContactRouter({ create = createContactMessage } = {}) {
     router.post('/', contactLimiter, create);
 
     /* ***************** PROTECTED ROUTES ********************** */
-    router.get('/', authMiddleware, getAllContactMessages);
-    router.delete('/:id', authMiddleware, deleteContactMessageById);
+    router.get('/', adminWriteLimiter, authMiddleware, getAllContactMessages);
+    router.delete('/:id', adminWriteLimiter, authMiddleware, deleteContactMessageById);
 
     return router;
 }

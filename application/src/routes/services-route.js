@@ -12,6 +12,7 @@ import {
 
 import { authMiddleware } from '../middlewares/authMiddleware.js';
 import { optionalAuth } from '../middlewares/optionalAuth.js';
+import { adminWriteLimiter } from '../middlewares/attachment-limits.js';
 
 /* ***************** CONFIG and CONSTS ********************* */
 const servicesRouter = express.Router();
@@ -21,8 +22,8 @@ servicesRouter.get('/', optionalAuth, getAllServices);
 servicesRouter.get('/:id', optionalAuth, getServiceById);
 
 /* ***************** PROTECTED ROUTES ********************** */
-servicesRouter.post('/', authMiddleware, createNewService);
-servicesRouter.put('/:id', authMiddleware, updateServiceById);
-servicesRouter.delete('/:id', authMiddleware, deleteServiceById);
+servicesRouter.post('/', adminWriteLimiter, authMiddleware, createNewService);
+servicesRouter.put('/:id', adminWriteLimiter, authMiddleware, updateServiceById);
+servicesRouter.delete('/:id', adminWriteLimiter, authMiddleware, deleteServiceById);
 
 export { servicesRouter };

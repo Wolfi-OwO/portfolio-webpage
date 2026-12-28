@@ -76,7 +76,7 @@ async function registrationOptions(req, res, next) {
                 id: p.credentialId,
                 transports: p.transports,
             })),
-            authenticatorSelection: { residentKey: 'preferred', userVerification: 'preferred' },
+            authenticatorSelection: { residentKey: 'preferred', userVerification: 'required' },
         });
         const ceremonyId = await saveChallenge(options.challenge, 'register');
         return res.json({ ceremonyId, options });
@@ -97,7 +97,7 @@ async function finishRegistration(req, res, next) {
             expectedChallenge: challenge,
             expectedOrigin: allowedOrigins(),
             expectedRPID: rpId(),
-            requireUserVerification: false,
+            requireUserVerification: true,
         }).catch(() => null);
         if (!result?.verified) return next(new BadRequest('The passkey could not be verified.'));
         const { credential, credentialBackedUp } = result.registrationInfo;
@@ -145,7 +145,7 @@ async function loginOptions(_req, res, next) {
     try {
         const options = await generateAuthenticationOptions({
             rpID: rpId(),
-            userVerification: 'preferred',
+            userVerification: 'required',
         });
         const ceremonyId = await saveChallenge(options.challenge, 'login');
         return res.json({ ceremonyId, options });
@@ -173,7 +173,7 @@ async function finishLogin(req, res, next) {
                 counter: stored.counter,
                 transports: stored.transports,
             },
-            requireUserVerification: false,
+            requireUserVerification: true,
         }).catch(() => null);
         if (!result?.verified) return refuse();
         stored.counter = result.authenticationInfo.newCounter;

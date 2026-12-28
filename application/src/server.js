@@ -105,7 +105,9 @@ app.set('trust proxy', 1);
 // intact so deep links survive. `status.` is a separate entry point — untouched.
 app.use((req, res, next) => {
     if (req.hostname.toLowerCase() === 'woofi-developments.at') {
-        return res.redirect(301, `https://www.woofi-developments.at${req.originalUrl}`);
+        // An absolute-form request target must not be glued onto the host name.
+        const target = req.originalUrl.startsWith('/') ? req.originalUrl : '/';
+        return res.redirect(301, `https://www.woofi-developments.at${target}`);
     }
     next();
 });
