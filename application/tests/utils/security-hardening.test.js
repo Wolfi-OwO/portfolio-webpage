@@ -89,3 +89,12 @@ describe('passkeys', function () {
         assert.doesNotMatch(source, /requireUserVerification: false/);
     });
 });
+
+describe('public read routes', function () {
+    it('are rate limited', async function () {
+        for (const path of ['projects', 'services', 'technologies', 'availability']) {
+            const res = await request(httpServer).get(`/api/${path}/`);
+            assert.ok(res.headers['ratelimit-limit'], `${path} has no rate limit`);
+        }
+    });
+});

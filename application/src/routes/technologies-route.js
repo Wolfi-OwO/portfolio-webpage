@@ -10,14 +10,14 @@ import {
     deleteTechnologyById,
 } from '../handlers/technologies-handlers.js';
 import { authMiddleware } from '../middlewares/authMiddleware.js';
-import { adminWriteLimiter } from '../middlewares/attachment-limits.js';
+import { adminWriteLimiter, publicReadLimiter } from '../middlewares/attachment-limits.js';
 
 /* ***************** CONFIG and CONSTS ********************* */
 const technologiesRouter = express.Router();
 
 /* ***************** PUBLIC ROUTES ************************* */
-technologiesRouter.get('/', getAllTechnologies);
-technologiesRouter.get('/:id', getTechnologyById);
+technologiesRouter.get('/', publicReadLimiter, getAllTechnologies);
+technologiesRouter.get('/:id', publicReadLimiter, getTechnologyById);
 
 /* ***************** PROTECTED ROUTES ********************** */
 technologiesRouter.post('/', adminWriteLimiter, authMiddleware, createTechnology);

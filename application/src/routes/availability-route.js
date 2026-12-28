@@ -12,7 +12,11 @@ import {
 
 import { createAttachment } from '../handlers/attachment-handlers.js';
 import { ALLOWED_TYPES, MAX_ATTACHMENT_BYTES } from '../utils/attachment-rules.js';
-import { adminWriteLimiter, attachmentWriteLimiter } from '../middlewares/attachment-limits.js';
+import {
+    adminWriteLimiter,
+    attachmentWriteLimiter,
+    publicReadLimiter,
+} from '../middlewares/attachment-limits.js';
 import { authMiddleware } from '../middlewares/authMiddleware.js';
 import { optionalAuth } from '../middlewares/optionalAuth.js';
 
@@ -20,8 +24,8 @@ import { optionalAuth } from '../middlewares/optionalAuth.js';
 const availabilityRouter = express.Router();
 
 /* ***************** PUBLIC ROUTES ************************* */
-availabilityRouter.get('/', optionalAuth, getAllAvailability);
-availabilityRouter.get('/:id', optionalAuth, getAvailabilityById);
+availabilityRouter.get('/', publicReadLimiter, optionalAuth, getAllAvailability);
+availabilityRouter.get('/:id', publicReadLimiter, optionalAuth, getAvailabilityById);
 
 /* ***************** PROTECTED ROUTES ********************** */
 availabilityRouter.post('/', adminWriteLimiter, authMiddleware, createNewAvailability);

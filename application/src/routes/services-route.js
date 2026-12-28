@@ -12,14 +12,14 @@ import {
 
 import { authMiddleware } from '../middlewares/authMiddleware.js';
 import { optionalAuth } from '../middlewares/optionalAuth.js';
-import { adminWriteLimiter } from '../middlewares/attachment-limits.js';
+import { adminWriteLimiter, publicReadLimiter } from '../middlewares/attachment-limits.js';
 
 /* ***************** CONFIG and CONSTS ********************* */
 const servicesRouter = express.Router();
 
 /* ***************** PUBLIC ROUTES ************************* */
-servicesRouter.get('/', optionalAuth, getAllServices);
-servicesRouter.get('/:id', optionalAuth, getServiceById);
+servicesRouter.get('/', publicReadLimiter, optionalAuth, getAllServices);
+servicesRouter.get('/:id', publicReadLimiter, optionalAuth, getServiceById);
 
 /* ***************** PROTECTED ROUTES ********************** */
 servicesRouter.post('/', adminWriteLimiter, authMiddleware, createNewService);

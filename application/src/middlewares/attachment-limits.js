@@ -29,3 +29,12 @@ export const adminWriteLimiter = rateLimit({
     legacyHeaders: false,
     message: message('Too many changes. Please try again in a minute.'),
 });
+
+// Public reads hit the database on every call. Far above what one visitor's pages ask for.
+export const publicReadLimiter = rateLimit({
+    windowMs: 60 * 1000,
+    limit: 600,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: message('Too many requests. Please try again in a minute.'),
+});
