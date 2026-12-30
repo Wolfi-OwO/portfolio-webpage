@@ -109,7 +109,7 @@ export default function PrivacyPolicyPage() {
                     <FormattedMessage
                         id="privacy.storage.text"
                         defaultMessage={
-                            "This site sets no cookies. It does use your browser's local storage for two small settings, so the site behaves the way you left it:\n\n• theme — whether you prefer the light or the dark appearance\n• locale — the language you picked\n\nSession storage additionally remembers that you have already seen the boot animation, so it does not replay on every visit within a tab. All three values stay on your device, are never sent to my server, and you can clear them at any time in your browser settings. Nothing here identifies you."
+                            "This site sets no cookies. It does use your browser's local storage for two small settings, so the site behaves the way you left it:\n\n• theme — whether you prefer the light or the dark appearance\n• locale — the language you picked\n\nSession storage additionally remembers that you have already seen the boot animation, so it does not replay on every visit within a tab. All three values stay on your device, are never sent to my server, and you can clear them at any time in your browser settings. Nothing here identifies you.\n\nSo that pages still open without a connection, your browser also keeps a copy of public pages and their files. It stays on your device, and you can remove it by clearing the data for this site."
                         }
                     />
                 </Section>

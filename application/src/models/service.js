@@ -12,12 +12,15 @@ const serviceSchema = new mongoose.Schema(
     {
         title: {
             type: String,
+            trim: true,
+            maxlength: 200,
             required: true,
             index: true,
         },
         // Short pitch, one or two sentences.
         description: {
             type: String,
+            trim: true,
             required: true,
         },
         // Groups the cards on the services page.

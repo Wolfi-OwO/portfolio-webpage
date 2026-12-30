@@ -21,3 +21,10 @@ fetch('/api/info')
             </StrictMode>,
         );
     });
+
+// Production only: in development a cached shell would hide every change.
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+    window.addEventListener('load', () =>
+        navigator.serviceWorker.register('/sw.js').catch(() => {}),
+    );
+}

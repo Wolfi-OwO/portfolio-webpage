@@ -6,9 +6,9 @@ import { AttachmentModel } from '../models/attachment.js';
 import { logger } from './logger.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const THESIS = path.join(
+// Two levels up, to application/: a third lands in the repository root (/app in the image), where no build exists.
+export const THESIS = path.join(
     here,
-    '..',
     '..',
     '..',
     'client',

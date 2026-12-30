@@ -167,8 +167,11 @@ export default function CareerAdminPage() {
                     <FormattedMessage id="career.new" defaultMessage="New entry" />
                 </button>
             )}
-            {error && (
-                <p className="mb-3 rounded-lg border border-[var(--down)] px-4 py-2 text-sm text-[var(--down)]">
+            {error && !form && (
+                <p
+                    role="alert"
+                    className="mb-3 rounded-lg border border-[var(--down)] px-4 py-2 text-sm text-[var(--down)]"
+                >
                     {error}
                 </p>
             )}
@@ -177,6 +180,7 @@ export default function CareerAdminPage() {
                     form={form}
                     setForm={setForm}
                     saving={saving}
+                    error={error}
                     technologies={technologies}
                     onSubmit={handleSubmit}
                     onCancel={() => {

@@ -12,6 +12,7 @@ import { usePageMeta } from '../../hooks/usePageMeta.js';
 import { FIELD } from '../../components/field-classes.js';
 import { translationToPayload } from '../../utils/translation-form.js';
 import { FormField } from '../../components/form-field.jsx';
+import { useRevealForm } from '../../hooks/useRevealForm.js';
 
 export default function ProjectsPage() {
     const intl = useIntl();
@@ -59,12 +60,12 @@ export default function ProjectsPage() {
             translationDescription,
         } = state.form;
 
-        if (!title || !description || !repositoryUrl) {
+        if (!title || !description) {
             dispatch({
                 type: 'SUBMIT_ERROR',
                 payload: intl.formatMessage({
                     id: 'adminProjects.error.required',
-                    defaultMessage: 'Title, description and repository URL are required.',
+                    defaultMessage: 'Title and description are required.',
                 }),
             });
             return;
@@ -326,8 +327,10 @@ function ProjectForm({ state, dispatch, onSubmit }) {
     const setField = (field, value) =>
         dispatch({ type: 'SET_FORM_FIELD', payload: { field, value } });
 
+    const formRef = useRevealForm(state.editingProjectId);
+
     return (
-        <section className="max-w-10xl mx-auto px-6">
+        <section ref={formRef} className="max-w-10xl mx-auto scroll-mt-24 px-6">
             <div className="rounded-[2rem] border border-[var(--line)] bg-[var(--surface)] p-6 shadow-sm sm:p-8">
                 <div className="flex items-start justify-between gap-4">
                     <div>
@@ -395,7 +398,6 @@ function ProjectForm({ state, dispatch, onSubmit }) {
                                 id: 'adminProjects.field.repo',
                                 defaultMessage: 'Repository URL',
                             })}
-                            required
                         >
                             <input
                                 type="url"
@@ -403,7 +405,6 @@ function ProjectForm({ state, dispatch, onSubmit }) {
                                 onChange={(e) => setField('repositoryUrl', e.target.value)}
                                 className={inputClass}
                                 placeholder="https://github.com/user/repo"
-                                required
                             />
                         </FormField>
                     </div>

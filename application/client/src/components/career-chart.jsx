@@ -69,7 +69,6 @@ function Lane({ kind, items, x, px, locale, admin, onEdit, onDelete }) {
                 // display: contents keeps line and label siblings of the lane, so both can be absolutely placed yet hover as one station
                 <article
                     key={r._id}
-                    role="listitem"
                     className={r.published === false ? 'ch-item ch-draft' : 'ch-item'}
                 >
                     <i
@@ -115,7 +114,8 @@ function Lane({ kind, items, x, px, locale, admin, onEdit, onDelete }) {
 }
 
 export default function CareerChart({ entries, admin = false, onEdit, onDelete }) {
-    const { locale } = useIntl();
+    const intl = useIntl();
+    const { locale } = intl;
     const scroller = useRef(null);
     // The chart opens with today about three quarters across, so the empty year ahead peeks in without hiding the newest stations.
     useEffect(() => {
@@ -150,8 +150,18 @@ export default function CareerChart({ entries, admin = false, onEdit, onDelete }
     const laneProps = { locale, admin, onEdit, onDelete };
 
     return (
-        <div className="ch" role="list" aria-label="Career timeline">
-            <div className="ch-scroll" tabIndex={0} ref={scroller} data-now={x(now + 1)}>
+        <div className="ch">
+            <div
+                className="ch-scroll"
+                role="region"
+                aria-label={intl.formatMessage({
+                    id: 'career.chart',
+                    defaultMessage: 'Career timeline',
+                })}
+                tabIndex={0}
+                ref={scroller}
+                data-now={x(now + 1)}
+            >
                 <div className="ch-inner" style={{ width }}>
                     <div className="ch-years" aria-hidden="true">
                         {years.map((m) => (

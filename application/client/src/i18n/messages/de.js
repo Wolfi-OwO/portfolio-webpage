@@ -94,7 +94,7 @@ export default {
     'availability.badge.notAvailable': 'Nicht verfügbar',
     'availability.heading': 'Verfügbarkeit',
     'availability.intro':
-        'Ich bin offen für Arbeit, will aber beim Zeitplan ehrlich sein: Bis Ende September bin ich im Praktikum, ab Oktober leiste ich meine sechs Monate beim Bundesheer. Kleinere Freelance-Aufträge gehen nebenher, alles Größere startet realistisch im April 2027.',
+        'Ich bin offen für Arbeit, will aber beim Zeitplan ehrlich sein: Bis April 2027 leiste ich meine sechs Monate beim Bundesheer. Kleinere Freelance-Aufträge gehen nebenher. Alles Größere startet im April 2027.',
     'availability.servicesButton': 'Was ich baue und was es kostet',
     'availability.new': 'Neuer Eintrag',
     'availability.form.new': 'Neuer Eintrag',
@@ -119,6 +119,12 @@ export default {
     'career.meta.description':
         'Berufserfahrung und Ausbildung von Wolfi, freiberuflicher Full-Stack-Entwickler aus Villach, Österreich.',
     'career.error': 'Werdegang konnte gerade nicht geladen werden.',
+    'error.offline.heading': 'Die Seite konnte nicht geladen werden',
+    'error.offline.body': 'Prüfe deine Verbindung und lade die Seite neu.',
+    'error.reload': 'Neu laden',
+    'list.failed': 'Das konnte gerade nicht geladen werden. Lade die Seite neu.',
+    'career.chart': 'Werdegang als Zeitleiste',
+    'activity.calendar': 'Aktivitätskalender',
     'career.loading': 'lädt…',
     'career.empty': 'Noch nichts veröffentlicht.',
     'career.kind.work': 'Arbeit',
@@ -174,7 +180,6 @@ export default {
     'contact.replyTime': 'Antwortzeit',
     'contact.replyTimeValue': '1 bis 2 Tage',
     'contact.locationValue': 'Kärnten, Österreich',
-    'contact.availabilityValue': 'Offen für Arbeit',
     'contact.writeEmail': 'E-Mail schreiben',
     'contact.hintsTitle': 'Hilfreich in deiner ersten Nachricht',
     'contact.hintGoal': 'Was es können soll',
@@ -218,7 +223,7 @@ export default {
 
     'privacy.storage.title': 'Was in deinem Browser gespeichert wird',
     'privacy.storage.text':
-        'Diese Seite setzt keine Cookies. Sie nutzt aber den lokalen Speicher deines Browsers für zwei kleine Einstellungen, damit die Seite so bleibt, wie du sie verlassen hast:\n\n• theme, ob du die helle oder die dunkle Darstellung bevorzugst\n• locale, die Sprache, die du gewählt hast\n\nZusätzlich merkt sich der Session-Speicher, dass du die Boot-Animation bereits gesehen hast, damit sie nicht bei jedem Aufruf im selben Tab erneut läuft. Alle drei Werte bleiben auf deinem Gerät, werden nie an meinen Server geschickt, und du kannst sie jederzeit in den Einstellungen deines Browsers löschen. Nichts davon identifiziert dich.',
+        'Diese Seite setzt keine Cookies. Sie nutzt aber den lokalen Speicher deines Browsers für zwei kleine Einstellungen, damit die Seite so bleibt, wie du sie verlassen hast:\n\n• theme, ob du die helle oder die dunkle Darstellung bevorzugst\n• locale, die Sprache, die du gewählt hast\n\nZusätzlich merkt sich der Session-Speicher, dass du die Boot-Animation bereits gesehen hast, damit sie nicht bei jedem Aufruf im selben Tab erneut läuft. Alle drei Werte bleiben auf deinem Gerät, werden nie an meinen Server geschickt, und du kannst sie jederzeit in den Einstellungen deines Browsers löschen. Nichts davon identifiziert dich.\n\nDamit Seiten auch ohne Verbindung öffnen, behält dein Browser außerdem eine Kopie der öffentlichen Seiten und ihrer Dateien. Sie bleibt auf deinem Gerät, und du kannst sie entfernen, indem du die Daten dieser Website löschst.',
 
     'privacy.contact.title': 'Kontakt mit mir',
     'privacy.contact.text':
@@ -318,6 +323,10 @@ export default {
     'services.page.ask': 'Dazu anfragen',
     'services.page.guides':
         'Eine Website geplant? Zwei kurze Ratgeber erklären, <link>was die Homepage eines Kleinbetriebs braucht und wie ein Projekt abläuft</link>.',
+    'services.page.costs':
+        'Hosting und Domain sind nicht im Preis enthalten. Du bezahlst sie direkt beim Anbieter.',
+    'services.page.service':
+        'Bis April 2027 leiste ich meinen Wehrdienst. Du erreichst mich weiterhin per E-Mail, und Probleme behebe ich abends und am Wochenende.',
     'services.page.note':
         'Schreib mir ein paar Zeilen dazu, was das Ganze können soll, und ich antworte, was dafür nötig ist. Kleine Aufträge passen jetzt hinein, größere Projekte beginnen im April 2027. <link>Kontakt aufnehmen</link>.',
 
@@ -395,7 +404,7 @@ export default {
     'adminProjects.editLabel': '{title} bearbeiten',
     'adminProjects.error.delete': 'Das Projekt konnte nicht gelöscht werden.',
     'adminProjects.error.network': 'Der Server ist nicht erreichbar.',
-    'adminProjects.error.required': 'Titel, Beschreibung und Repository-URL sind erforderlich.',
+    'adminProjects.error.required': 'Titel und Beschreibung sind erforderlich.',
     'adminProjects.error.submit': 'Speichern fehlgeschlagen.',
     'adminProjects.field.demo': 'Live-Demo-URL',
     'adminProjects.field.description': 'Beschreibung',

@@ -440,6 +440,12 @@ export default function ActivityHeatmap() {
                     ref={scrollerRef}
                     onScroll={handleScroll}
                     className="app-scroll app-scroll-x overflow-x-auto pb-2"
+                    role="region"
+                    aria-label={intl.formatMessage({
+                        id: 'activity.calendar',
+                        defaultMessage: 'Activity calendar',
+                    })}
+                    tabIndex={0}
                 >
                     <div className="relative" style={{ width }}>
                         {/* Year band: |—— 2025 ——|—— 2026 ——| */}

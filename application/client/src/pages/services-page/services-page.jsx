@@ -19,6 +19,7 @@ import { isAdmin } from '../../utils/auth.js';
 import { Icon } from '../../components/design-bits.jsx';
 import { SEGMENTS, SEGMENT_COPY } from '../../../../src/seo/segments.js';
 import ServicesAdminPage from './services-admin-page.jsx';
+import { LoadFailed } from '../../components/load-failed.jsx';
 
 const ICON = {
     web: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',
@@ -48,7 +49,7 @@ function ServicesView() {
     usePublicPageMeta('/services');
     const euro = (n) =>
         intl.formatNumber(n, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
-    const [services] = useApiList('/api/services');
+    const [services, , , failed] = useApiList('/api/services');
     const shown = localizeAll(services, intl.locale)
         .filter((s) => s.published !== false)
         .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
@@ -77,6 +78,7 @@ function ServicesView() {
                         </span>
                     </div>
                 </header>
+                {failed && <LoadFailed />}
                 <div className="svc-grid">
                     {shown.map((s) => (
                         <article className="card svc2" key={s._id}>
@@ -164,6 +166,18 @@ function ServicesView() {
                                     id="services.page.guides"
                                     defaultMessage="Planning a website? Two short guides cover <link>what a small business homepage needs and how a project runs</link>."
                                     values={{ link: (chunks) => <Link to="/blog">{chunks}</Link> }}
+                                />
+                            </p>
+                            <p>
+                                <FormattedMessage
+                                    id="services.page.costs"
+                                    defaultMessage="Hosting and the domain are not included in the price. You pay the provider for them directly."
+                                />
+                            </p>
+                            <p>
+                                <FormattedMessage
+                                    id="services.page.service"
+                                    defaultMessage="I am doing my military service until April 2027. You can still reach me by email, and I fix problems in the evenings and at weekends."
                                 />
                             </p>
                             <p>
