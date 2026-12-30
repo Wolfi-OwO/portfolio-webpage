@@ -19,6 +19,7 @@ import { isAdmin } from '../../utils/auth.js';
 import { Icon } from '../../components/design-bits.jsx';
 import { SEGMENTS, SEGMENT_COPY } from '../../../../src/seo/segments.js';
 import ServicesAdminPage from './services-admin-page.jsx';
+import { LoadFailed } from '../../components/load-failed.jsx';
 
 const ICON = {
     web: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',
@@ -48,7 +49,7 @@ function ServicesView() {
     usePublicPageMeta('/services');
     const euro = (n) =>
         intl.formatNumber(n, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
-    const [services] = useApiList('/api/services');
+    const [services, , , failed] = useApiList('/api/services');
     const shown = localizeAll(services, intl.locale)
         .filter((s) => s.published !== false)
         .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
@@ -77,6 +78,7 @@ function ServicesView() {
                         </span>
                     </div>
                 </header>
+                {failed && <LoadFailed />}
                 <div className="svc-grid">
                     {shown.map((s) => (
                         <article className="card svc2" key={s._id}>

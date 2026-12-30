@@ -6,6 +6,7 @@ import { isAdmin } from '../../utils/auth.js';
 import CareerChart from '../../components/career-chart.jsx';
 import { AttachmentList } from '../../components/attachments.jsx';
 import CareerAdminPage from './career-admin-page.jsx';
+import { LoadFailed } from '../../components/load-failed.jsx';
 
 export default function CareerPage() {
     return isAdmin() ? <CareerAdminPage /> : <CareerView />;
@@ -53,7 +54,7 @@ function CareerView() {
     const { locale } = intl;
     usePublicPageMeta('/career');
     const loc = locale.startsWith('de') ? 'de-AT' : 'en-GB';
-    const [entries] = useApiList('/api/availability?track=career');
+    const [entries, , , failed] = useApiList('/api/availability?track=career');
     const published = localizeAll(entries, locale).filter((e) => e.published);
     const newest = (a, b) => new Date(b.startDate) - new Date(a.startDate);
     const work = published.filter((e) => e.kind !== 'education').sort(newest);
@@ -114,6 +115,7 @@ function CareerView() {
                     </div>
                 )}
                 <CareerChart entries={published} />
+                {failed && <LoadFailed />}
                 <div className="cp-cols">
                     <Column
                         title={intl.formatMessage({

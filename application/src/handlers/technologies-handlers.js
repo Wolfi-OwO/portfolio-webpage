@@ -63,7 +63,7 @@ async function createTechnology(req, res, next) {
     try {
         const { tech, color } = req.body || {};
 
-        if (!tech || !color) {
+        if (typeof tech !== 'string' || typeof color !== 'string' || !tech.trim() || !color) {
             return next(new BadRequest('tech and color are required.'));
         }
 

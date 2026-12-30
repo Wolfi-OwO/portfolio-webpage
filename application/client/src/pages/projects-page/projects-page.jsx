@@ -9,6 +9,7 @@ import { INDEX_COPY } from '../../../../src/seo/case-studies.js';
 import { ProjectCard } from '../../components/design-bits.jsx';
 import { hasShot, rowSpans } from '../../components/project-layout.js';
 import ProjectsAdminPage from './projects-admin-page.jsx';
+import { LoadFailed } from '../../components/load-failed.jsx';
 
 const FILTERS = ['All', 'React', 'TypeScript', 'Express', 'Python', 'Docker'];
 
@@ -20,7 +21,7 @@ export default function ProjectsPage() {
 function ProjectsView() {
     const intl = useIntl();
     usePublicPageMeta('/projects');
-    const [rawProjects] = useApiList('/api/projects');
+    const [rawProjects, , loaded, failed] = useApiList('/api/projects');
     const projects = localizeAll(rawProjects, intl.locale);
     const [technologies] = useApiList('/api/technologies');
     const [filter, setFilter] = useState('All');
@@ -47,13 +48,15 @@ function ProjectsView() {
                             values={{ em: (chunks) => <em>{chunks}</em> }}
                         />
                     </h1>
-                    <p className="lead">
-                        <FormattedMessage
-                            id="projects.lead"
-                            defaultMessage="{count} projects, from teaching tools to infrastructure. Filter by stack."
-                            values={{ count: projects.length }}
-                        />
-                    </p>
+                    {loaded && !failed && (
+                        <p className="lead">
+                            <FormattedMessage
+                                id="projects.lead"
+                                defaultMessage="{count} projects, from teaching tools to infrastructure. Filter by stack."
+                                values={{ count: projects.length }}
+                            />
+                        </p>
+                    )}
                     <p className="lead">
                         <Link to="/case-studies" className="underline underline-offset-4">
                             {INDEX_COPY[intl.locale].h1} →
@@ -85,7 +88,8 @@ function ProjectsView() {
                         <ProjectCard key={p._id} p={p} tech={tech} span={spansP[i]} level={2} />
                     ))}
                 </div>
-                {shown.length === 0 && (
+                {failed && <LoadFailed />}
+                {loaded && !failed && shown.length === 0 && (
                     <p className="muted">
                         <FormattedMessage
                             id="projects.empty"

@@ -34,7 +34,11 @@ const facts = [
     {
         label: 'contact.availability',
         defaultMessage: 'Availability',
-        value: { id: 'contact.availabilityValue', defaultMessage: 'Open to work' },
+        // Said the same way on /services: a plain "open to work" sat next to a timeline showing military service.
+        value: {
+            id: 'services.page.availability',
+            defaultMessage: 'Small jobs now · larger projects from April 2027',
+        },
     },
 ];
 

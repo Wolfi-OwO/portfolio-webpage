@@ -28,7 +28,18 @@ const COPY = {
                 'An unexpected error occurred while loading this page. Reloading may help, or go back home.',
         },
     },
+    offline: {
+        heading: { id: 'error.offline.heading', defaultMessage: 'Could not load this page' },
+        body: {
+            id: 'error.offline.body',
+            defaultMessage: 'Check your connection, then reload the page.',
+        },
+    },
 };
+
+// Every page is its own chunk: offline, or after a release replaced the files, loading one fails with these messages.
+const CHUNK_FAILED =
+    /dynamically imported module|importing a module script failed|unable to preload/i;
 
 // This page renders outside the layout that sets the html "dark" class, so the figure's "auto" cannot tell. The page
 // background it sits on is the truth: read its luminance.
@@ -39,7 +50,7 @@ function pageIsDark() {
     return 0.299 * r + 0.587 * g + 0.114 * b < 128;
 }
 
-function ErrorLayout({ heading, body, status, is404 }) {
+function ErrorLayout({ heading, body, status, is404, reload }) {
     usePageMeta(heading);
     const { pathname } = useLocation();
 
@@ -68,6 +79,15 @@ function ErrorLayout({ heading, body, status, is404 }) {
                         <span className="ml-3 text-[var(--down)]">{status}</span>
                     </p>
                     <div className="mt-8">
+                        {reload ? (
+                            <button
+                                type="button"
+                                onClick={() => window.location.reload()}
+                                className="mr-3 cursor-pointer rounded-md border border-[var(--line)] px-4 py-2.5 text-sm font-semibold transition hover:border-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                            >
+                                <FormattedMessage id="error.reload" defaultMessage="Reload" />
+                            </button>
+                        ) : null}
                         <NavLink
                             to={'/'}
                             className="inline-block rounded-md bg-[var(--text)] px-4 py-2.5 text-sm font-semibold text-[var(--bg)] transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]"
@@ -101,14 +121,16 @@ export default function ErrorPage() {
     // as an ErrorResponse: without the second test a mistyped address showed the "failed to render" page.
     const is404 =
         (isRouteErrorResponse(error) || error instanceof Response) && error.status === 404;
-    const copy = is404 ? COPY[404] : COPY[500];
+    const offline = CHUNK_FAILED.test(error?.message || '');
+    const copy = is404 ? COPY[404] : offline ? COPY.offline : COPY[500];
     const intl = useIntl();
 
     return (
         <ErrorLayout
             heading={intl.formatMessage(copy.heading)}
             body={intl.formatMessage(copy.body)}
-            status={is404 ? '404 Not Found' : '500 Internal Server Error'}
+            status={is404 ? '404 Not Found' : offline ? '' : '500 Internal Server Error'}
+            reload={offline}
             is404={is404}
         />
     );
