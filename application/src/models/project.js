@@ -7,6 +7,7 @@ const projectSchema = new mongoose.Schema(
         title: {
             type: String,
             trim: true,
+            maxlength: 200,
             required: true,
             index: true,
         },
@@ -15,9 +16,9 @@ const projectSchema = new mongoose.Schema(
             trim: true,
             required: true,
         },
+        // Optional: a private repository is a dead link for every visitor, so a project may have none.
         repositoryUrl: {
             type: String,
-            required: true,
             match: WEB_ADDRESS,
         },
         // Both become the href of a button on the public page, so only web addresses: a `data:` or `javascript:` one

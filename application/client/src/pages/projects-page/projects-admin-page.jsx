@@ -60,12 +60,12 @@ export default function ProjectsPage() {
             translationDescription,
         } = state.form;
 
-        if (!title || !description || !repositoryUrl) {
+        if (!title || !description) {
             dispatch({
                 type: 'SUBMIT_ERROR',
                 payload: intl.formatMessage({
                     id: 'adminProjects.error.required',
-                    defaultMessage: 'Title, description and repository URL are required.',
+                    defaultMessage: 'Title and description are required.',
                 }),
             });
             return;
@@ -398,7 +398,6 @@ function ProjectForm({ state, dispatch, onSubmit }) {
                                 id: 'adminProjects.field.repo',
                                 defaultMessage: 'Repository URL',
                             })}
-                            required
                         >
                             <input
                                 type="url"
@@ -406,7 +405,6 @@ function ProjectForm({ state, dispatch, onSubmit }) {
                                 onChange={(e) => setField('repositoryUrl', e.target.value)}
                                 className={inputClass}
                                 placeholder="https://github.com/user/repo"
-                                required
                             />
                         </FormField>
                     </div>

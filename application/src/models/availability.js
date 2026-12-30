@@ -14,6 +14,7 @@ const availabilitySchema = new mongoose.Schema(
         title: {
             type: String,
             trim: true,
+            maxlength: 200,
             required: true,
         },
         description: {

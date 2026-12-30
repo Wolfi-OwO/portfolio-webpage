@@ -41,6 +41,15 @@ describe('POST /api/projects', function () {
         }
     });
 
+    it('accepts a project without a repository link', async function () {
+        const { repositoryUrl: _private, ...project } = exampleProject;
+        await request(httpServer)
+            .post('/api/projects')
+            .set('Authorization', `Bearer ${adminToken}`)
+            .send(project)
+            .expect(201);
+    });
+
     it('requires an admin token', async function () {
         await request(httpServer).post('/api/projects').send(exampleProject).expect(401);
     });

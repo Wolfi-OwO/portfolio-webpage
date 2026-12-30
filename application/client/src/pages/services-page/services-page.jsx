@@ -170,6 +170,18 @@ function ServicesView() {
                             </p>
                             <p>
                                 <FormattedMessage
+                                    id="services.page.costs"
+                                    defaultMessage="Hosting and the domain are not included in the price. You pay the provider for them directly."
+                                />
+                            </p>
+                            <p>
+                                <FormattedMessage
+                                    id="services.page.service"
+                                    defaultMessage="I am doing my military service until April 2027. You can still reach me by email, and I fix problems in the evenings and at weekends."
+                                />
+                            </p>
+                            <p>
+                                <FormattedMessage
                                     id="services.page.note"
                                     defaultMessage="Write to me with a few lines about what the thing should do and I reply with what it would take. Small jobs fit in now, bigger projects start in April 2027. <link>Get in touch</link>."
                                     values={{

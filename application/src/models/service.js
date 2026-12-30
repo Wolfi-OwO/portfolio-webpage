@@ -13,6 +13,7 @@ const serviceSchema = new mongoose.Schema(
         title: {
             type: String,
             trim: true,
+            maxlength: 200,
             required: true,
             index: true,
         },
