@@ -31,6 +31,16 @@ describe('POST /api/projects', function () {
             .expect(400);
     });
 
+    it('answers 400 for a link that is not a web address', async function () {
+        for (const repositoryUrl of ['javascript:alert(1)', 'data:text/html,hi']) {
+            await request(httpServer)
+                .post('/api/projects')
+                .set('Authorization', `Bearer ${adminToken}`)
+                .send({ ...exampleProject, repositoryUrl })
+                .expect(400);
+        }
+    });
+
     it('requires an admin token', async function () {
         await request(httpServer).post('/api/projects').send(exampleProject).expect(401);
     });

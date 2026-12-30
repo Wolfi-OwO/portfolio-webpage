@@ -13,6 +13,7 @@ import { usePageMeta } from '../../hooks/usePageMeta.js';
 import { IDENTITY } from '../../utils/identity.js';
 import { translationToForm, translationToPayload } from '../../utils/translation-form.js';
 import { FormField } from '../../components/form-field.jsx';
+import { useRevealForm } from '../../hooks/useRevealForm.js';
 
 // A service is written in German; the English version is edited alongside it.
 const TRANSLATION_FIELDS = [
@@ -262,8 +263,11 @@ export default function ServicesPage() {
                 </p>
             ) : null}
 
-            {error && (
-                <p className="mt-6 rounded-lg border border-[var(--down)] bg-[var(--surface)] px-4 py-3 text-sm text-[var(--down)]">
+            {error && !form && (
+                <p
+                    role="alert"
+                    className="mt-6 rounded-lg border border-[var(--down)] bg-[var(--surface)] px-4 py-3 text-sm text-[var(--down)]"
+                >
                     {error}
                 </p>
             )}
@@ -273,6 +277,7 @@ export default function ServicesPage() {
                     form={form}
                     setForm={setForm}
                     saving={saving}
+                    error={error}
                     onSubmit={handleSubmit}
                     onCancel={() => {
                         setForm(null);
@@ -389,7 +394,8 @@ function ServiceCard({ service: record, admin, onEdit, onDelete }) {
     );
 }
 
-function ServiceForm({ form, setForm, saving, onSubmit, onCancel }) {
+function ServiceForm({ form, setForm, saving, onSubmit, onCancel, error }) {
+    const formRef = useRevealForm(form._id);
     const intl = useIntl();
     const set = (key, value) => setForm((current) => ({ ...current, [key]: value }));
     const setTranslation = (key, value) =>
@@ -400,8 +406,9 @@ function ServiceForm({ form, setForm, saving, onSubmit, onCancel }) {
 
     return (
         <form
+            ref={formRef}
             onSubmit={onSubmit}
-            className="mt-8 space-y-5 rounded-xl border border-[var(--line)] bg-[var(--surface)] p-6"
+            className="mt-8 scroll-mt-24 space-y-5 rounded-xl border border-[var(--line)] bg-[var(--surface)] p-6"
         >
             <div className="flex items-center justify-between">
                 <h2 className="text-lg font-bold text-[var(--text)]">
@@ -622,6 +629,12 @@ function ServiceForm({ form, setForm, saving, onSubmit, onCancel }) {
                 />
                 <FormattedMessage id="adminServices.published" defaultMessage="Published" />
             </label>
+
+            {error && (
+                <p role="alert" className="text-sm text-[var(--down)]">
+                    {error}
+                </p>
+            )}
 
             <div className="flex gap-3 border-t border-[var(--line)] pt-5">
                 <button

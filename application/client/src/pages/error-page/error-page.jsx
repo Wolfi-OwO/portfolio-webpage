@@ -44,7 +44,11 @@ function ErrorLayout({ heading, body, status, is404 }) {
     const { pathname } = useLocation();
 
     return (
-        <main className="flex min-h-screen w-full items-center bg-[var(--bg)] px-6 py-16 text-[var(--text)] sm:px-10">
+        <main
+            id="main"
+            tabIndex={-1}
+            className="flex min-h-screen w-full items-center bg-[var(--bg)] px-6 py-16 text-[var(--text)] sm:px-10"
+        >
             <div className="mx-auto grid w-full max-w-5xl items-center gap-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-20">
                 <div className="order-2 text-left lg:order-1">
                     {/* --down is the token the rest of the app reserves for a real down/error state (see
@@ -93,7 +97,10 @@ function ErrorLayout({ heading, body, status, is404 }) {
 
 export default function ErrorPage() {
     const error = useRouteError();
-    const is404 = isRouteErrorResponse(error) && error.status === 404;
+    // The detail pages (blog, case study, segment) throw a bare Response while rendering, which React Router does not wrap
+    // as an ErrorResponse: without the second test a mistyped address showed the "failed to render" page.
+    const is404 =
+        (isRouteErrorResponse(error) || error instanceof Response) && error.status === 404;
     const copy = is404 ? COPY[404] : COPY[500];
     const intl = useIntl();
 

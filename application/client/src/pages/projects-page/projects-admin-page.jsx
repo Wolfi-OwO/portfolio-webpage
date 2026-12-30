@@ -12,6 +12,7 @@ import { usePageMeta } from '../../hooks/usePageMeta.js';
 import { FIELD } from '../../components/field-classes.js';
 import { translationToPayload } from '../../utils/translation-form.js';
 import { FormField } from '../../components/form-field.jsx';
+import { useRevealForm } from '../../hooks/useRevealForm.js';
 
 export default function ProjectsPage() {
     const intl = useIntl();
@@ -326,8 +327,10 @@ function ProjectForm({ state, dispatch, onSubmit }) {
     const setField = (field, value) =>
         dispatch({ type: 'SET_FORM_FIELD', payload: { field, value } });
 
+    const formRef = useRevealForm(state.editingProjectId);
+
     return (
-        <section className="max-w-10xl mx-auto px-6">
+        <section ref={formRef} className="max-w-10xl mx-auto scroll-mt-24 px-6">
             <div className="rounded-[2rem] border border-[var(--line)] bg-[var(--surface)] p-6 shadow-sm sm:p-8">
                 <div className="flex items-start justify-between gap-4">
                     <div>

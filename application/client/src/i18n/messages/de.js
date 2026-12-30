@@ -119,6 +119,8 @@ export default {
     'career.meta.description':
         'Berufserfahrung und Ausbildung von Wolfi, freiberuflicher Full-Stack-Entwickler aus Villach, Österreich.',
     'career.error': 'Werdegang konnte gerade nicht geladen werden.',
+    'career.chart': 'Werdegang als Zeitleiste',
+    'activity.calendar': 'Aktivitätskalender',
     'career.loading': 'lädt…',
     'career.empty': 'Noch nichts veröffentlicht.',
     'career.kind.work': 'Arbeit',

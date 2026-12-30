@@ -1,5 +1,7 @@
 import mongoose from 'mongoose';
 
+const WEB_ADDRESS = /^(https?:\/\/\S+)?$/i;
+
 const projectSchema = new mongoose.Schema(
     {
         title: {
@@ -14,9 +16,13 @@ const projectSchema = new mongoose.Schema(
         repositoryUrl: {
             type: String,
             required: true,
+            match: WEB_ADDRESS,
         },
+        // Both become the href of a button on the public page, so only web addresses: a `data:` or `javascript:` one
+        // was stored as given.
         livedemo: {
             type: String,
+            match: WEB_ADDRESS,
         },
         technologies: [
             {

@@ -64,6 +64,7 @@ function ProjectsView() {
                             <button
                                 key={c}
                                 className={filter === c ? 'on' : ''}
+                                aria-pressed={filter === c}
                                 onClick={() => setFilter(c)}
                             >
                                 {c === 'All'

@@ -16,6 +16,7 @@ import { authHeaders, isAdmin } from '../utils/auth.js';
 import { badgeState } from '../utils/availability.js';
 import AvailabilityBadge from './availability-badge.jsx';
 import { FormField } from './form-field.jsx';
+import { useRevealForm } from '../hooks/useRevealForm.js';
 
 // The career track only ever shows as one of these two lanes — 'military',
 // 'available' and 'unavailable' are availability-only kinds on the same enum
@@ -250,6 +251,7 @@ export default function CareerTimeline({
                     form={form}
                     setForm={setForm}
                     saving={saving}
+                    error={error}
                     technologies={technologies}
                     onSubmit={handleSubmit}
                     onCancel={() => {
@@ -571,7 +573,16 @@ function CareerEntry({ entry, admin, onEdit, onDelete }) {
 const INPUT =
     'w-full rounded-md border border-[var(--line)] bg-[var(--bg)] px-3 py-2 text-sm text-[var(--text)] outline-none transition focus:border-[var(--accent)]';
 
-export function CareerEntryForm({ form, setForm, saving, technologies, onSubmit, onCancel }) {
+export function CareerEntryForm({
+    form,
+    setForm,
+    saving,
+    technologies,
+    onSubmit,
+    onCancel,
+    error,
+}) {
+    const formRef = useRevealForm(form._id);
     const set = (key, value) => setForm((current) => ({ ...current, [key]: value }));
     const setTranslation = (key, value) =>
         setForm((current) => ({
@@ -581,8 +592,9 @@ export function CareerEntryForm({ form, setForm, saving, technologies, onSubmit,
 
     return (
         <form
+            ref={formRef}
             onSubmit={onSubmit}
-            className="mt-6 space-y-5 rounded-xl border border-[var(--line)] bg-[var(--bg)] p-5"
+            className="mt-6 scroll-mt-24 space-y-5 rounded-xl border border-[var(--line)] bg-[var(--bg)] p-5"
         >
             <div className="flex items-center justify-between">
                 <h3 className="font-semibold text-[var(--text)]">
@@ -746,6 +758,12 @@ export function CareerEntryForm({ form, setForm, saving, technologies, onSubmit,
                     files={form.attachments}
                     onChange={(files) => set('attachments', files)}
                 />
+            )}
+
+            {error && (
+                <p role="alert" className="text-sm text-[var(--down)]">
+                    {error}
+                </p>
             )}
 
             <div className="flex gap-3 border-t border-[var(--line)] pt-4">

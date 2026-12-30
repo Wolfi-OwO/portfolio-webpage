@@ -157,6 +157,17 @@ main .whitespace-pre-line {
         font-size: 112.5%;
     }
 }
+/* A 4K or 8K panel driven at 1x (a TV, or a desktop without scaling): wide and tall, so ultrawides stay as above. */
+@media (min-width: 3800px) and (min-height: 2000px) {
+    html {
+        font-size: 137.5%;
+    }
+}
+@media (min-width: 7000px) and (min-height: 4000px) {
+    html {
+        font-size: 250%;
+    }
+}
 html .pw :is(.pill, .metachip, .ch-m) {
     font-size: 0.75rem;
 }
@@ -173,7 +184,8 @@ html .pw :is(.pill, .metachip, .ch-m) {
         align-items: center;
         justify-content: center;
     }
-    html .pw li > a:only-child {
+    /* The customer cards on /services are grids inside an li: this rule turned them into one squeezed row on touch. */
+    html .pw li > a:only-child:not(.svc-segments a) {
         display: inline-flex;
         align-items: center;
         min-height: 44px;
