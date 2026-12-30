@@ -534,14 +534,15 @@ nutrilens.woofi-developments.at {
     # from any of three OAuth providers' own CDNs (GitHub, Google, Microsoft
     # Graph — see apps/frontend/src/pages/profile.tsx's isFromHost checks),
     # not one fixed host.
-    # The API sends its own helmet headers; ">" replaces them rather than doubling them, as for metrion. The CSP below
-    # is the intersection of the two policies that used to be sent together, which is what browsers enforced.
+    # The API sends its own helmet headers; ">" replaces them rather than doubling them, as for metrion. The CSP is the
+    # exception: "?" only adds it to a response that has none (Caddy's own error pages). Replacing it meant a CSP
+    # change in the app never reached the browser and broke the meal photo preview.
     header {
         >Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
         >X-Content-Type-Options "nosniff"
         >X-Frame-Options "DENY"
         >Referrer-Policy "strict-origin-when-cross-origin"
-        >Content-Security-Policy "default-src 'self'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: avatars.githubusercontent.com *.googleusercontent.com; font-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
+        ?Content-Security-Policy "default-src 'self'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: avatars.githubusercontent.com *.googleusercontent.com; font-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
         >Permissions-Policy "camera=(), microphone=(), geolocation=()"
     }
 
