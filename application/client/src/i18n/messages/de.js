@@ -1,6 +1,14 @@
 // German message catalog. English lives as the `defaultMessage` on each
 // <FormattedMessage> / formatMessage() call, so it never needs duplicating here.
 export default {
+    'newYear.soon': 'Fast 2027, mein huneycone.',
+    'newYear.arrived': 'Frohes neues Jahr, mein huneycone!',
+    'newYear.days': 'Tage',
+    'newYear.hours': 'Stunden',
+    'newYear.minutes': 'Minuten',
+    'newYear.seconds': 'Sekunden',
+    'newYear.note':
+        'Als das letzte Jahr zu Ende ging, waren wir gerade einmal sechs Tage zusammen. Jetzt darf ich mit dir ins nächste starten, und es gibt nichts, was ich lieber täte. Danke, dass du mit mir lachst, Geduld mit mir hast und geblieben bist. Ich liebe dich.',
     'nav.main': 'Hauptnavigation',
     'nav.projects': 'Projekte',
     'nav.admin': 'Admin',

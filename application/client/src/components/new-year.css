@@ -1,0 +1,138 @@
+.ny {
+    --ny-heart: #c4123f;
+    position: relative;
+    overflow: hidden;
+    margin: 0 0 32px;
+    padding: clamp(24px, 5vw, 56px);
+    border-radius: 20px;
+    background: color-mix(in srgb, var(--ny-heart) 9%, var(--surface));
+    border: 1px solid color-mix(in srgb, var(--ny-heart) 28%, var(--line));
+    color: var(--text);
+    text-align: center;
+}
+html.dark .ny {
+    --ny-heart: #ff6b8b;
+}
+.ny h2 {
+    margin: 0;
+    font-family: 'Newsreader', Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(2.8rem, 1rem + 5.5vw, 4.75rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+.ny-heart {
+    display: inline-block;
+    width: 0.8em;
+    height: 0.8em;
+    vertical-align: -0.04em;
+    color: var(--ny-heart);
+    animation: ny-beat 2s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+.ny-clock {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px clamp(16px, 4vw, 40px);
+    margin-top: 24px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+}
+.ny-clock span {
+    display: grid;
+    font-size: 0.9rem;
+}
+.ny-clock b {
+    color: var(--text);
+    font-family: 'Newsreader', Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(2.2rem, 1rem + 5vw, 4rem);
+    line-height: 1.05;
+}
+.ny p {
+    max-width: 56ch;
+    margin: 24px auto 0;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+.ny .ny-sign {
+    margin-top: 12px;
+    font-weight: 700;
+}
+.ny-rise {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+.ny-rise svg {
+    position: absolute;
+    bottom: -32px;
+    left: calc(var(--i) * 8.3% + 2%);
+    width: calc(14px + (var(--i) * 7px) % 18px);
+    color: var(--ny-heart);
+    opacity: 0;
+    animation: ny-up 3.2s ease-out calc(var(--i) * 370ms % 1900ms) 2 both;
+}
+@keyframes ny-beat {
+    0%,
+    24%,
+    100% {
+        transform: scale(1);
+    }
+    8% {
+        transform: scale(1.14);
+    }
+}
+@keyframes ny-up {
+    0% {
+        transform: translateY(0) scale(0.7);
+        opacity: 0;
+    }
+    15% {
+        opacity: 0.75;
+    }
+    100% {
+        transform: translateY(-360px) scale(1);
+        opacity: 0;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ny-heart {
+        animation: none;
+    }
+    .ny-rise {
+        display: none;
+    }
+}
+@keyframes ny-beat {
+    0%,
+    24%,
+    100% {
+        transform: scale(1);
+    }
+    8% {
+        transform: scale(1.14);
+    }
+}
+@keyframes ny-up {
+    0% {
+        transform: translateY(0) scale(0.7);
+        opacity: 0;
+    }
+    15% {
+        opacity: 0.75;
+    }
+    100% {
+        transform: translateY(-360px) scale(1);
+        opacity: 0;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ny-heart {
+        animation: none;
+    }
+    .ny-rise {
+        display: none;
+    }
+}
