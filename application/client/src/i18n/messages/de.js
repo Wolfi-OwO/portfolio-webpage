@@ -1,14 +1,6 @@
 // German message catalog. English lives as the `defaultMessage` on each
 // <FormattedMessage> / formatMessage() call, so it never needs duplicating here.
 export default {
-    'newYear.soon': 'Fast 2027, mein huneycone.',
-    'newYear.arrived': 'Frohes neues Jahr, mein huneycone!',
-    'newYear.days': 'Tage',
-    'newYear.hours': 'Stunden',
-    'newYear.minutes': 'Minuten',
-    'newYear.seconds': 'Sekunden',
-    'newYear.note':
-        'Als das letzte Jahr zu Ende ging, waren wir gerade einmal sechs Tage zusammen. Jetzt darf ich mit dir ins nächste starten, und es gibt nichts, was ich lieber täte. Danke, dass du mit mir lachst, Geduld mit mir hast und geblieben bist. Ich liebe dich.',
     'nav.main': 'Hauptnavigation',
     'nav.projects': 'Projekte',
     'nav.admin': 'Admin',
@@ -272,45 +264,8 @@ export default {
     'privacy.imprint.text':
         'Angaben gemäß §5 ECG und §25 MedienG:\n\nPhillip Kofler\nSoftwareentwickler | Fullstack Developer\nOberrainer Straße 53b\n9586 Fürnitz, Kärnten, Österreich\n\nTätigkeitsbereich: Softwareentwicklung, Webentwicklung und digitale Lösungen, moderne Webanwendungen, REST-APIs, Dashboards und cloudbasierte Systeme.\n\nVerantwortlich für den Inhalt dieser Seite: Phillip Kofler. Die Inhalte erstelle ich sorgfältig, eine Gewähr für Richtigkeit, Vollständigkeit oder Aktualität übernehme ich jedoch nicht. Auf die Inhalte verlinkter externer Seiten habe ich keinen Einfluss und übernehme dafür keine Haftung. Alle Inhalte dieser Seite unterliegen dem Urheberrecht; eine Nutzung außerhalb der gesetzlichen Grenzen bedarf vorab meiner Zustimmung.',
 
-    'secret.meta.title': 'Für Helmi (aka. die Liebe meines Lebens)',
-    'secret.meta.description': 'Etwas Kleines, das niemand zufällig finden sollte.',
-    'secret.gate.title': 'Du hast etwas gefunden',
-    'secret.gate.subtitle': 'Es ist aber verschlossen. Du kennst das Wort.',
-    'secret.gate.password': 'Passwort',
-    'secret.gate.show': 'Passwort anzeigen',
-    'secret.gate.hide': 'Passwort verbergen',
-    'secret.gate.submit': 'Aufmachen',
-    'secret.gate.error': 'Nicht ganz. Versuch es nochmal.',
-    'secret.gate.offline': 'Server nicht erreichbar. Versuch es nochmal.',
-    'secret.gate.back': 'Lieber doch nicht, zurück zur Startseite',
-    'secret.heading': 'Für Helmi (aka. die Liebe meines Lebens)',
-    'secret.message':
-        'Manche Dinge kann man nicht bauen, egal, wie gut man darin wird. Man hat einmal Glück, und danach ist man jeden einzelnen Tag dankbar dafür. Du bist das Beste in meinem Leben: der Mensch, dem ich alles zuerst erzählen will, und der aus einem ganz gewöhnlichen Abend den Ort macht, an dem ich am liebsten bin. Danke, dass es dich gibt.',
-    'secret.since': 'Zusammen seit 25.12.2025, 15:37:48',
-    'secret.milestone.badge': 'Heute sind es {months} Monate',
-    'secret.milestone.message':
-        'Ich hab immer gedacht, so was legt sich mit der Zeit. Tut es aber nicht. Dein Name leuchtet am Handy auf und ich freu mich, jedes Mal. Und ehrlich, die schönsten Tage waren die, an denen wir eigentlich gar nichts gemacht haben.',
-
-    'secret.gift.badge': 'Ein Geschenk für dich',
-    'secret.gift.title': 'Virtueller Geschenkgutschein',
-    'secret.gift.delivered': 'Geliefert am Samstag, 25. Juli, an {name}',
     // The note stays in the language it was actually written in - it is a quote,
     // not interface copy.
-    'secret.gift.line1': 'I love you so fucking much {heart}',
-    'secret.gift.line2':
-        'I never knew that an person like you could make my life so colorful again and give it a purpose again. I wanna live with you forever and also die together.',
-    'secret.gift.line3': 'I never ever wanna loose you...',
-    'secret.gift.download': 'Beleg herunterladen',
-    'secret.gift.downloading': 'Wird geholt…',
-    'secret.gift.downloadError': 'Hat nicht geklappt. Sperr die Seite nochmal auf.',
-    'secret.gift.downloadOffline': 'Server nicht erreichbar. Versuch es nochmal.',
-    'secret.stillCounting': '…und ich zähle weiter. Ich liebe dich ❤️',
-    'secret.unit.years': 'Jahre',
-    'secret.unit.months': 'Monate',
-    'secret.unit.days': 'Tage',
-    'secret.unit.hours': 'Stunden',
-    'secret.unit.minutes': 'Minuten',
-    'secret.unit.seconds': 'Sekunden',
     // Public pages: titles, descriptions and copy for /de. Search results show these texts.
     'homepage.portraitAlt': '{name}, Porträt',
     'homepage.headline': 'Ich baue Software, die <em>tut, was sie verspricht.</em>',

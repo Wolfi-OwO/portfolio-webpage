@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { FIELD } from '../../components/field-classes.js';
 import { Link } from '../../i18n/router-links.jsx';
-import { FormattedMessage, useIntl } from 'react-intl';
+import { FormattedMessage, IntlProvider, useIntl } from 'react-intl';
 import {
     ArrowDownTrayIcon,
     EyeIcon,
@@ -27,7 +27,19 @@ const UNLOCK_TOKEN_KEY = 'portfolio.secretToken';
 // milestone and no other - a gift that reappears every month isn't a gift.
 const GIFT_MILESTONE = 7;
 
+// This page is a personal letter and stays English, also under /de. No messages are passed,
+// so every text falls back to its English default, dates included.
 export default function SecretPage() {
+    return (
+        <IntlProvider locale="en" defaultLocale="en">
+            <div lang="en">
+                <SecretContent />
+            </div>
+        </IntlProvider>
+    );
+}
+
+function SecretContent() {
     useNoIndex();
     const intl = useIntl();
     const [unlocked, setUnlocked] = useState(() => sessionStorage.getItem(UNLOCK_KEY) === 'true');
