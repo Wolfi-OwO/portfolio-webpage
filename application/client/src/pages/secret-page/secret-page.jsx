@@ -15,6 +15,7 @@ import { postWithProof } from '../../utils/password-proof.js';
 import { useNoIndex } from '../../hooks/useNoIndex.js';
 import { usePageMeta } from '../../hooks/usePageMeta.js';
 import { elapsedSince, monthlyMilestone } from './elapsed.js';
+import NewYear from '../../components/new-year.jsx';
 
 // 25.12.2025, 15:37:48 - local time, the way it was actually lived.
 const SINCE = new Date(2025, 11, 25, 15, 37, 48);
@@ -214,6 +215,7 @@ function LovePage() {
 
     return (
         <div className="animate-fade-up mx-auto max-w-4xl pb-10">
+            <NewYear />
             <figure className="overflow-hidden rounded-3xl border border-[var(--line)] [box-shadow:var(--shadow-float)]">
                 <img
                     src="/us.webp"
@@ -287,7 +289,7 @@ function LovePage() {
                 <TimeCell value={elapsed.seconds} labelId="secret.unit.seconds" label="Seconds" />
             </div>
 
-            <p className="mt-8 text-center text-sm text-[var(--muted)]">
+            <p className="mx-auto mt-8 text-center text-sm text-[var(--muted)]">
                 <FormattedMessage
                     id="secret.stillCounting"
                     defaultMessage="…and still counting. I love you ❤️"
