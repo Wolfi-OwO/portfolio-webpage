@@ -275,7 +275,7 @@ export default function DefaultLayout() {
                         </NavLink>
 
                         <NavLink to="/showcase" className={navLinkClasses}>
-                            <FormattedMessage id="nav.showcase" defaultMessage="Examples" />
+                            <FormattedMessage id="nav.showcase" defaultMessage="Showcase" />
                         </NavLink>
 
                         <NavLink to="/case-studies" className={navLinkClasses}>
