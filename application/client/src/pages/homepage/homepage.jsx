@@ -161,7 +161,7 @@ export default function Homepage() {
                         <div className="hero2-main">
                             <div className="who">
                                 <img
-                                    src="/profile-image.webp"
+                                    src="/profile-portrait.webp"
                                     alt={intl.formatMessage(
                                         {
                                             id: 'homepage.portraitAlt',
@@ -171,7 +171,6 @@ export default function Homepage() {
                                     )}
                                     width="76"
                                     height="76"
-                                    fetchPriority="high"
                                 />
                                 <span>
                                     <strong>Phillip</strong>
@@ -192,7 +191,7 @@ export default function Homepage() {
                             <p className="lead">
                                 <FormattedMessage
                                     id="homepage.bio"
-                                    defaultMessage="I'm Phillip from Carinthia, and this year I finished a computer science HTL. I build and run full-stack products myself, from the code to the server, and the one to try first is NetViz. I like it most where data and machine learning meet everyday software. Outside the code I climb and hike. More on <link>LinkedIn</link>."
+                                    defaultMessage="I'm Phillip from Carinthia, and in 2026 I finished a computer science HTL. I build and run full-stack products myself, from the code to the server, and the one to try first is NetViz. I like it most where data and machine learning meet everyday software. Outside the code I climb and hike. More on <link>LinkedIn</link>."
                                     values={{
                                         link: (chunks) => (
                                             <a

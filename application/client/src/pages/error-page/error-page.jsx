@@ -1,4 +1,4 @@
-import { Query } from '@lucasmarkes/hairline/react';
+import { lazy, Suspense } from 'react';
 import { isRouteErrorResponse, useLocation, useRouteError } from 'react-router-dom';
 import { FormattedMessage, useIntl } from 'react-intl';
 import { NavLink } from '../../i18n/router-links.jsx';
@@ -40,6 +40,15 @@ const COPY = {
 // Every page is its own chunk: offline, or after a release replaced the files, loading one fails with these messages.
 const CHUNK_FAILED =
     /dynamically imported module|importing a module script failed|unable to preload/i;
+
+// The drawing is half the weight of the start bundle, so only a mistyped address loads it. Without a connection
+// the page stays and the plate stays empty.
+const Query = lazy(() =>
+    import('@lucasmarkes/hairline/react').then(
+        (m) => ({ default: m.Query }),
+        () => ({ default: () => null }),
+    ),
+);
 
 // This page renders outside the layout that sets the html "dark" class, so the figure's "auto" cannot tell. The page
 // background it sits on is the truth: read its luminance.
@@ -104,10 +113,12 @@ function ErrorLayout({ heading, body, status, is404, reload }) {
                         className="order-1 mx-auto w-56 overflow-hidden rounded-2xl border border-[var(--line)] lg:order-2 lg:w-full"
                         style={{ background: pageIsDark() ? '#08090a' : '#ffffff' }}
                     >
-                        <Query
-                            theme={pageIsDark() ? 'dark' : 'light'}
-                            label="A question mark whose ball rolls after the pointer"
-                        />
+                        <Suspense fallback={<div className="aspect-square" />}>
+                            <Query
+                                theme={pageIsDark() ? 'dark' : 'light'}
+                                label="A question mark whose ball rolls after the pointer"
+                            />
+                        </Suspense>
                     </div>
                 ) : null}
             </div>
