@@ -8,58 +8,62 @@ import './electrician.css';
 
 const BASE = '/showcase/electrician';
 
-/** The same wall twice, once by day and once lit by the lamp. Phones get a taller crop. */
-function Wall({ light }) {
+/** One rendered room, twice: at dusk and with the lamp on. Upright windows get their own framing. */
+function Room({ light, onChange }) {
     const t = useT();
-    const set = (kind) => [1280, 1920, 2560].map((w) => `/showcase/lamp-${kind}-${w}.webp ${w}w`);
-    const tall = (kind) => [640, 1080].map((w) => `/showcase/lamp-${kind}-tall-${w}.webp ${w}w`);
-    const alts = {
-        day: t(
-            'A black floor lamp in front of a green wall, switched off',
-            'Eine schwarze Stehlampe vor einer grünen Wand, ausgeschaltet',
-        ),
-        night: t(
-            'The same lamp switched on, its light falls across the wall',
-            'Dieselbe Lampe eingeschaltet, ihr Licht fällt über die Wand',
-        ),
-    };
-    return ['day', 'night'].map((kind) => {
-        const shown = (kind === 'night') === light;
-        return (
-            <picture key={kind} className={`el-wall el-wall-${kind}`} aria-hidden={!shown}>
-                <source
-                    media="(max-aspect-ratio: 1/1)"
-                    srcSet={tall(kind).join(', ')}
-                    sizes="100vw"
-                />
-                <img
-                    src={`/showcase/lamp-${kind}-1280.webp`}
-                    srcSet={set(kind).join(', ')}
-                    sizes="100vw"
-                    width="2560"
-                    height="1714"
-                    alt={shown ? alts[kind] : ''}
-                    fetchPriority={kind === 'day' ? 'high' : 'low'}
-                    decoding="async"
-                />
-            </picture>
-        );
-    });
+    const set = (state, shape, widths) =>
+        widths.map((w) => `/showcase/evening-${state}${shape}-${w}.webp ${w}w`).join(', ');
+    return (
+        <div className="el-room">
+            {['off', 'on'].map((state) => (
+                <picture key={state} className={`el-shot el-shot-${state}`} aria-hidden="true">
+                    <source
+                        media="(max-aspect-ratio: 1/1)"
+                        srcSet={set(state, '-tall', [640, 1200])}
+                        sizes="100vw"
+                    />
+                    <img
+                        src={`/showcase/evening-${state}-1280.webp`}
+                        srcSet={set(state, '', [1280, 1920, 2560])}
+                        sizes="100vw"
+                        width="2560"
+                        height="1440"
+                        alt=""
+                        fetchPriority={state === 'off' ? 'high' : 'low'}
+                        decoding="async"
+                    />
+                </picture>
+            ))}
+            {/* The switch is part of the picture; the button lies exactly on it. */}
+            <button
+                type="button"
+                role="switch"
+                aria-checked={light}
+                aria-label={t('Lamp', 'Lampe')}
+                className="el-switch"
+                onClick={() => onChange(!light)}
+            >
+                <span className="el-hint" aria-hidden="true">
+                    {light ? t('Lamp on', 'Licht an') : t('Try the switch', 'Drück mal')}
+                </span>
+            </button>
+        </div>
+    );
 }
 
-function WallSwitch({ light, onChange }) {
-    const t = useT();
+/** The table from the home page, for the other pages. */
+function Still({ state }) {
     return (
-        <button
-            type="button"
-            role="switch"
-            aria-checked={light}
-            aria-label={t('Lamp', 'Lampe')}
-            className="el-switch"
-            onClick={() => onChange(!light)}
-        >
-            <span className="el-rocker" aria-hidden="true" />
-        </button>
+        <img
+            src={`/showcase/evening-${state}-1280.webp`}
+            srcSet={`/showcase/evening-${state}-1280.webp 1280w, /showcase/evening-${state}-1920.webp 1920w`}
+            sizes="(max-width: 900px) 100vw, 45vw"
+            width="1280"
+            height="720"
+            alt=""
+            loading="lazy"
+            decoding="async"
+        />
     );
 }
 
@@ -450,7 +454,6 @@ function Home({ light, setLight }) {
     return (
         <>
             <section className="el-hero">
-                <Wall light={light} />
                 <div className="el-hero-text">
                     <h1>
                         <span>{t('You press the switch.', 'Du drückst den Schalter.')}</span>{' '}
@@ -466,7 +469,7 @@ function Home({ light, setLight }) {
                         {t('Book a visit', 'Termin buchen')}
                     </Link>
                 </div>
-                <WallSwitch light={light} onChange={setLight} />
+                <Room light={light} onChange={setLight} />
             </section>
             <Jobs />
             <Warmth />
@@ -549,13 +552,9 @@ function Prices() {
                                   'Alle Preise mit USt. und üblichem Material, zuzüglich Anfahrt.',
                               )}
                     </p>
-                    <Photo
-                        id="glass-lamp"
-                        className="el-prices-photo"
-                        sizes="(max-width: 900px) 100vw, 40vw"
-                        alt=""
-                        pos="50% 62%"
-                    />
+                    <div className="el-prices-photo el-peek">
+                        <Still state="on" />
+                    </div>
                 </div>
                 <div className="el-tables">
                     {hits.map(([name, rows]) => (
@@ -648,9 +647,10 @@ function Appointment() {
                         </label>
                     ))}
                 </fieldset>
-                <div className="el-book-photo" data-kind={fault ? 'fault' : 'planned'}>
-                    <Photo id="wall-lamp" alt="" sizes="50vw" pos="72% 50%" />
-                    <Photo id="filament" alt="" sizes="50vw" pos="50% 50%" />
+                {/* A fault puts the lamp out. */}
+                <div className="el-book-photo el-peek" data-kind={fault ? 'fault' : 'planned'}>
+                    <Still state="on" />
+                    <Still state="off" />
                 </div>
                 {fault && (
                     <div className="el-now">
@@ -772,7 +772,7 @@ export default function Electrician({ page }) {
                 </p>
                 <Credits
                     ids={[
-                        'lamp',
+                        'evening-room',
                         'glass-lamp',
                         'filament',
                         'electric-stair',

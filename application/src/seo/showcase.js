@@ -29,13 +29,13 @@ export const SHOWCASE_SITES = [
         en: {
             trade: 'Electrician',
             heading: 'One switch changes the whole page',
-            idea: 'Press the switch and the lamp comes on, in the photo and on the page. Prices and free dates are one click away.',
+            idea: 'Press the switch and the lamp comes on, in the room and on the page. Prices and free dates are one click away.',
             title: 'Lights, sockets and repairs at home',
         },
         de: {
             trade: 'Elektriker',
             heading: 'Ein Schalter verändert die ganze Seite',
-            idea: 'Ein Druck auf den Schalter, und die Lampe geht an, im Foto und auf der Seite. Preise und freie Termine sind einen Klick entfernt.',
+            idea: 'Ein Druck auf den Schalter, und die Lampe geht an, im Raum und auf der Seite. Preise und freie Termine sind einen Klick entfernt.',
             title: 'Licht, Steckdosen und Reparaturen zu Hause',
         },
     },
@@ -45,15 +45,15 @@ export const SHOWCASE_SITES = [
         pages: ['colours', 'quote'],
         en: {
             trade: 'Painter',
-            heading: 'The page is the wall',
-            idea: 'Pick a shade and the whole website is repainted. The text stays readable on every one of them.',
-            title: 'Walls and facades in the colour you pick',
+            heading: 'One wall, six colours',
+            idea: 'Pick a paint and the whole website takes it on, from the wall in the room to the price button.',
+            title: 'Try the colour on our wall first',
         },
         de: {
             trade: 'Malerei',
-            heading: 'Die Seite ist die Wand',
-            idea: 'Ein Klick auf einen Farbton streicht die ganze Website neu. Lesbar bleibt sie in jeder Farbe.',
-            title: 'Wände und Fassaden in Ihrer Farbe',
+            heading: 'Eine Wand, sechs Farben',
+            idea: 'Wählen Sie eine Farbe, und die ganze Website nimmt sie an, von der Wand bis zum Knopf.',
+            title: 'Die Farbe erst an unserer Wand testen',
         },
     },
     {

@@ -27,7 +27,7 @@ function Shot({ name, size, alt = '', eager = false, className }) {
 }
 
 // Each example is shown by the one thing it does that the others do not, so each gets its own arrangement.
-const SHADES = ['fir', 'brick', 'ochre', 'lilac'];
+const SHADES = ['lake', 'brick', 'ochre', 'rose'];
 const PICTURES = {
     joiner: (alt) => <Shot name="joiner-idea" size={DESKTOP} alt={alt} />,
     electrician: (alt) => <Shot name="electrician-idea" size={DESKTOP} alt={alt} />,

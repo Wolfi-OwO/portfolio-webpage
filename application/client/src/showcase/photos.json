@@ -44,15 +44,6 @@
     "lic": "CC0",
     "page": "https://commons.wikimedia.org/wiki/File:Staircase_of_the_BGK_Building_(26620981474).jpg"
   },
-  "paint-brushes": {
-    "w": 1920,
-    "h": 2274,
-    "widths": [640, 1280, 1920],
-    "title": "Paint brushes (30804)",
-    "by": "Rhododendrites",
-    "lic": "CC BY-SA 4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Paint_brushes_(30804).jpg"
-  },
   "paint-lane": {
     "w": 1920,
     "h": 2880,
@@ -171,17 +162,6 @@
     "page": "https://commons.wikimedia.org/wiki/File:Carpentry_Workshop_(22349230515).jpg",
     "licUrl": "https://creativecommons.org/licenses/by-sa/2.0"
   },
-  "lamp": {
-    "w": 2560,
-    "h": 1714,
-    "widths": [640, 1280, 1920, 2560],
-    "title": "Floor lamp near a wall (Unsplash)",
-    "by": "David van Dijk dvandijk",
-    "lic": "CC0 1.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Floor_lamp_near_a_wall_(Unsplash).jpg",
-    "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "edited": true
-  },
   "wall-lamp": {
     "w": 2560,
     "h": 1709,
@@ -222,84 +202,25 @@
     "page": "https://commons.wikimedia.org/wiki/File:Light_bulb_filament_(Unsplash).jpg",
     "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
   },
-  "door-ochre": {
+  "painter-room": {
     "w": 2560,
-    "h": 2096,
-    "widths": [640, 1280, 1920, 2560],
-    "title": "Baby blue door and yellow walls (Unsplash)",
-    "by": "André Branco andre_branco",
+    "h": 1440,
+    "widths": [1280, 2560],
+    "title": "Room rendered from Poly Haven models and floor",
+    "by": "polyhaven.com",
     "lic": "CC0 1.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Baby_blue_door_and_yellow_walls_(Unsplash).jpg",
-    "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    "page": "https://polyhaven.com/license",
+    "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "edited": true
   },
-  "house-pink": {
+  "evening-room": {
     "w": 2560,
-    "h": 1920,
-    "widths": [640, 1280, 1920, 2560],
-    "title": "Pink building at The Rocks",
-    "by": "Zachary Staines",
+    "h": 1440,
+    "widths": [1280, 1920, 2560],
+    "title": "Evening room rendered from Poly Haven models and floor",
+    "by": "polyhaven.com",
     "lic": "CC0 1.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Pink_building_at_The_Rocks.jpg",
-    "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
-  },
-  "arch-red": {
-    "w": 2560,
-    "h": 1447,
-    "widths": [640, 1280, 1920, 2560],
-    "title": "Red and white walls (Unsplash)",
-    "by": "Sérgio Rola sergio_rola",
-    "lic": "CC0 1.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Red_and_white_walls_(Unsplash).jpg",
-    "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
-  },
-  "house-dusk": {
-    "w": 2560,
-    "h": 3840,
-    "widths": [640, 1280, 1920, 2560],
-    "title": "Shadow on the Wall (Unsplash)",
-    "by": "Sam Burriss samburriss",
-    "lic": "CC0 1.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Shadow_on_the_Wall_(Unsplash).jpg",
-    "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
-  },
-  "wall-yellow": {
-    "w": 2560,
-    "h": 1707,
-    "widths": [640, 1280, 1920, 2560],
-    "title": "Yellow wall (Unsplash)",
-    "by": "Rodion Kutsaev frostroomhead",
-    "lic": "CC0 1.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Yellow_wall_(Unsplash).jpg",
-    "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
-  },
-  "walls-modern": {
-    "w": 2560,
-    "h": 1439,
-    "widths": [640, 1280, 1920, 2560],
-    "title": "Minimal yellow and blue facade (Unsplash)",
-    "by": "Ren Ran renran",
-    "lic": "CC0 1.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Minimal_yellow_and_blue_facade_(Unsplash).jpg",
-    "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
-  },
-  "flats-colour": {
-    "w": 2560,
-    "h": 1702,
-    "widths": [640, 1280, 1920, 2560],
-    "title": "Colorful apartment building (Unsplash)",
-    "by": "Chris Barbalis cbarbalis",
-    "lic": "CC0 1.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Colorful_apartment_building_(Unsplash).jpg",
-    "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
-  },
-  "wall-bare": {
-    "w": 2560,
-    "h": 1707,
-    "widths": [640, 1280, 1920, 2560],
-    "title": "Yellow wall (Unsplash)",
-    "by": "Rodion Kutsaev frostroomhead",
-    "lic": "CC0 1.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Yellow_wall_(Unsplash).jpg",
+    "page": "https://polyhaven.com/license",
     "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
     "edited": true
   }
