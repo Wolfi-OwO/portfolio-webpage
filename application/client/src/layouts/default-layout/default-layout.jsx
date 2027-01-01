@@ -485,7 +485,7 @@ export default function DefaultLayout() {
                         copyright stacked "(c)" over "2026" at <=402px. */}
                     <p className="order-last flex flex-wrap items-center justify-center gap-x-2 pb-1.5 pt-0.5 text-center text-2xs text-[var(--muted)] sm:py-2 sm:text-xs lg:order-none lg:justify-self-start lg:py-0 lg:text-left">
                         <span className="whitespace-nowrap">
-                            <span className="font-mono">© {new Date().getFullYear()}</span>{' '}
+                            <span className="font-mono">© 2026–{new Date().getFullYear()}</span>{' '}
                             Woofi-Developments
                         </span>
                         <span className="hidden whitespace-nowrap sm:inline">
