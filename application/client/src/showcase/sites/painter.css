@@ -689,3 +689,32 @@
         bottom: 20px;
     }
 }
+/* The rendered wall is darker than the paint itself, and dark lettering on ochre or rose then fell
+   under 4.5:1. A soft patch of the clean paint behind the words lifts it; the furniture stays clear. */
+.pa-stage::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    /* The patch stops at the skirting, or it paints the floor. */
+    mask-image: linear-gradient(#000 68%, transparent 82%);
+    background:
+        linear-gradient(color-mix(in srgb, var(--pa-paint) 70%, transparent) 7%, transparent 18%),
+        radial-gradient(
+            75% 70% at 0% 45%,
+            color-mix(in srgb, var(--pa-paint) 85%, transparent),
+            color-mix(in srgb, var(--pa-paint) 60%, transparent) 55%,
+            transparent 80%
+        );
+}
+@media (max-width: 860px) and (orientation: portrait) {
+    .pa-stage::after {
+        mask-image: none;
+        background: linear-gradient(
+            var(--pa-paint) 25%,
+            color-mix(in srgb, var(--pa-paint) 60%, transparent) 45%,
+            transparent 60%
+        );
+    }
+}
