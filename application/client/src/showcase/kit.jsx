@@ -70,12 +70,15 @@ export function Credits({ ids }) {
     );
 }
 
-export function SiteHeader({ slug, name, mark, links, cta }) {
-    const t = useT();
+/**
+ * Open state for a site's own menu: Escape closes it and gives the focus back to the button.
+ * Each site writes its own markup, so the navigation can look different everywhere.
+ */
+// eslint-disable-next-line react-refresh/only-export-components -- see useT
+export function useMenu() {
     const [open, setOpen] = useState(false);
     const button = useRef(null);
     const id = useId();
-    const base = `/showcase/${slug}`;
 
     useEffect(() => {
         if (!open) return undefined;
@@ -88,23 +91,35 @@ export function SiteHeader({ slug, name, mark, links, cta }) {
         return () => window.removeEventListener('keydown', onKey);
     }, [open]);
 
+    return {
+        open,
+        close: () => setOpen(false),
+        id,
+        buttonProps: {
+            ref: button,
+            type: 'button',
+            'aria-expanded': open,
+            'aria-controls': id,
+            onClick: () => setOpen((v) => !v),
+        },
+    };
+}
+
+export function SiteHeader({ slug, name, mark, links, cta }) {
+    const t = useT();
+    const { open, close, id, buttonProps } = useMenu();
+    const base = `/showcase/${slug}`;
+
     return (
         <header className="sx-head" data-open={open}>
             <Link className="sx-brand" to={base}>
                 {mark}
                 <span translate="no">{name}</span>
             </Link>
-            <button
-                ref={button}
-                type="button"
-                className="sx-menu"
-                aria-expanded={open}
-                aria-controls={id}
-                onClick={() => setOpen((v) => !v)}
-            >
+            <button {...buttonProps} className="sx-menu">
                 {open ? t('Close', 'Schließen') : t('Menu', 'Menü')}
             </button>
-            <nav id={id} className="sx-nav" aria-label={name} onClick={() => setOpen(false)}>
+            <nav id={id} className="sx-nav" aria-label={name} onClick={close}>
                 {links.map(([to, label]) => (
                     <NavLink key={to || 'home'} to={to ? `${base}/${to}` : base} end={!to}>
                         {label}

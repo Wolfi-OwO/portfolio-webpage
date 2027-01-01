@@ -28,10 +28,12 @@
     "test": "node --test \"src/**/*.test.mjs\""
   },
   "dependencies": {
+    "@fontsource-variable/big-shoulders": "^6.0.4",
     "@fontsource-variable/commissioner": "^6.0.2",
     "@fontsource-variable/epilogue": "^6.0.2",
     "@fontsource-variable/familjen-grotesk": "^6.0.2",
     "@fontsource-variable/gabarito": "^6.0.1",
+    "@fontsource-variable/host-grotesk": "^6.0.1",
     "@fontsource-variable/mulish": "^6.0.2",
     "@fontsource/jetbrains-mono": "^6.0.1",
     "@fontsource/newsreader": "^6.0.2",

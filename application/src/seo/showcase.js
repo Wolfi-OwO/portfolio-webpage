@@ -28,15 +28,15 @@ export const SHOWCASE_SITES = [
         pages: ['prices', 'appointment'],
         en: {
             trade: 'Electrician',
-            heading: 'A house instead of a list',
-            idea: 'The menu is a house. Switch on a room and you read what gets done there and what it costs.',
-            title: 'Electrical work, room by room',
+            heading: 'One switch changes the whole page',
+            idea: 'Press the switch and the lamp comes on, in the photo and on the page. Prices and free dates are one click away.',
+            title: 'Lights, sockets and repairs at home',
         },
         de: {
             trade: 'Elektriker',
-            heading: 'Ein Haus statt einer Liste',
-            idea: 'Das Menü ist ein Haus. Wer in einem Raum das Licht einschaltet, liest, was dort gemacht wird und was es kostet.',
-            title: 'Elektroarbeiten, Raum für Raum',
+            heading: 'Ein Schalter verändert die ganze Seite',
+            idea: 'Ein Druck auf den Schalter, und die Lampe geht an, im Foto und auf der Seite. Preise und freie Termine sind einen Klick entfernt.',
+            title: 'Licht, Steckdosen und Reparaturen zu Hause',
         },
     },
     {
