@@ -11,6 +11,11 @@
         transform: translateY(14px);
     }
 }
+@keyframes m-slide {
+    from {
+        transform: translateY(14px);
+    }
+}
 @keyframes m-pop {
     from {
         opacity: 0;
@@ -78,6 +83,10 @@
     }
     html .pw .hero2.intro .hero2-main > :nth-child(5) {
         animation-delay: 240ms;
+    }
+    /* The intro text only slides: faded in, it was counted as painted 0.7 s later. */
+    html .pw .hero2.intro .hero2-main > .lead {
+        animation-name: m-slide;
     }
     /* Live rows arrive one after another when the status answer lands. */
     html .pw .hero2.intro .now li {
