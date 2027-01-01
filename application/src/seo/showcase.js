@@ -1,4 +1,4 @@
-// The showcase: five example websites for invented businesses. The server needs the routes and the words of the
+// The showcase: example websites for invented businesses. The server needs the routes and the words of the
 // overview, the client renders the same words, so this file has no imports (the client bundles it).
 //
 // Only the overview is meant for search engines. The example sites answer with noindex, because a business that
@@ -90,15 +90,32 @@ export const SHOWCASE_SITES = [
             title: 'Ringe von einer Werkbank',
         },
     },
+    {
+        slug: 'pottery',
+        name: 'Töpferei Lehmrot',
+        pages: ['courses'],
+        en: {
+            trade: 'Pottery',
+            heading: 'Change the glaze, see the shelf',
+            idea: 'Visitors pick one of four glazes and every pot on the page wears it. What they put aside reaches the studio with the glaze already named.',
+            title: 'Stoneware, thrown by hand',
+        },
+        de: {
+            trade: 'Töpferei',
+            heading: 'Glasur wechseln, Regal ansehen',
+            idea: 'Besucher wählen eine von vier Glasuren, und jedes Stück auf der Seite trägt sie. Was sie zurücklegen, kommt samt Glasur in der Werkstatt an.',
+            title: 'Steinzeug, von Hand gedreht',
+        },
+    },
 ];
 
 export const SHOWCASE_COPY = {
     en: {
         title: 'Example websites for small businesses',
         description:
-            'Five complete example websites you can click through: joiner, electrician, painter, hotel and goldsmith. Built by a web developer in Carinthia.',
+            'Six complete example websites you can click through: joiner, electrician, painter, hotel, goldsmith and pottery. Built by a web developer in Carinthia.',
         heading: 'What your website could look like',
-        intro: 'Five websites I built for five trades. The businesses are invented, the websites work. Open one and click around.',
+        intro: 'Six websites I built for six trades. The businesses are invented, the websites work. Open one and click around.',
         pick: 'Choose a trade',
         open: 'Open this website',
         costHeading: 'What a website like this costs',
@@ -118,9 +135,9 @@ export const SHOWCASE_COPY = {
     de: {
         title: 'Beispiel-Websites für kleine Betriebe',
         description:
-            'Fünf fertige Beispiel-Websites zum Durchklicken: Tischlerei, Elektriker, Malerei, Hotel und Goldschmiede. Von einem Webentwickler aus Kärnten.',
+            'Sechs fertige Beispiel-Websites zum Durchklicken: Tischlerei, Elektriker, Malerei, Hotel, Goldschmiede und Töpferei. Von einem Webentwickler aus Kärnten.',
         heading: 'So könnte deine Website aussehen',
-        intro: 'Fünf Websites, die ich für fünf Branchen gebaut habe. Die Betriebe sind erfunden, die Websites funktionieren. Öffne eine und klick dich durch.',
+        intro: 'Sechs Websites, die ich für sechs Branchen gebaut habe. Die Betriebe sind erfunden, die Websites funktionieren. Öffne eine und klick dich durch.',
         pick: 'Branche auswählen',
         open: 'Diese Website öffnen',
         costHeading: 'Was so eine Website kostet',

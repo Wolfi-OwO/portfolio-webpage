@@ -40,6 +40,7 @@ const PICTURES = {
             <Shot key={s} name={s} size={PHONE} alt={i ? '' : alt} />
         )),
     goldsmith: (alt) => <Shot name="goldsmith-idea" size={DESKTOP} alt={alt} />,
+    pottery: (alt) => <Shot name="pottery-idea" size={DESKTOP} alt={alt} />,
 };
 
 function Stage({ copy, locale }) {

@@ -24,6 +24,10 @@
     --field: #d6cedd;
     --ink: #33202e;
 }
+.shw-pottery {
+    --field: #c6ccb6;
+    --ink: #1e2419;
+}
 
 .shw-page img {
     display: block;
