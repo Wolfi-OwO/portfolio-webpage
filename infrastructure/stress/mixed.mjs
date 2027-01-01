@@ -8,7 +8,6 @@ const H = (host) => `https://${host}.woofi-developments.at`;
 const FLOWS = {
     // [weight, flow]; a flow is a list of paths fetched in order with think time between iterations
     netviz: { weight: 25, base: H('netviz'), paths: ['/', '/api/live'], assets: true },
-    nutrilens: { weight: 25, base: H('nutrilens'), paths: ['/', '/readyz'], assets: true },
     portfolio: {
         weight: 20,
         base: 'https://www.woofi-developments.at',

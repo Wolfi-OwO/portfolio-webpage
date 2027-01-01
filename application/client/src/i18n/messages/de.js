@@ -427,7 +427,6 @@ export default {
     'now.burrow': 'privater Dateispeicher',
     'now.metrion': 'Infrastruktur-Metriken',
     'now.netviz': 'Netzwerksimulator',
-    'now.nutrilens': 'Ernährungstagebuch',
     'now.portfolio': 'diese Website',
     'now.ml': 'Lektionen zu Machine Learning',
     'now.kontor': 'Büro für eine Person',

@@ -501,69 +501,6 @@ metrion.woofi-developments.at {
     }
 }
 
-# nutrilens — migrated from Azure Container Apps (nutrilens-rg) to this VPS.
-# Its container lives in the separate nutrilens compose stack
-# (nutrilens/docker-compose.prod.yml) — reachable here as `nutrilens` because
-# that stack joins the external `edge-net` network too, same pattern as
-# netviz/preussen-web above. nutrilens-ai-server gets NO site block here: its
-# Azure ingress was internal-only (ADR-0001), and the VPS stack only puts it
-# on its own private `ai-net`, not `edge-net` at all — Caddy cannot reach it
-# even if a block were written for it by mistake.
-#
-# DNS cutover confirmed 2026-09-05 (dig against both authoritative
-# nameservers, ns21/ns22.domaincontrol.com: nutrilens.woofi-developments.at
-# now resolves to 167.86.115.79, TTL 600 — rollback value was the CNAME to
-# nutrilens.nicemoss-805249cc.westeurope.azurecontainerapps.io, TTL 3600).
-# Bare hostname like the blocks above: automatic HTTPS provisions a Let's
-# Encrypt cert here and adds the HTTP->HTTPS redirect. This block ran with
-# an explicit `http://` prefix and no cert from migration until this
-# cutover — same reasoning as netviz's own block above: a bare hostname
-# would have sent Caddy's ACME HTTP-01 challenge at a domain this VPS
-# couldn't yet answer for, burning into Let's Encrypt's
-# 5-failures-per-hostname-per-hour limit for nothing.
-nutrilens.woofi-developments.at {
-    encode zstd gzip
-
-    # Vite-built SPA, no inline <script> (confirmed: apps/frontend/index.html
-    # has none) — script-src stays 'self' with no 'unsafe-inline'. style-src
-    # needs 'unsafe-inline': meal/weight-log progress indicators render via
-    # inline `style={{...}}` in 7 components (grepped before writing this).
-    # No external font/stylesheet CDN — the build ships its own CSS bundle,
-    # unlike netviz — so font-src stays 'self' only. img-src stays as
-    # permissive as portfolio/netviz (data: https:) because avatars can come
-    # from any of three OAuth providers' own CDNs (GitHub, Google, Microsoft
-    # Graph — see apps/frontend/src/pages/profile.tsx's isFromHost checks),
-    # not one fixed host.
-    # The API sends its own helmet headers; ">" replaces them rather than doubling them, as for metrion. The CSP is the
-    # exception: "?" only adds it to a response that has none (Caddy's own error pages). Replacing it meant a CSP
-    # change in the app never reached the browser and broke the meal photo preview.
-    header {
-        >Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
-        >X-Content-Type-Options "nosniff"
-        >X-Frame-Options "DENY"
-        >Referrer-Policy "strict-origin-when-cross-origin"
-        ?Content-Security-Policy "default-src 'self'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: avatars.githubusercontent.com *.googleusercontent.com; font-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
-        >Permissions-Policy "camera=(), microphone=(), geolocation=()"
-    }
-
-    import access_log
-    import no_dotfiles
-    import error_pages
-
-    reverse_proxy nutrilens-blue:8080 {
-        dynamic a {
-            name nutrilens-blue
-            port 8080
-            refresh 5s
-        }
-        lb_policy least_conn
-        lb_try_duration 3s
-        lb_try_interval 250ms
-        # A replica that was just removed stays in DNS for up to 5 s; without this it keeps being picked.
-        fail_duration 5s
-        import edge_upstream_errors
-    }
-}
 
 # ── PR previews — shared infrastructure only ────────────────────────────────
 # One preview per (app, PR number): pushing a new commit to an open PR
@@ -577,7 +514,7 @@ nutrilens.woofi-developments.at {
 #                                                         PR comment
 # `<app>` is its own DNS label (not folded into the pr-<n> label), so each
 # app needs its OWN wildcard A record — see docs/PREVIEWS.md for the exact
-# three records. Onboarded apps: netviz, nutrilens, preussen.
+# three records. Onboarded apps: netviz, preussen.
 #
 # This entire block is intentionally separate from the five production
 # blocks above: different hostname space, different (on-demand) TLS
@@ -669,7 +606,7 @@ http://127.0.0.1:9444 {
 # pr-12-a1b2c3.netviz.preview.woofi-developments.at, label.3 is "netviz"
 # and label.4 is "pr-12-a1b2c3" — verified with a throwaway Caddy
 # container before this went anywhere near production (2026-09-05).
-*.netviz.preview.woofi-developments.at, *.nutrilens.preview.woofi-developments.at, *.dsai.preview.woofi-developments.at {
+*.netviz.preview.woofi-developments.at, *.dsai.preview.woofi-developments.at {
     tls {
         on_demand
     }

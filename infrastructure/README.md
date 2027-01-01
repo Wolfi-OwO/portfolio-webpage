@@ -16,14 +16,11 @@ anything.
 | metrion-ingest    | 256 MB           | 54 MB   |
 | metrion-viewer    | 384 MB           | 35 MB   |
 | netviz            | 256 MB (was 128) | 98 MB   |
-| nutrilens         | 256 MB (was 128) | 49 MB   |
-| nutrilens-db      | 512 MB           | 37 MB   |
-| nutrilens-ai      | 2048 MB          | 62 MB   |
 | portfolio web     | 768 MB (was 512) | 264 MB  |
 | portfolio azurite | 256 MB           | 91 MB   |
 | caddy             | 128 MB           | 53 MB   |
 
-Under load the app containers run out of CPU long before memory: NutriLens reached 75% CPU at 22% memory, because
+Under load the app containers run out of CPU long before memory: one app reached 75% CPU at 22% memory, because
 each app container is capped at 0.3 to 0.5 of a core. So the scaler looks at the higher of the two.
 
 ## Scale-out
@@ -35,7 +32,7 @@ under 50% for eight checks it removes one. Caddy finds the replicas by DNS (`dyn
 5 s, `least_conn`, failed dials retried for 3 s). The blue/green `deploy.sh` of each app flips the `reverse_proxy` line
 and the `name` line below it together.
 
-Scaled: netviz, nutrilens, portfolio web (blue/green slots), burrow (up to 2) and the metrion viewer (up to 2).
+Scaled: netviz, portfolio web (blue/green slots), burrow (up to 2) and the metrion viewer (up to 2).
 Not scaled on purpose: the databases and the two model containers of Burrow, and Metrion's ingest service.
 
 Burrow was rewritten to allow it. What used to live in one process now lives in PostgreSQL: the background jobs run
@@ -46,7 +43,7 @@ per replica, so the effective limit is the configured one times the number of re
 
 Burrow, 60 connections, one replica then two: 142 to 289 req/s, p50 306 to 188 ms, p95 1196 to 476 ms.
 
-Result of the first run (NutriLens, 60 connections for 60 s): load 123%, a second replica after 30 s, throughput 29 to
+Result of the first run (one app, 60 connections for 60 s): load 123%, a second replica after 30 s, throughput 29 to
 97 requests per second, median latency 1373 to 407 ms.
 
 ## Stress test

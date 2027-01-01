@@ -6,12 +6,12 @@ export const STATUS_PAGES = {
     '/': {
         title: 'Service status - Woofi Developments',
         description:
-            'Live uptime for NetViz, Burrow, Metrion, Kontor, nutrilens and the Woofi Developments website.',
+            'Live uptime for NetViz, Burrow, Metrion, Kontor and the Woofi Developments website.',
     },
     '/incidents': {
         title: 'Incident history - Woofi Developments',
         description:
-            'Past outages of NetViz, Burrow, Metrion, Kontor, nutrilens and the Woofi Developments website, with start and duration.',
+            'Past outages of NetViz, Burrow, Metrion, Kontor and the Woofi Developments website, with start and duration.',
     },
 };
 

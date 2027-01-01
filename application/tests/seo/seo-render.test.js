@@ -139,13 +139,13 @@ describe('renderBody', function () {
         assert.match(renderBody('/impressum', 'de', {}), /^<h1>Impressum<\/h1><p>Angaben gemäß/);
     });
     it('features three projects on the home page', function () {
-        const projects = ['Metrion', 'NetViz', 'Nutrilens', 'Burrow'].map((title) => ({
+        const projects = ['Metrion', 'NetViz', 'Burrow', 'Kontor'].map((title) => ({
             title,
             description: `${title} text`,
         }));
         const html = renderBody('/', 'en', { projects });
         assert.match(html, /Metrion text/);
-        assert.ok(!html.includes('Burrow text'));
+        assert.ok(!html.includes('Kontor text'));
     });
 });
 

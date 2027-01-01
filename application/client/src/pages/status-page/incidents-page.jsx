@@ -24,7 +24,7 @@ const DEFAULT_RANGE_DAYS = 30;
 export default function IncidentsPage() {
     usePageMeta(
         'Incident history',
-        'Past outages of NetViz, Burrow, Metrion, Kontor, nutrilens and the Woofi Developments website, with start and duration.',
+        'Past outages of NetViz, Burrow, Metrion, Kontor and the Woofi Developments website, with start and duration.',
     );
     const intl = useIntl();
 

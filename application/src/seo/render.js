@@ -203,7 +203,7 @@ function renderBody(route, locale, data) {
     const copy = COPY[kind][locale];
 
     if (kind === 'home') {
-        const featured = ['Metrion', 'NetViz', 'Nutrilens']
+        const featured = ['Metrion', 'NetViz', 'Burrow']
             .map((t) => projects.find((p) => p.title === t))
             .filter(Boolean);
         return (

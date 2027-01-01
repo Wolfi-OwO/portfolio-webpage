@@ -5,7 +5,6 @@ export const SHOTS = {
     Burrow: '/shots/burrow.webp',
     Kontor: '/shots/kontor.webp',
     Metrion: '/shots/metrion.webp',
-    Nutrilens: '/shots/nutrilens.webp',
     'Machine Learning Visualizer': '/shots/ml.webp',
     // No live demo to photograph for these: a drawn cover keeps the wall even without pretending to be a screenshot.
     Alpinfex: '/shots/alpinfex.svg',

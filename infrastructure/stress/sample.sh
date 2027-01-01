@@ -7,6 +7,6 @@ for i in $(seq 1 $1); do
   cpu=$(echo "$prev $now" | awk '{printf "%.0f", ($3-$1)/($4-$2)*100}')
   prev=$now
   mem=$(awk '/MemAvailable/{printf "%.0f", $2/1024}' /proc/meminfo)
-  r=$(docker ps --format '{{.Names}}' | awk '/^netviz-netviz-green-/{a++} /^nutrilens-nutrilens-blue-/{b++} /^portfolio-web-green-/{c++} /^burrow-burrow-[0-9]+$/{d++} /^metrion-viewer-[0-9]+$/{e++} END{printf "netviz=%d nutrilens=%d portfolio=%d burrow=%d viewer=%d", a,b,c,d,e}')
+  r=$(docker ps --format '{{.Names}}' | awk '/^netviz-netviz-green-/{a++} /^portfolio-web-green-/{c++} /^burrow-burrow-[0-9]+$/{d++} /^metrion-viewer-[0-9]+$/{e++} END{printf "netviz=%d portfolio=%d burrow=%d viewer=%d", a,c,d,e}')
   echo "$(date +%H:%M:%S) hostCPU=${cpu}% memAvail=${mem}MB $r"
 done
