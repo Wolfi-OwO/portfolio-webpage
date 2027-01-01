@@ -161,7 +161,7 @@ export default function Homepage() {
                         <div className="hero2-main">
                             <div className="who">
                                 <img
-                                    src="/profile-image.webp"
+                                    src="/profile-portrait.webp"
                                     alt={intl.formatMessage(
                                         {
                                             id: 'homepage.portraitAlt',
@@ -171,7 +171,6 @@ export default function Homepage() {
                                     )}
                                     width="76"
                                     height="76"
-                                    fetchPriority="high"
                                 />
                                 <span>
                                     <strong>Phillip</strong>
