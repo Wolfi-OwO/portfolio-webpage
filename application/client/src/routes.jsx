@@ -27,6 +27,7 @@ const pages = [
     { path: 'for/:slug', lazy: page(() => import('./pages/segment-page/segment-page.jsx')) },
     { path: 'career', lazy: page(() => import('./pages/career-page/career-page.jsx')) },
     { path: 'services', lazy: page(() => import('./pages/services-page/services-page.jsx')) },
+    { path: 'showcase', lazy: page(() => import('./pages/showcase-page/showcase-page.jsx')) },
     { path: 'contact', lazy: page(() => import('./pages/contact-page/contact-page.jsx')) },
     {
         path: 'privacy-policy',
@@ -53,10 +54,23 @@ const pages = [
     },
 ];
 
+// The example websites bring their own header and footer, so they sit outside the portfolio's layout.
+const examples = [
+    '/showcase/:site',
+    '/showcase/:site/:page',
+    '/de/showcase/:site',
+    '/de/showcase/:site/:page',
+].map((path) => ({
+    path,
+    lazy: page(() => import('./showcase/example-shell.jsx')),
+    errorElement: <ErrorPage />,
+}));
+
 const router = createBrowserRouter([
     {
         element: <LocaleShell />,
         children: [
+            ...examples,
             { path: '/', element: <DefaultLayout />, errorElement: <ErrorPage />, children: pages },
             {
                 path: '/de',

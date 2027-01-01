@@ -44,6 +44,9 @@ describe('X-Robots-Tag on private pages', function () {
         '/de/secret',
         '/de/admin/login',
         '/api/gibt-es-nicht',
+        // Invented businesses: they must never turn up as search results.
+        '/showcase/joiner',
+        '/de/showcase/hotel/rooms',
     ]) {
         it(`${path} is marked noindex`, async function () {
             const res = await request(httpServer).get(path);
@@ -53,6 +56,13 @@ describe('X-Robots-Tag on private pages', function () {
     it('a public page is not marked noindex', async function () {
         const res = await request(httpServer).get('/career');
         assert.strictEqual(res.headers['x-robots-tag'], undefined);
+    });
+    it('the showcase overview is not marked noindex, only the example sites are', async function () {
+        for (const path of ['/showcase', '/de/showcase']) {
+            const res = await request(httpServer).get(path);
+            assert.strictEqual(res.status, 200);
+            assert.strictEqual(res.headers['x-robots-tag'], undefined);
+        }
     });
     it('the German public page is not marked noindex either', async function () {
         const res = await request(httpServer).get('/de/career');
@@ -72,6 +82,12 @@ describe('German routes under /de', function () {
         for (const path of KNOWN_CLIENT_ROUTES) {
             if (path === '/' || path.startsWith('/de')) continue;
             assert.ok(KNOWN_CLIENT_ROUTES.has(`/de${path}`), `${path} has no /de twin`);
+        }
+    });
+    it('pages that share their name with an image folder answer 200, not a redirect', async function () {
+        for (const path of ['/blog', '/showcase']) {
+            const res = await request(httpServer).get(path);
+            assert.strictEqual(res.status, 200, path);
         }
     });
     it('an unknown German path is not a known page', function () {

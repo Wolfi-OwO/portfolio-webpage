@@ -1,0 +1,624 @@
+.sx-electrician {
+    --ink: #1f2f4a;
+    --bg: #f3f6f9;
+    --body: 'Gabarito Variable', system-ui, sans-serif;
+    --display: 'Gabarito Variable', system-ui, sans-serif;
+    --accent: #1f2f4a;
+    --accent-2: #30476d;
+    --on-accent: #fdf6dc;
+    --sun: #f6cf4f;
+    --soft: #e2e9f0;
+    --soft-2: #cfdae5;
+    --edge: #6d82a0;
+    --field: #fbfcfd;
+    --focus: #2c62b8;
+    --r: 14px;
+    accent-color: var(--accent);
+}
+.sx-electrician :is(h1, h2) {
+    font-weight: 700;
+    letter-spacing: -0.022em;
+    line-height: 1.04;
+}
+.sx-electrician h1 {
+    font-size: clamp(2.5rem, min(4.5vw, 8vh), 4rem);
+}
+.sx-electrician h2 {
+    font-size: clamp(2rem, 3.8vw, 3.25rem);
+}
+.sx-electrician h3 {
+    font-size: 1.5rem;
+    font-weight: 650;
+    line-height: 1.2;
+}
+.sx-electrician .sx-brand {
+    font-size: 1.3125rem;
+    font-weight: 700;
+}
+.el-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.el-alarm {
+    background: var(--sun);
+}
+.el-alarm .sx-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 18px;
+    min-height: 44px;
+    font-weight: 550;
+}
+.el-alarm a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--ink);
+    font-weight: 700;
+    text-underline-offset: 4px;
+}
+
+.el-hero {
+    padding-bottom: 40px;
+}
+.el-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 9fr);
+    gap: 32px clamp(24px, 4vw, 56px);
+    align-items: start;
+}
+.el-hero-text {
+    display: grid;
+    justify-items: start;
+    gap: 24px;
+    padding-top: 28px;
+}
+.el-job {
+    display: grid;
+    gap: 8px;
+    align-content: start;
+    min-height: 196px;
+}
+.el-job h2 {
+    font-size: 1.5rem;
+    font-weight: 650;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+}
+.el-from {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 12px;
+    padding-top: 6px;
+}
+.el-from strong {
+    font-size: 1.75rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+.el-house {
+    position: relative;
+}
+.el-house button {
+    position: absolute;
+    display: grid;
+    align-items: start;
+    justify-items: start;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 2px;
+    background: transparent;
+    color: #eaf0f7;
+    font: 600 1rem/1.1 var(--body);
+    cursor: pointer;
+}
+.el-house button[aria-pressed='true'] {
+    color: var(--ink);
+}
+.el-house button:active {
+    transform: none;
+}
+.el-house button:focus-visible {
+    outline: 4px solid var(--focus);
+    outline-offset: -4px;
+}
+.el-glow {
+    opacity: 0;
+    transition: opacity 180ms ease-out;
+}
+.el-lit[data-on='true'] .el-glow {
+    opacity: 1;
+}
+.el-rocker {
+    transition: transform 120ms var(--sx-ease);
+}
+.el-lit[data-on='true'] .el-rocker {
+    transform: translateY(6px);
+}
+@media (hover: hover) and (pointer: fine) {
+    .el-house button:not([aria-pressed='true']):hover {
+        background: rgb(249 220 114 / 0.22);
+    }
+}
+
+.el-fuse {
+    padding-block: clamp(64px, 8vw, 112px);
+    background: #d5e0ea;
+    scroll-margin-top: 20px;
+}
+.el-fuse h2 {
+    max-width: 20ch;
+}
+.el-fuse-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: 32px clamp(28px, 5vw, 72px);
+    align-items: center;
+    padding-top: 40px;
+}
+.el-lever {
+    transition:
+        transform 180ms var(--sx-ease),
+        fill 180ms ease;
+}
+.el-lever[data-down='true'] {
+    transform: translateY(32px);
+}
+.el-tabs {
+    display: grid;
+    gap: 8px;
+}
+.el-tabs button {
+    min-height: 52px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: var(--r);
+    background: #e9eff5;
+    color: var(--ink);
+    font: 600 1.0625rem var(--body);
+    text-align: left;
+    cursor: pointer;
+    transition:
+        background-color 160ms ease,
+        transform 160ms var(--sx-ease);
+}
+.el-tabs button:active {
+    transform: scale(0.98);
+}
+.el-tabs button[aria-pressed='true'] {
+    background: var(--sun);
+}
+.el-answer {
+    display: grid;
+    gap: 6px;
+    align-content: start;
+    min-height: 168px;
+    padding-top: 24px;
+}
+
+.el-old {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    background: var(--ink);
+    color: #dfe8f2;
+}
+.el-old img {
+    height: clamp(420px, 54vw, 780px);
+}
+.el-old > div {
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: 20px;
+    max-width: 620px;
+    padding: 48px clamp(20px, 5vw, 80px);
+}
+.el-old h2 {
+    color: #fbf3d6;
+}
+.el-old .sx-btn {
+    background: var(--sun);
+    color: var(--ink);
+}
+
+.el-charge {
+    padding-block: clamp(64px, 8vw, 112px);
+}
+.el-charge img {
+    height: clamp(260px, 40vw, 520px);
+    margin-top: 32px;
+    border-radius: 20px;
+}
+.el-charge table {
+    width: 100%;
+    margin-top: 28px;
+    border-collapse: collapse;
+}
+.el-charge caption {
+    padding-bottom: 8px;
+    font-size: 1.5rem;
+    font-weight: 650;
+    text-align: left;
+}
+.el-charge th {
+    width: 17rem;
+    padding: 8px 20px 8px 0;
+    font-weight: 500;
+    text-align: left;
+}
+.el-charge td {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 8px 0;
+}
+.el-charge i {
+    flex: none;
+    height: 32px;
+    border-radius: 8px;
+    background: #a9bccf;
+}
+.el-charge tr:last-child i {
+    background: var(--sun);
+}
+.el-charge td span {
+    flex: none;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+}
+
+.el-who {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: 32px clamp(28px, 5vw, 72px);
+    align-items: center;
+    padding-bottom: 0;
+}
+.el-who > div {
+    display: grid;
+    gap: 18px;
+    padding-bottom: 40px;
+}
+.el-who svg {
+    align-self: end;
+}
+
+.el-area {
+    padding-block: 56px 72px;
+    background: #c3cfdc;
+}
+.el-area dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 clamp(28px, 6vw, 88px);
+    margin: 28px 0 36px;
+}
+.el-area dl div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2px 20px;
+    padding-block: 14px;
+    border-bottom: 2px solid #a6b7c9;
+    font-size: 1.1875rem;
+}
+.el-area dt {
+    font-weight: 650;
+}
+.el-area dd {
+    margin: 0;
+}
+.el-foot {
+    padding-block: 28px 32px;
+    background: var(--ink);
+    color: #dbe5ef;
+}
+.sx-electrician .el-foot a {
+    color: #f3dd8e;
+}
+
+/* Prices */
+.el-list {
+    padding-block: 32px 72px;
+}
+.el-list-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 420px);
+    gap: 20px 40px;
+    align-items: end;
+    padding-bottom: 28px;
+}
+.el-list-head label {
+    display: grid;
+    gap: 6px;
+    font-weight: 600;
+}
+.el-list-head input {
+    width: 100%;
+    min-height: 56px;
+    padding: 0 18px;
+    border: 2px solid var(--ink);
+    border-radius: var(--r);
+    background: var(--field);
+    color: var(--ink);
+    font: 500 1.125rem var(--body);
+}
+.el-list-head input::placeholder {
+    color: #566a87;
+    opacity: 1;
+}
+.el-list table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+}
+.el-list thead th {
+    padding: 8px 14px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-align: left;
+}
+.el-list tbody :is(th, td) {
+    padding: 12px 14px;
+    font-size: 1.125rem;
+    font-weight: 500;
+    text-align: left;
+}
+.el-list tbody tr:nth-child(odd) {
+    background: var(--soft);
+}
+.el-list tbody th {
+    border-radius: 10px 0 0 10px;
+}
+.el-list tbody td:last-child {
+    border-radius: 0 10px 10px 0;
+    font-weight: 700;
+}
+.el-list :is(th, td):last-child {
+    text-align: right;
+}
+.el-count {
+    padding: 18px 14px 0;
+}
+.el-bill {
+    padding-block: clamp(56px, 7vw, 96px);
+    background: var(--sun);
+}
+.el-bill .sx-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 32px clamp(32px, 7vw, 100px);
+    align-items: center;
+}
+.el-bill .sx-wrap > div {
+    display: grid;
+    justify-items: start;
+    gap: 20px;
+}
+.el-bill table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fdf8e4;
+    font-size: 1.125rem;
+    font-variant-numeric: tabular-nums;
+}
+.el-bill :is(th, td) {
+    padding: 16px 24px;
+    font-weight: 500;
+    text-align: left;
+}
+.el-bill td {
+    text-align: right;
+}
+.el-bill tfoot :is(th, td) {
+    border-top: 2px solid var(--ink);
+    font-size: 1.375rem;
+    font-weight: 700;
+}
+
+/* Appointment */
+.el-book {
+    min-height: calc(74 * var(--sx-svh));
+    padding-block: 32px 88px;
+}
+.el-kind {
+    display: inline-flex;
+    gap: 6px;
+    margin-block: 28px 36px;
+    padding: 6px;
+    border-radius: 18px;
+    background: var(--soft-2);
+}
+.el-kind button {
+    min-height: 48px;
+    padding: 0 22px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--ink);
+    font: 650 1.0625rem var(--body);
+    cursor: pointer;
+    transition: background-color 160ms ease;
+}
+.el-kind button[aria-pressed='true'] {
+    background: var(--sun);
+}
+.el-book-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 40px clamp(32px, 6vw, 80px);
+    align-items: start;
+}
+.el-now {
+    display: grid;
+    gap: 18px;
+    max-width: 58ch;
+}
+.el-now a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    justify-self: start;
+    color: var(--ink);
+    font-weight: 650;
+    text-underline-offset: 4px;
+}
+.el-slots {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+.el-slots legend {
+    padding: 0 0 14px;
+    font-size: 1.5rem;
+    font-weight: 650;
+}
+.el-slots > div {
+    display: grid;
+    grid-template-columns: 6.5rem repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    align-items: center;
+}
+.el-slots > div > span {
+    font-weight: 600;
+}
+.el-slots label {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 52px;
+    border-radius: 12px;
+    background: #dbe5ee;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition: background-color 160ms ease;
+}
+.el-slots label input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+}
+.el-slots label:has(:checked) {
+    background: var(--sun);
+}
+.el-slots label:has(:focus-visible) {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+}
+.el-slots label[data-taken='true'] {
+    background: none;
+    color: #63758f;
+    text-decoration: line-through;
+    cursor: not-allowed;
+    font-weight: 500;
+}
+.el-chosen {
+    display: grid;
+    gap: 2px;
+    padding-bottom: 8px;
+}
+.el-chosen strong {
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+@media (max-width: 900px) {
+    .el-hero-grid,
+    .el-fuse-grid,
+    .el-book-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .el-job {
+        min-height: 0;
+    }
+}
+@media (max-width: 760px) {
+    .el-old,
+    .el-who,
+    .el-area dl,
+    .el-list-head,
+    .el-bill .sx-wrap {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .el-alarm .sx-wrap {
+        justify-content: space-between;
+        padding-block: 6px;
+    }
+    .el-alarm p {
+        padding-top: 4px;
+    }
+    .el-hero-text {
+        display: contents;
+    }
+    .el-hero-grid {
+        gap: 16px;
+        padding-top: 8px;
+    }
+    .sx-electrician h1 {
+        order: -2;
+        font-size: 2.125rem;
+    }
+    .el-house {
+        order: -1;
+        margin-inline: -20px;
+        overflow: clip;
+    }
+    .el-house > svg,
+    .el-house > div {
+        width: 108%;
+        margin-left: -8%;
+    }
+    .el-house > div {
+        position: absolute;
+        inset: 0;
+    }
+    .el-house button {
+        padding: 4px 6px;
+        font-size: 0.8125rem;
+    }
+    .el-job {
+        min-height: 200px;
+    }
+    .el-charge th {
+        display: block;
+        width: auto;
+        padding-bottom: 0;
+    }
+    .el-charge td {
+        padding-top: 4px;
+    }
+    .el-who > div {
+        padding: 0;
+    }
+    .el-list thead th,
+    .el-list tbody :is(th, td),
+    .el-count {
+        padding-inline: 10px;
+    }
+    .el-list tbody :is(th, td) {
+        font-size: 1rem;
+    }
+    .el-slots > div {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .el-slots > div > span {
+        grid-column: 1 / -1;
+    }
+    .el-kind {
+        display: flex;
+    }
+    .el-kind button {
+        flex: 1;
+        padding: 0 10px;
+    }
+}

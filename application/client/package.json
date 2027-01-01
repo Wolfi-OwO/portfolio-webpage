@@ -28,9 +28,15 @@
     "test": "node --test \"src/**/*.test.mjs\""
   },
   "dependencies": {
+    "@fontsource-variable/commissioner": "^6.0.2",
+    "@fontsource-variable/epilogue": "^6.0.2",
+    "@fontsource-variable/familjen-grotesk": "^6.0.2",
+    "@fontsource-variable/gabarito": "^6.0.1",
+    "@fontsource-variable/mulish": "^6.0.2",
     "@fontsource/jetbrains-mono": "^6.0.1",
     "@fontsource/newsreader": "^6.0.2",
     "@fontsource/schibsted-grotesk": "^6.0.1",
+    "@fontsource/tenor-sans": "^6.0.0",
     "@heroicons/react": "^2.0.18",
     "@lucasmarkes/hairline": "^0.5.1",
     "@simplewebauthn/browser": "^14.2.0",

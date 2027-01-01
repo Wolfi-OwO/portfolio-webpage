@@ -1,0 +1,654 @@
+.sx-joiner {
+    --ink: #24392f;
+    --bg: #edf1ea;
+    --body: 'Familjen Grotesk Variable', system-ui, sans-serif;
+    --display: 'Familjen Grotesk Variable', system-ui, sans-serif;
+    --accent: #3d6245;
+    --accent-2: #2f4e37;
+    --on-accent: #f7faf4;
+    --soft: #dbe4d7;
+    --soft-2: #cddac8;
+    --edge: #7c9080;
+    --field: #f8faf6;
+    --floor: #d5dfd1;
+    --r: 6px;
+    accent-color: var(--accent);
+}
+.sx-joiner :is(h1, h2) {
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.04;
+}
+.sx-joiner h1 {
+    font-size: clamp(2.5rem, min(5vw, 9vh), 4.5rem);
+}
+.sx-joiner h2 {
+    font-size: clamp(1.9rem, 3.4vw, 3rem);
+}
+.sx-joiner h3 {
+    font-size: 1.3125rem;
+    font-weight: 600;
+    line-height: 1.25;
+}
+.sx-joiner .sx-brand {
+    font-weight: 600;
+}
+.sx-joiner :is(main, .jo-foot) a:not(.sx-btn) {
+    color: var(--accent);
+    text-underline-offset: 4px;
+    font-weight: 600;
+}
+
+/* Drawing */
+.jo-table {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+.jo-floor {
+    fill: var(--floor);
+}
+.jo-wood :is(rect, path) {
+    transition: fill 220ms ease;
+}
+.jo-drawer {
+    transition: opacity 200ms ease;
+}
+.jo-dim {
+    font: 600 19px var(--body);
+    fill: var(--ink);
+    font-variant-numeric: tabular-nums;
+}
+.jo-sheet .jo-dim {
+    font-size: 13px;
+}
+.jo-grip {
+    cursor: ew-resize;
+    touch-action: none;
+}
+.jo-grip circle {
+    transition: fill 160ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+    .jo-grip:hover circle:nth-child(2) {
+        fill: var(--accent-2);
+    }
+}
+
+.jo-hero {
+    overflow: clip;
+    background: linear-gradient(var(--bg), var(--bg));
+}
+.jo-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+    column-gap: 24px;
+    padding-block: 24px 36px;
+}
+.jo-hero-text {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: 20px;
+    padding-top: 28px;
+}
+.jo-hero-text > p:first-of-type {
+    max-width: 34ch;
+    font-size: 1.1875rem;
+    line-height: 1.5;
+}
+.jo-price {
+    display: grid;
+    gap: 2px;
+}
+.jo-price strong {
+    font-size: 1.625rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    font-variant-numeric: tabular-nums;
+}
+.jo-price span {
+    font-size: 0.9375rem;
+}
+
+.jo-controls {
+    position: relative;
+    z-index: 1;
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(200px, 1fr) auto auto;
+    align-items: end;
+    gap: 16px 48px;
+    padding-top: 20px;
+}
+.jo-length {
+    display: grid;
+    gap: 4px;
+}
+.jo-length span {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 600;
+}
+.jo-length output {
+    font-variant-numeric: tabular-nums;
+}
+.jo-woods {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+.jo-woods legend {
+    padding: 0;
+    font-weight: 600;
+}
+.jo-woods label {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 44px;
+    cursor: pointer;
+}
+.jo-woods input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    margin: 0;
+    cursor: pointer;
+}
+.jo-woods svg {
+    border-radius: 3px;
+    outline: 2px solid transparent;
+    outline-offset: 3px;
+    transition: outline-color 160ms ease;
+}
+.jo-woods input:checked + svg {
+    outline-color: var(--ink);
+}
+.jo-woods input:checked ~ span {
+    font-weight: 600;
+}
+.jo-woods input:focus-visible + svg {
+    outline: 3px solid var(--accent);
+}
+.jo-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    cursor: pointer;
+}
+.jo-check input {
+    width: 24px;
+    height: 24px;
+    margin: 0;
+}
+
+.jo-plane {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+    background: #dfe1e6;
+}
+.jo-plane img {
+    height: clamp(320px, 44vw, 640px);
+}
+.jo-plane div {
+    display: grid;
+    gap: 18px;
+    padding: 40px clamp(20px, 5vw, 88px);
+    max-width: 620px;
+}
+
+.jo-build {
+    padding-block: clamp(64px, 8vw, 112px);
+}
+.jo-room {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 12px;
+    overflow: visible;
+}
+.jo-build-text {
+    display: grid;
+    grid-template-columns: 440fr 210fr 370fr;
+    gap: 24px 70px;
+    padding-top: 20px;
+}
+.jo-build-text p {
+    max-width: 34ch;
+}
+.jo-build-text a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+}
+
+.jo-planks {
+    overflow: clip;
+    padding-bottom: clamp(72px, 9vw, 120px);
+}
+.jo-planks h2 {
+    margin-block: 0 32px;
+    margin-inline: auto;
+}
+.jo-plank {
+    position: relative;
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    align-items: center;
+    min-height: 104px;
+    margin-top: 6px;
+    padding: 18px 40px 18px max(20px, (100 * var(--sx-vw) - 1160px) / 2);
+    color: #2c1c10;
+}
+.jo-plank svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+.jo-plank :is(h3, p) {
+    position: relative;
+}
+.jo-plank h3 {
+    font-size: 1.75rem;
+}
+.jo-plank p {
+    max-width: 46ch;
+    font-weight: 500;
+}
+.jo-plank-larch {
+    margin-right: 4vw;
+}
+.jo-plank-oak {
+    margin-right: 17vw;
+}
+.jo-plank-ash {
+    margin-right: 9vw;
+}
+.jo-plank-walnut {
+    margin-right: 25vw;
+    color: #f6ece2;
+}
+
+.jo-steps {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: 32px clamp(28px, 6vw, 88px);
+    padding-bottom: clamp(72px, 9vw, 128px);
+}
+.jo-steps dl {
+    margin: 0;
+}
+.jo-steps dl div {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: 4px 24px;
+    padding-block: 18px;
+}
+.jo-steps dl div + div {
+    border-top: 1.5px solid var(--soft-2);
+}
+.jo-steps dt {
+    font-weight: 600;
+}
+.jo-steps dd {
+    margin: 0;
+    max-width: 48ch;
+}
+
+.jo-repair {
+    background: #cfdac9;
+}
+.jo-repair .sx-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    gap: clamp(28px, 7vw, 110px);
+    align-items: center;
+}
+.jo-repair img {
+    height: clamp(380px, 46vw, 600px);
+}
+.jo-repair p {
+    max-width: 54ch;
+    margin-top: 18px;
+}
+
+.jo-prices {
+    padding-block: clamp(72px, 9vw, 128px);
+}
+.jo-prices table {
+    width: 100%;
+    margin-top: 28px;
+    border-collapse: collapse;
+    font-size: clamp(1.125rem, 2vw, 1.5rem);
+}
+.jo-prices :is(th, td) {
+    padding: 14px 0;
+    border-bottom: 1.5px solid var(--soft-2);
+    text-align: left;
+    font-weight: 400;
+}
+.jo-prices td {
+    text-align: right;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.jo-visit {
+    padding-bottom: clamp(72px, 9vw, 120px);
+}
+.jo-visit img {
+    height: clamp(260px, 38vw, 500px);
+    border-radius: var(--r);
+}
+.jo-visit div {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 16px 40px;
+    padding-top: 32px;
+}
+.jo-visit .sx-btn {
+    grid-column: 2;
+    justify-self: start;
+}
+
+.jo-foot {
+    padding-block: 24px 32px;
+    background: #24392f;
+    color: #e2eadf;
+}
+.sx-joiner .jo-foot a:not(.sx-btn) {
+    color: #cfe0cd;
+    font-weight: 400;
+}
+
+/* Furniture: one scale for all pieces, standing on one floor line */
+.jo-line {
+    padding-top: 40px;
+    background: linear-gradient(var(--bg) 0 0);
+}
+.jo-line h1 {
+    max-width: 16ch;
+}
+.jo-rooms {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 24px;
+}
+.jo-rooms button {
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1.5px solid var(--edge);
+    border-radius: var(--r);
+    background: transparent;
+    color: var(--ink);
+    font: 500 1rem var(--body);
+    cursor: pointer;
+    transition:
+        background-color 160ms ease,
+        color 160ms ease,
+        transform 160ms var(--sx-ease);
+}
+.jo-rooms button:active {
+    transform: scale(0.97);
+}
+.jo-rooms button[aria-pressed='true'] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--on-accent);
+}
+.jo-row {
+    --s: clamp(0.94px, 0.09vw, 1.3px);
+    margin-top: 32px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    background: linear-gradient(transparent calc(100% - 76px), var(--floor) 0);
+}
+.jo-row ul {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    width: max-content;
+    min-width: min(1160px, 100% - 40px);
+    margin: 0 auto;
+    padding: 0 20px;
+    list-style: none;
+}
+.jo-row li {
+    transition: opacity 220ms ease;
+}
+.jo-row li[data-off='true'] {
+    opacity: 0.18;
+}
+.jo-row button {
+    display: grid;
+    justify-items: center;
+    min-width: 84px;
+    padding: 8px 0 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    font: 500 1rem/1.25 var(--body);
+    cursor: pointer;
+}
+.jo-row button:disabled {
+    cursor: default;
+}
+.jo-row svg {
+    width: calc((var(--w) + 10) * var(--s));
+    height: calc((var(--h) + 1) * var(--s));
+    transition: transform 200ms var(--sx-ease);
+    transform-origin: bottom;
+}
+.jo-row button span {
+    display: grid;
+    place-items: center;
+    height: 76px;
+}
+.jo-row button[aria-pressed='true'] span {
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+}
+@media (hover: hover) and (pointer: fine) {
+    .jo-row button:not(:disabled):hover svg {
+        transform: scale(1.03);
+    }
+}
+.jo-open {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 32px clamp(28px, 6vw, 80px);
+    align-items: center;
+    padding-block: clamp(56px, 7vw, 96px);
+}
+.jo-open > div {
+    display: grid;
+    justify-items: start;
+    gap: 18px;
+}
+.jo-sheet {
+    width: 100%;
+    height: clamp(260px, 30vw, 400px);
+}
+.jo-care {
+    position: relative;
+    display: grid;
+}
+.jo-care > * {
+    grid-area: 1 / 1;
+}
+.jo-care img {
+    height: clamp(420px, 48vw, 640px);
+}
+.jo-care .sx-wrap {
+    align-self: end;
+    justify-self: center;
+    display: grid;
+    gap: 10px;
+    padding-bottom: 36px;
+    color: #fbf3e6;
+}
+.jo-care .sx-wrap > * {
+    width: fit-content;
+    max-width: 36ch;
+}
+.jo-care::before {
+    content: '';
+    grid-area: 1 / 1;
+    z-index: 1;
+    background: linear-gradient(transparent 35%, rgb(24 14 6 / 0.82));
+}
+.jo-care .sx-wrap {
+    z-index: 2;
+}
+
+/* Enquiry */
+.jo-ask {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 48px clamp(32px, 6vw, 88px);
+    padding-block: 36px 88px;
+    align-items: start;
+}
+.jo-ask-sheet {
+    --floor: transparent;
+    display: grid;
+    gap: 16px;
+}
+.jo-ask-sheet h1 {
+    font-size: clamp(2.4rem, 4.4vw, 3.75rem);
+}
+.jo-ask-sheet .jo-controls {
+    grid-template-columns: 1fr auto;
+    gap: 12px 32px;
+}
+.jo-ask-sheet .jo-length {
+    grid-column: 1 / -1;
+}
+.jo-ask-form {
+    padding: clamp(20px, 3vw, 36px);
+    border-radius: 12px;
+    background: var(--soft);
+}
+.jo-ask-form h2 {
+    margin-bottom: 24px;
+    font-size: 1.75rem;
+    line-height: 1.12;
+}
+.jo-ask-form .sx-done {
+    padding: 0;
+}
+.jo-next {
+    padding-block: 56px;
+    background: #cfdac9;
+}
+.jo-next .sx-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 16px 40px;
+    align-items: baseline;
+}
+
+@media (max-width: 960px) {
+    .jo-dim {
+        font-size: 22px;
+    }
+    .jo-sheet .jo-dim {
+        font-size: 16px;
+    }
+    .jo-controls {
+        grid-template-columns: 1fr auto;
+    }
+    .jo-woods {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+}
+@media (max-width: 760px) {
+    .jo-hero-grid,
+    .jo-plane,
+    .jo-steps,
+    .jo-repair .sx-wrap,
+    .jo-open,
+    .jo-ask,
+    .jo-visit div,
+    .jo-next .sx-wrap {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .jo-hero-grid {
+        padding-top: 8px;
+    }
+    .jo-hero-text {
+        gap: 12px;
+        padding-top: 8px;
+    }
+    .jo-hero-text > p:first-of-type {
+        font-size: 1.0625rem;
+    }
+    .jo-dim {
+        font-size: 30px;
+    }
+    .jo-sheet .jo-dim {
+        font-size: 17px;
+    }
+    .jo-grip {
+        scale: 1.5;
+    }
+    .jo-woods {
+        gap: 0 18px;
+    }
+    .jo-build {
+        overflow: clip;
+    }
+    .jo-room {
+        width: 215%;
+        max-width: none;
+    }
+    .jo-build-text {
+        grid-template-columns: 1fr;
+    }
+    .jo-plank {
+        grid-template-columns: 1fr;
+        gap: 2px;
+        padding-inline: 16px;
+    }
+    .jo-plank-oak,
+    .jo-plank-walnut {
+        margin-right: 8vw;
+    }
+    .jo-steps dl div {
+        grid-template-columns: 1fr;
+    }
+    .jo-repair .sx-wrap {
+        padding-top: 48px;
+    }
+    .jo-repair img {
+        width: calc(100% + 32px);
+        margin-inline: -16px;
+        max-width: none;
+    }
+    .jo-visit .sx-btn {
+        grid-column: 1;
+    }
+    .jo-ask-form {
+        margin-inline: -4px;
+    }
+}

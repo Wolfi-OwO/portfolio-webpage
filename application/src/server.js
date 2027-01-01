@@ -38,6 +38,7 @@ import { publicCache } from './middlewares/cache.js';
 import { staticFileLimiter } from './middlewares/static-file-limit.js';
 import { apiRootLinks } from './utils/hateoas.js';
 import { KNOWN_CLIENT_ROUTES } from './client-routes.js';
+import { isShowcaseExample } from './seo/showcase.js';
 import { servePublicPage } from './seo/serve.js';
 import { isStatusHost, renderStatusPage, statusRobots, statusSitemap } from './seo/status-host.js';
 
@@ -161,6 +162,9 @@ const ASSETS_DIST = path.join(CLIENT_DIST, 'assets') + path.sep;
 app.use(
     express.static(CLIENT_DIST, {
         index: false,
+        // public/blog and public/showcase hold images. Without this, /blog and /showcase answer 301 to a
+        // trailing slash, which is not the canonical address of the page.
+        redirect: false,
         setHeaders: (res, filePath) => {
             // Vite content-hashes every filename under assets/ (e.g.
             // src-iZnCNtKj.js), so a changed file is always a NEW url — the
@@ -200,6 +204,9 @@ const PRIVATE_PATH = /^\/(de\/)?(secret|admin)(\/|$)/i;
 app.use((req, res, next) => {
     if (PRIVATE_PATH.test(req.path) || req.path.startsWith('/api/')) {
         res.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
+    } else if (isShowcaseExample(req.path)) {
+        // The example businesses are invented, so they must not turn up as search results. Their overview page may.
+        res.set('X-Robots-Tag', 'noindex');
     }
     next();
 });

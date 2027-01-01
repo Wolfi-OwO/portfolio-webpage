@@ -404,6 +404,7 @@ html:not(.dark) {
 @media (min-width: 6000px) and (min-height: 3000px) {
     html #root {
         zoom: 2.6;
+        --page-zoom: 2.6;
     }
 }
 /* The longest message ("too many attempts") runs to two lines. */

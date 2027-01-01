@@ -1,6 +1,7 @@
 import { CASE_STUDIES, INDEX_COPY, studyBySlug } from './case-studies.js';
 import { BLOG_POSTS, BLOG_COPY, postBySlug, paragraphs } from './blog.js';
 import { SEGMENT_COPY, segmentBySlug } from './segments.js';
+import { SHOWCASE_COPY, SHOWCASE_SITES } from './showcase.js';
 import { SITE_NAME, ORIGIN, PUBLIC_ROUTES, META, COPY } from './pages.js';
 
 // Pure functions, no database and no files: they turn a template, a route and some records into the HTML
@@ -175,6 +176,22 @@ function renderSegment(route, locale) {
     );
 }
 
+function renderShowcase(locale) {
+    const copy = SHOWCASE_COPY[locale];
+    const base = locale === 'de' ? '/de/showcase' : '/showcase';
+    return (
+        `<h1>${esc(copy.heading)}</h1><p>${esc(copy.intro)}</p>` +
+        SHOWCASE_SITES.map(
+            (s) =>
+                `<h2>${esc(s[locale].heading)}</h2><p>${esc(s[locale].idea)}</p>` +
+                `<p><a href="${base}/${s.slug}">${esc(s[locale].trade)}, ${esc(s.name)}</a></p>`,
+        ).join('') +
+        `<h2>${esc(copy.costHeading)}</h2><dl>` +
+        copy.cost.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('') +
+        `</dl><p>${esc(copy.costNote)}</p><h2>${esc(copy.askHeading)}</h2><p>${esc(copy.ask)}</p>`
+    );
+}
+
 // Same list as the career page component; the first HTML needs real outbound links too.
 const CAREER_LINKS = [
     ['https://www.linkedin.com/in/kofler-phillip-8666ab338/', 'LinkedIn'],
@@ -185,6 +202,7 @@ const CAREER_LINKS = [
 function renderBody(route, locale, data) {
     if (route.startsWith('/for/')) return renderSegment(route, locale);
     if (route === '/blog' || route.startsWith('/blog/')) return renderBlog(route, locale);
+    if (route === '/showcase') return renderShowcase(locale);
     if (route === '/case-studies' || route.startsWith('/case-studies/'))
         return renderCaseStudy(route, locale);
     const { services = [], projects = [], career = [], techNames = {} } = data;

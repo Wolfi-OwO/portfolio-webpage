@@ -8,6 +8,7 @@ Not related to WOOFi, the crypto exchange protocol by WOO Network.
 - [Home](https://www.woofi-developments.at/): who I am and what I build
 - [Services](https://www.woofi-developments.at/services): websites, web apps and Android apps, with plain starting prices
 - [Projects](https://www.woofi-developments.at/projects): the products and what each one does
+- [Example websites](https://www.woofi-developments.at/showcase): five complete example websites for invented small businesses, to show what a website could look like
 - [Case studies](https://www.woofi-developments.at/case-studies): how Burrow, NetViz and Metrion were built
 - [Contact](https://www.woofi-developments.at/contact): write with a few lines about what the thing should do
 - [Deutsch](https://www.woofi-developments.at/de): the same site in German

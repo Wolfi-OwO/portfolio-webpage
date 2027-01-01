@@ -1,0 +1,659 @@
+.sx-painter {
+    --ink: #1e2a33;
+    --bg: #9dbdd3;
+    --body: 'Epilogue Variable', system-ui, sans-serif;
+    --display: 'Epilogue Variable', system-ui, sans-serif;
+    --accent: #1e2a33;
+    --accent-2: #33434f;
+    --on-accent: #f7f6ee;
+    --soft: #d3e0e8;
+    --soft-2: #c0d0da;
+    --edge: #5c6d78;
+    --field: #f7f9f8;
+    --r: 6px;
+}
+/* These depend on the wall, so they are set where the wall is known. */
+.pa {
+    --bg: var(--wall);
+    --accent: var(--ink);
+    --accent-2: color-mix(in oklab, var(--ink) 84%, var(--wall));
+    --on-accent: var(--wall);
+    --soft: color-mix(in oklab, var(--ink) 9%, var(--wall));
+    --soft-2: color-mix(in oklab, var(--ink) 16%, var(--wall));
+    --edge: color-mix(in oklab, var(--ink) 66%, var(--wall));
+    --track: color-mix(in oklab, var(--ink) 40%, var(--wall));
+    --field: var(--soft);
+    --focus: var(--ink);
+    --bad: var(--ink);
+    position: relative;
+    isolation: isolate;
+    background: var(--wall);
+    color: var(--ink);
+    accent-color: var(--ink);
+    transition: color 240ms ease;
+}
+.pa-paint {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+}
+.pa-paint i {
+    margin-right: -1px;
+    transform-origin: top;
+    animation: pa-roll 300ms var(--sx-ease) calc(var(--i) * 55ms) both;
+}
+.pa-paint i:nth-child(even) {
+    transform-origin: bottom;
+}
+@keyframes pa-roll {
+    from {
+        transform: scaleY(0);
+    }
+}
+@keyframes pa-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+.pa :is(h1, h2) {
+    font-weight: 650;
+    letter-spacing: -0.035em;
+    line-height: 1.04;
+}
+.pa h1 {
+    max-width: 13ch;
+    font-size: clamp(2.5rem, min(5.6vw, 10vh), 5rem);
+}
+.pa h2 {
+    font-size: clamp(2.125rem, 4.2vw, 3.5rem);
+}
+.pa h3 {
+    font-size: 1.5rem;
+    font-weight: 650;
+}
+.pa .sx-brand {
+    font-size: 1.1875rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+}
+
+.pa-hero {
+    display: grid;
+    /* The room drawing is wider than a phone. An auto column would grow with it and push the text off screen. */
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    min-height: min(calc(calc(100 * var(--sx-svh)) - 104px), 860px);
+}
+.pa-hero > .sx-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    gap: 28px 40px;
+    align-items: end;
+    padding-top: 24px;
+}
+.pa-hero-side {
+    display: grid;
+    justify-items: start;
+    gap: 18px;
+}
+.pa-hero-side p {
+    font-size: 1.125rem;
+}
+.pa-hero,
+.pa-house {
+    overflow-x: clip;
+}
+/* Sized by height and centred, so furniture is never cut at the top. Floor and skirting run on past both sides. */
+.pa-room {
+    display: block;
+    align-self: end;
+    justify-self: center;
+    width: auto;
+    max-width: none;
+    height: clamp(200px, min(40vh, 27vw), 330px);
+    aspect-ratio: 1200 / 330;
+    margin-top: 20px;
+    overflow: visible;
+}
+
+.pa-swatches {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 10px;
+}
+.pa-swatches button {
+    display: grid;
+    gap: 10px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: 550 0.9375rem/1.2 var(--body);
+    text-align: left;
+    cursor: pointer;
+}
+.pa-swatches i {
+    height: 52px;
+    border-radius: var(--r);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 38%, transparent);
+    transition: transform 160ms var(--sx-ease);
+}
+.pa-swatches button[aria-pressed='true'] i {
+    box-shadow:
+        inset 0 0 0 1px var(--ink),
+        0 0 0 3px var(--wall),
+        0 0 0 6px var(--ink);
+}
+.pa-swatches button[aria-pressed='true'] span {
+    font-weight: 700;
+}
+.pa-swatches button:active i {
+    transform: scale(0.97);
+}
+@media (hover: hover) and (pointer: fine) {
+    .pa-swatches button:not([aria-pressed='true']):hover i {
+        transform: translateY(-3px);
+    }
+}
+
+.pa-light {
+    padding-top: clamp(64px, 9vw, 128px);
+}
+.pa-light .sx-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 16px 40px;
+    align-items: end;
+    padding-bottom: 32px;
+}
+.pa-light ul {
+    display: grid;
+    grid-template-columns: 2fr 3fr 2fr 1.4fr;
+    height: clamp(300px, 42vw, 520px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.pa-light li {
+    display: flex;
+    align-items: end;
+    padding: 16px;
+}
+.pa-light li span {
+    padding: 6px 10px;
+    border-radius: 4px;
+    background: #f7f6ee;
+    color: #1e2a33;
+    font-weight: 550;
+    line-height: 1.3;
+}
+
+.pa-front {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 32px clamp(32px, 7vw, 104px);
+    align-items: center;
+    padding-block: clamp(72px, 10vw, 144px);
+}
+.pa-front img {
+    height: clamp(460px, 58vw, 760px);
+}
+.pa-front > div {
+    display: grid;
+    justify-items: start;
+    gap: 22px;
+}
+
+.pa-paper {
+    --ink: #1e2a33;
+    --wall: #f1f4f3;
+    --bg: #f1f4f3;
+    --accent: #1e2a33;
+    --accent-2: #33434f;
+    --on-accent: #f7f6ee;
+    --edge: #64757f;
+    --field: #fafcfb;
+    --bad: #9a2f22;
+    --focus: #1d5c6e;
+    padding-block: clamp(64px, 8vw, 112px);
+    background: var(--bg);
+    color: var(--ink);
+}
+.pa-table {
+    overflow-x: auto;
+    margin-top: 32px;
+}
+.pa-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.pa-table :is(th, td) {
+    padding: 18px 20px 18px 0;
+    text-align: left;
+    vertical-align: baseline;
+}
+.pa-table thead th {
+    padding-block: 0 10px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+}
+.pa-table tbody tr {
+    border-top: 1px solid #c3ced2;
+}
+.pa-table tbody th {
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 650;
+    letter-spacing: -0.03em;
+}
+.pa-table :is(th, td):last-child {
+    padding-right: 0;
+    text-align: right;
+}
+.pa-table tbody td:last-child {
+    font-size: 1.25rem;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+}
+
+.pa-days {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px clamp(32px, 6vw, 88px);
+    padding-block: clamp(72px, 9vw, 128px);
+}
+.pa-days h2 {
+    grid-column: 1 / -1;
+    padding-bottom: 12px;
+}
+.pa-days ul {
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+}
+.pa-days li {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    padding-block: 14px;
+    border-top: 1px solid color-mix(in oklab, var(--ink) 45%, transparent);
+    font-size: 1.125rem;
+}
+.pa-days li span {
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+}
+
+.pa-tools {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: end;
+}
+.pa-tools > div {
+    display: grid;
+    gap: 20px;
+    padding: 48px clamp(20px, 5vw, 72px) 64px max(60px, calc((100 * var(--sx-vw) - 1160px) / 2));
+}
+.pa-tools img {
+    height: clamp(400px, 48vw, 680px);
+}
+
+.pa-end {
+    display: grid;
+    justify-items: start;
+    gap: 20px;
+    padding-block: clamp(72px, 10vw, 144px);
+}
+.pa-end h2 {
+    font-size: clamp(2.5rem, 6.4vw, 5.25rem);
+}
+.pa-foot {
+    padding-block: 28px 32px;
+    border-top: 1px solid color-mix(in oklab, var(--ink) 45%, transparent);
+}
+
+/* House fronts */
+.pa-house {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 32px clamp(28px, 5vw, 72px);
+    align-items: end;
+    padding-inline: max(20px, calc((100 * var(--sx-vw) - 1240px) / 2));
+}
+.pa-facade {
+    display: block;
+    overflow: visible;
+    width: 100%;
+    height: auto;
+    max-height: calc(calc(100 * var(--sx-svh)) - 110px);
+}
+.pa-tone {
+    transition: fill 240ms ease;
+}
+.pa-panel {
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: 18px;
+    align-self: center;
+    position: relative;
+    padding-block: 16px 88px;
+}
+.pa-panel h1 {
+    font-size: clamp(2.25rem, 3.8vw, 3.5rem);
+}
+.pa-pairs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.pa-pairs button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 6px 14px 6px 8px;
+    border: 1px solid var(--edge);
+    border-radius: var(--r);
+    background: transparent;
+    color: inherit;
+    font: 550 0.9375rem var(--body);
+    cursor: pointer;
+}
+.pa-pairs button[aria-pressed='true'] {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--wall);
+}
+.pa-panel fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+.pa-panel legend {
+    float: left;
+    width: 5rem;
+    font-weight: 650;
+}
+.pa-panel fieldset label {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--r);
+    box-shadow: inset 0 0 0 1px rgb(30 42 51 / 0.4);
+    cursor: pointer;
+}
+.pa-panel fieldset input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+.pa-panel fieldset label:has(:checked) {
+    box-shadow:
+        0 0 0 3px var(--wall),
+        0 0 0 5px var(--ink);
+}
+.pa-panel fieldset label:has(:focus-visible) {
+    outline: 3px solid #1d5c6e;
+    outline-offset: 6px;
+}
+
+/* Price */
+.pa-calc {
+    display: grid;
+    gap: 28px;
+    padding-block: 24px 72px;
+}
+.pa-calc h1 {
+    max-width: none;
+    font-size: clamp(2.25rem, 5vw, 4rem);
+}
+.pa-unfold {
+    display: block;
+    width: 100%;
+    height: clamp(120px, 24vh, 220px);
+}
+.pa-unfold text {
+    fill: currentColor;
+    font: 600 15px var(--body);
+}
+.pa-calc-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 3fr) minmax(0, 4fr);
+    gap: 24px clamp(24px, 4vw, 56px);
+}
+.pa-sliders {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 28px;
+}
+.pa-sliders label {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    font-weight: 600;
+}
+.pa-sliders output {
+    font-variant-numeric: tabular-nums;
+}
+.pa-sliders input {
+    grid-column: 1 / -1;
+    width: 100%;
+}
+.pa-choice {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+}
+.pa-choice > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+.pa-choice button {
+    min-height: 48px;
+    border: 1px solid var(--ink);
+    background: transparent;
+    color: inherit;
+    font: 600 1rem var(--body);
+    cursor: pointer;
+}
+.pa-choice button:first-child {
+    border-radius: var(--r) 0 0 var(--r);
+    border-right: 0;
+}
+.pa-choice button:last-child {
+    border-radius: 0 var(--r) var(--r) 0;
+}
+.pa-choice button[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--wall);
+}
+.pa-choice label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    font-weight: 600;
+}
+.pa-choice input {
+    width: 24px;
+    height: 24px;
+    margin: 0;
+}
+.pa-sum strong {
+    display: block;
+    font-size: clamp(3rem, 5.6vw, 4.75rem);
+    font-weight: 650;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+.pa-sum p {
+    padding-top: 10px;
+}
+.pa-ask .sx-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: 36px clamp(32px, 7vw, 104px);
+    align-items: start;
+}
+.pa-ask .sx-wrap > div {
+    display: grid;
+    gap: 18px;
+}
+
+@media (max-width: 1000px) {
+    .pa-house {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .pa-facade {
+        max-height: calc(48 * var(--sx-svh));
+    }
+    .pa-calc-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .pa-sliders {
+        grid-column: 1 / -1;
+    }
+}
+@media (max-width: 760px) {
+    .pa-hero > .sx-wrap,
+    .pa-light .sx-wrap,
+    .pa-front,
+    .pa-days,
+    .pa-tools,
+    .pa-ask .sx-wrap {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .pa-hero {
+        min-height: 0;
+    }
+    .pa-hero > .sx-wrap {
+        gap: 20px;
+        padding-top: 12px;
+    }
+    .pa-hero-side {
+        gap: 14px;
+    }
+    .pa-hero-side p {
+        font-size: 1rem;
+    }
+    .pa-swatches {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px 10px;
+    }
+    .pa-swatches i {
+        height: 44px;
+    }
+    .pa-room {
+        justify-self: start;
+        height: 180px;
+    }
+    .pa-panel {
+        padding-bottom: 48px;
+    }
+    .pa-panel fieldset {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 44px));
+        width: 100%;
+    }
+    .pa-panel legend {
+        float: none;
+        width: auto;
+        padding-bottom: 6px;
+    }
+    .pa-panel fieldset label {
+        width: auto;
+    }
+    .pa-light ul {
+        grid-template-columns: 1fr 1fr;
+        grid-auto-rows: 1fr;
+        height: 420px;
+    }
+    .pa-front img {
+        height: 440px;
+    }
+    .pa-tools > div {
+        padding: 0 20px 40px;
+        justify-self: start;
+    }
+    .pa-table {
+        overflow: visible;
+    }
+    .pa-table table,
+    .pa-table tbody {
+        display: block;
+    }
+    .pa-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+    .pa-table tbody tr {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 2px 16px;
+        padding-block: 16px;
+    }
+    .pa-table tbody :is(th, td) {
+        padding: 0;
+    }
+    .pa-table tbody td {
+        grid-column: 1 / -1;
+    }
+    .pa-table tbody td:last-child {
+        grid-area: 1 / 2;
+        align-self: center;
+    }
+    .pa-sliders {
+        gap: 10px 20px;
+    }
+    .pa-unfold {
+        height: 96px;
+    }
+}
+/* Below this the price and the paint switch need the full row each. */
+@media (max-width: 420px) {
+    .pa-swatches {
+        column-gap: 6px;
+    }
+    .pa-swatches span {
+        font-size: clamp(0.75rem, 3.9vw, 0.9375rem);
+        letter-spacing: -0.01em;
+    }
+    /* A thinner ring, so it ends before the next shade. */
+    .pa-swatches button[aria-pressed='true'] i {
+        box-shadow:
+            inset 0 0 0 1px var(--ink),
+            0 0 0 2px var(--wall),
+            0 0 0 4px var(--ink);
+    }
+    /* Too small to read in the drawing here; the sliders below say the same. */
+    .pa-unfold text {
+        display: none;
+    }
+    .pa-choice,
+    .pa-sum {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pa-paint i {
+        animation: pa-fade 200ms ease both;
+    }
+    .pa-swatches i {
+        transition: none;
+    }
+}

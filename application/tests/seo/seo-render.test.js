@@ -16,6 +16,7 @@ import {
 import { PUBLIC_ROUTES, META } from '../../src/seo/pages.js';
 import { BLOG_ROUTES } from '../../src/seo/blog.js';
 import { SEGMENT_ROUTES } from '../../src/seo/segments.js';
+import { SHOWCASE_EXAMPLE_ROUTES, SHOWCASE_SITES } from '../../src/seo/showcase.js';
 
 /* ***************** DECLARE testfunctions *********************** */
 // The real source template, so a change to client/index.html that breaks a replacement fails here
@@ -331,5 +332,25 @@ describe('brand search', function () {
             'https://dev.to/wolfiowo',
         ]);
         assert.deepStrictEqual(data.alternateName, ['Woofi-Developments', 'woofi-developments.at']);
+    });
+});
+
+describe('showcase', function () {
+    for (const [locale, base] of [
+        ['en', '/showcase'],
+        ['de', '/de/showcase'],
+    ]) {
+        it(`the ${locale} overview links every example site`, function () {
+            const html = renderBody('/showcase', locale);
+            for (const site of SHOWCASE_SITES) {
+                assert.ok(html.includes(`href="${base}/${site.slug}"`), site.slug);
+                assert.ok(html.includes(site.name), site.name);
+            }
+        });
+    }
+    it('keeps the example sites out of the public (indexed) pages', function () {
+        assert.ok(PUBLIC_ROUTES.includes('/showcase'));
+        for (const route of SHOWCASE_EXAMPLE_ROUTES)
+            assert.ok(!PUBLIC_ROUTES.includes(route), route);
     });
 });

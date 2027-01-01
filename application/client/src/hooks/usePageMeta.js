@@ -13,6 +13,7 @@ const TRANSLATED = new Set([
     '/projects',
     '/career',
     '/services',
+    '/showcase',
     '/contact',
     '/privacy-policy',
     '/impressum',
