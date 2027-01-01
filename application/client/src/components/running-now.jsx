@@ -25,14 +25,7 @@ const TEXT = defineMessages({
 // Anything else (pending, unknown) stays the neutral grey dot.
 // Never checked is not the same as down; anything else that is not fine must still show red.
 const DOT = { operational: 'ok', idle: 'ok', pending: '' };
-const ORDER = [
-    'Portfolio',
-    'Burrow',
-    'Metrion',
-    'Network Visualizer',
-    'ML Visualizer',
-    'Kontor',
-];
+const ORDER = ['Portfolio', 'Burrow', 'Metrion', 'Network Visualizer', 'ML Visualizer', 'Kontor'];
 
 function meanLatency(group) {
     const v = group.monitors.map((m) => m.latencyMs).filter((n) => Number.isFinite(n));

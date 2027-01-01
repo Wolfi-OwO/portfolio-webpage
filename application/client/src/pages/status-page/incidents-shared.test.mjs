@@ -36,10 +36,7 @@ const monitors = [
 const flat = collectIncidents(monitors);
 assert.equal(flat.length, 3);
 assert.ok(flat.every((inc) => inc.monitorName));
-assert.equal(
-    flat.find((inc) => inc.monitorName === 'Burrow' && inc.endedAt === null).group,
-    null,
-);
+assert.equal(flat.find((inc) => inc.monitorName === 'Burrow' && inc.endedAt === null).group, null);
 
 // sortByStartedAtDesc: newest first, does not mutate the input.
 const sorted = sortByStartedAtDesc(flat);
