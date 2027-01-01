@@ -79,14 +79,14 @@ export const SHOWCASE_SITES = [
         pages: ['pieces', 'ring-size'],
         en: {
             trade: 'Goldsmith',
-            heading: 'The screen measures your ring',
-            idea: 'Lay a ring on the screen and the site tells you its size. That is one phone call less for the workshop.',
+            heading: 'Two rings, priced while you choose',
+            idea: 'Pick the metal and the width and see the pair and its price. The site also measures a ring size on the screen.',
             title: 'Rings made at one bench',
         },
         de: {
             trade: 'Goldschmiede',
-            heading: 'Der Bildschirm misst deinen Ring',
-            idea: 'Ring auf den Bildschirm legen, Größe ablesen. Das spart der Werkstatt einen Anruf.',
+            heading: 'Zwei Ringe, mit Preis beim Auswählen',
+            idea: 'Metall und Breite wählen, Paar und Preis sofort sehen. Die Ringgröße lässt sich auch am Bildschirm messen.',
             title: 'Ringe von einer Werkbank',
         },
     },

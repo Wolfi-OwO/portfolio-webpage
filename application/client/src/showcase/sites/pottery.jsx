@@ -353,7 +353,7 @@ function FootMark() {
 
 export default function Pottery({ page }) {
     const t = useT();
-    const [glaze, setGlaze] = useState('ash');
+    const [glaze, setGlaze] = useState('celadon');
     const Page = page === 'courses' ? Courses : Shelf;
     return (
         <div className="po" data-glaze={glaze}>

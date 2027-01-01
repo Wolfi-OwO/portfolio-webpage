@@ -221,7 +221,7 @@
         height: 100%;
         min-height: 440px;
         object-fit: cover;
-        object-position: 0 40%;
+        object-position: 50% 100%;
     }
     .shw-electrician .shw-text,
     .shw-hotel .shw-text {
@@ -248,13 +248,13 @@
         height: 100%;
         min-height: 240px;
         object-fit: cover;
-        object-position: 72% 100%;
+        object-position: 20% 50%;
     }
     .shw-goldsmith .shw-pictures img {
         height: 100%;
         min-height: 420px;
         object-fit: cover;
-        object-position: 72% 100%;
+        object-position: 20% 50%;
     }
     .shw-goldsmith.shw-idea {
         grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
