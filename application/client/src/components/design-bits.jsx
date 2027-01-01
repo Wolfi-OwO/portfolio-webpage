@@ -44,6 +44,13 @@ export function ProjectCard({
                 <div className="pshot">
                     <img
                         src={shot}
+                        // A narrow copy for phones and 1x screens; the SVG covers scale on their own.
+                        srcSet={
+                            shot.endsWith('.webp')
+                                ? `${shot.replace('.webp', '-720.webp')} 720w, ${shot} 960w`
+                                : undefined
+                        }
+                        sizes="(max-width: 900px) 92vw, 420px"
                         alt={intl.formatMessage(
                             shot.endsWith('.svg')
                                 ? { id: 'project.coverAlt', defaultMessage: 'Cover of {title}' }
