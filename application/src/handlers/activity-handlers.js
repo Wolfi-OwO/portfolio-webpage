@@ -16,6 +16,9 @@ const DEFAULT_WINDOW_DAYS = 365;
 // The heatmap pages through history one window at a time; a request for a decade
 // at once would be a mistake, not a feature.
 const MAX_WINDOW_DAYS = 732;
+// Discontinued projects stay off the repository list. Filtered here because the sync job
+// stores every recently pushed repository, including archived ones.
+const HIDDEN_REPOS = ['nutrilens'];
 
 /* ***************** HELPERS ******************************* */
 
@@ -113,7 +116,10 @@ async function getActivity(req, res, next) {
             ContributionDayModel.find({
                 date: { $gte: dayKey(from), $lte: dayKey(to) },
             }).lean(),
-            ForgeRepoModel.find().sort({ lastActivity: -1 }).limit(8).lean(),
+            ForgeRepoModel.find({ name: { $nin: HIDDEN_REPOS } })
+                .sort({ lastActivity: -1 })
+                .limit(8)
+                .lean(),
             SyncStateModel.findOne({ key: 'contributions' }).lean(),
         ]);
 
