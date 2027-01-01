@@ -254,3 +254,44 @@
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
+/* On phones the example bar is two lines; a shorter reading card keeps both buttons on the first screen. */
+@media (max-width: 599px) {
+    .op-stage {
+        min-height: max(360px, 100 * var(--sx-svh) - 380px);
+    }
+}
+@media (max-width: 599px) and (max-height: 700px) {
+    .op-stage {
+        min-height: 300px;
+    }
+}
+@media (max-width: 599px) and (max-height: 700px) {
+    .op-blur,
+    .op-sharp {
+        padding-block: 8px;
+    }
+    .op-chart {
+        gap: 10px;
+    }
+    .op .op-big {
+        font-size: 2.75rem;
+    }
+    .op-l2 {
+        font-size: 1.25rem;
+    }
+    .op-l3,
+    .op-l4 {
+        font-size: 1rem;
+    }
+}
+@media (max-width: 359px) and (max-height: 600px) {
+    .op .op-big {
+        font-size: 2.25rem;
+    }
+    .op-l2,
+    .op-l3,
+    .op-l4 {
+        font-size: 0.9375rem;
+    }
+}
