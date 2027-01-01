@@ -111,14 +111,20 @@ function Frames() {
             <ul>
                 {SHAPES.map(([id, name, text]) => (
                     <li key={id}>
-                        <img
-                            key={colour}
-                            src={`/showcase/frame-${id}-${colour}.webp`}
-                            alt=""
-                            width="900"
-                            height="369"
-                            loading="lazy"
-                        />
+                        {/* All finishes are stacked, so a switch crossfades instead of loading first. */}
+                        <div className="op-stack">
+                            {COLOURS.map(([finish]) => (
+                                <img
+                                    key={finish}
+                                    className={finish === colour ? 'is-on' : undefined}
+                                    src={`/showcase/frame-${id}-${finish}.webp`}
+                                    alt=""
+                                    width="900"
+                                    height="369"
+                                    loading="lazy"
+                                />
+                            ))}
+                        </div>
                         <h3>{t(...name)}</h3>
                         <p>{t(...text)}</p>
                     </li>

@@ -268,16 +268,19 @@
     padding: 0;
     list-style: none;
 }
+.op-stack {
+    display: grid;
+}
 .op-frames li img {
+    grid-area: 1 / 1;
     width: 100%;
     height: auto;
     filter: drop-shadow(0 16px 12px rgb(18 26 110 / 0.22));
+    opacity: 0;
     transition: opacity 220ms var(--sx-ease);
 }
-@starting-style {
-    .op-frames li img {
-        opacity: 0;
-    }
+.op-frames li img.is-on {
+    opacity: 1;
 }
 .op-frames h3 {
     margin-top: 20px;

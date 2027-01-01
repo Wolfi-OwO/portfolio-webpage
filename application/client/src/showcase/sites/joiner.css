@@ -595,6 +595,12 @@
 .jo-care .sx-wrap p {
     max-width: 44ch;
 }
+/* On narrow screens the text wraps taller and reaches the bright part of the photo. */
+@media (max-width: 599px) {
+    .jo-care::before {
+        background: linear-gradient(transparent 10%, rgb(47 39 42 / 0.74) 52%, rgb(47 39 42 / 0.9));
+    }
+}
 
 /* Enquiry */
 .jo-ask {
