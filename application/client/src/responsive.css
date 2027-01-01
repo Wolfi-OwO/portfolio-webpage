@@ -1184,7 +1184,6 @@ html.dark .contact-mail {
     margin-bottom: 20px;
 }
 
-
 /* From a laptop up to the column's cap: overview pages use the whole width and start on the logo's edge (main's own gutter),
    instead of sitting in a centred column with 200px (1440) to 1400px (5120) of nothing on each side.
    Pages made for reading keep their measure and do not get this class. */
@@ -1199,7 +1198,6 @@ html.dark .contact-mail {
         }
     }
 }
-
 
 /* The list pages use the width with more cards in a row, not with bigger cards. Pages
    made of running text keep the narrow column, because long lines are hard to read. */
