@@ -137,14 +137,6 @@ const PROJECTS = [
         },
     },
     {
-        match: { title: 'Nutrilens' },
-        locale: 'de',
-        fields: {
-            description:
-                'KI-gestütztes Ernährungstagebuch: Das Handy auf eine Mahlzeit richten, in Sekunden eine Erkennung bekommen und sie mit einem persönlichen Ernährungsplan abgleichen, mit manueller Eingabe als Alternative und einer Verlaufsansicht für Gewicht und Kalorien.',
-        },
-    },
-    {
         match: { title: 'Metrion' },
         locale: 'de',
         fields: {

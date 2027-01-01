@@ -9,7 +9,6 @@ const LABEL = defineMessages({
     Burrow: { id: 'now.burrow', defaultMessage: 'private file drive' },
     Metrion: { id: 'now.metrion', defaultMessage: 'infrastructure metrics' },
     'Network Visualizer': { id: 'now.netviz', defaultMessage: 'network simulator' },
-    Nutrilens: { id: 'now.nutrilens', defaultMessage: 'nutrition tracking' },
     Portfolio: { id: 'now.portfolio', defaultMessage: 'this site' },
     'ML Visualizer': { id: 'now.ml', defaultMessage: 'machine learning lessons' },
     Kontor: { id: 'now.kontor', defaultMessage: 'back office for one person' },
@@ -31,7 +30,6 @@ const ORDER = [
     'Burrow',
     'Metrion',
     'Network Visualizer',
-    'Nutrilens',
     'ML Visualizer',
     'Kontor',
 ];

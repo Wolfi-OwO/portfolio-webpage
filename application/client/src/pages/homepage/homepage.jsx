@@ -148,7 +148,7 @@ export default function Homepage() {
     const [projects] = useApiList('/api/projects');
     const [technologies] = useApiList('/api/technologies');
     const tech = Object.fromEntries(technologies.map((t) => [t._id, t.tech]));
-    const featured = ['Metrion', 'NetViz', 'Nutrilens']
+    const featured = ['Metrion', 'NetViz', 'Burrow']
         .map((t) => projects.find((p) => p.title === t))
         .filter(Boolean)
         .map((p) => localize(p, intl.locale));

@@ -18,7 +18,6 @@ DRY = "--dry-run" in sys.argv
 
 APPS = [
     {"name": "netviz", "dir": "/opt/netviz", "compose": "docker-compose.prod.yml", "project": "netviz", "prefix": "netviz", "max": 4},
-    {"name": "nutrilens", "dir": "/opt/nutrilens", "compose": "docker-compose.prod.yml", "project": "nutrilens", "prefix": "nutrilens", "min": 3, "max": 4},
     # Two copies from the start: one Node process is one core, and at 500 users a single copy was full.
     # Burrow 1.29.1 hands unfinished uploads and unpacking over, so removing a copy loses nothing.
     {"name": "burrow", "dir": "/opt/burrow", "compose": "docker-compose.prod.yml", "project": "burrow", "prefix": "burrow", "min": 2, "max": 3, "slots": False},

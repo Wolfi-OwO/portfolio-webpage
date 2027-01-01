@@ -73,7 +73,7 @@ function getArmClient() {
 // that's fallen out of this list either way). Portfolio, status and
 // preussen-web left this list when they moved to the VPS on 2026-09-05.
 //
-// LATER: once netviz, dsai-containerapp and nutrilens also move off Azure,
+// LATER: once netviz and dsai-containerapp also move off Azure,
 // this becomes empty, resolveCheckMode() never returns 'arm', and the whole
 // ARM branch can be deleted outright: this Set, getArmClient,
 // latestProductionRevision, revisionIsUp, checkContainerAppMonitor, the

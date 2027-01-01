@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 // fabricates a status for something never actually checked (dishonest
 // status page). Run with: node --test --env-file=... (no framework, no DB —
 // pure function, no ensureConnected() needed).
-process.env.CONTAINER_APP_RESOURCE_GROUPS = 'netviz-rg,dsai-5bhif-app,nutrilens-rg';
+process.env.CONTAINER_APP_RESOURCE_GROUPS = 'netviz-rg,dsai-5bhif-app';
 const { resolveCheckMode } = await import('./checkMonitors.js');
 
 test('ARM-managed resource group -> arm, regardless of url', () => {

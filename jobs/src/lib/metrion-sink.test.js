@@ -24,7 +24,7 @@ test('add(): uptime.ok always emitted; uptime.latency only when runningStatus is
             };
 
             const sink = createMetrionSink();
-            const monitor = { name: 'Nutrilens', group: null, metrionKey: 'nutrilens' };
+            const monitor = { name: 'Burrow', group: null, metrionKey: 'burrow' };
             sink.add(monitor, { at: 1_700_000_000_000, ok: true, latencyMs: 42 }); // HTTP check -> latency
             sink.add(monitor, {
                 at: 1_700_000_000_000,
@@ -60,7 +60,7 @@ test('sink is a no-op when METRION_API_KEY is unset', async () => {
 
             const sink = createMetrionSink();
             sink.add(
-                { name: 'Nutrilens', group: null, metrionKey: 'nutrilens' },
+                { name: 'Burrow', group: null, metrionKey: 'burrow' },
                 { at: Date.now(), ok: true, latencyMs: 1 },
             );
             await sink.flush();
@@ -82,7 +82,7 @@ test('an unreachable METRION_INGEST_URL logs one warning and does not throw', as
 
             const sink = createMetrionSink();
             sink.add(
-                { name: 'Nutrilens', group: null, metrionKey: 'nutrilens' },
+                { name: 'Burrow', group: null, metrionKey: 'burrow' },
                 { at: Date.now(), ok: true, latencyMs: 1 },
                 context,
             );

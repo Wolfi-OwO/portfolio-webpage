@@ -24,7 +24,7 @@ import { GroupSection } from './group-section.jsx';
 export default function StatusPage() {
     usePageMeta(
         'Service status',
-        'Live uptime for NetViz, Burrow, Metrion, Kontor, nutrilens and the Woofi Developments website.',
+        'Live uptime for NetViz, Burrow, Metrion, Kontor and the Woofi Developments website.',
     );
     const intl = useIntl();
 

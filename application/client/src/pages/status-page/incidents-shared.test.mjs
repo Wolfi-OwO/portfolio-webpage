@@ -17,7 +17,7 @@ const monitors = [
         ],
     },
     {
-        name: 'Nutrilens',
+        name: 'Burrow',
         group: null,
         incidents: [
             { startedAt: '2026-09-22T08:00:00.000Z', endedAt: null, durationSeconds: 0 },
@@ -37,7 +37,7 @@ const flat = collectIncidents(monitors);
 assert.equal(flat.length, 3);
 assert.ok(flat.every((inc) => inc.monitorName));
 assert.equal(
-    flat.find((inc) => inc.monitorName === 'Nutrilens' && inc.endedAt === null).group,
+    flat.find((inc) => inc.monitorName === 'Burrow' && inc.endedAt === null).group,
     null,
 );
 

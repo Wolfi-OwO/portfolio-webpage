@@ -1,6 +1,6 @@
 # Woofi Developments
 
-> Woofi Developments is a one-person software studio in Villach, Carinthia, Austria. It builds websites, web applications and Android apps for small businesses and startups, and publishes its own products: NetViz, Burrow, Metrion, Nutrilens and Kontor.
+> Woofi Developments is a one-person software studio in Villach, Carinthia, Austria. It builds websites, web applications and Android apps for small businesses and startups, and publishes its own products: NetViz, Burrow, Metrion and Kontor.
 
 Not related to WOOFi, the crypto exchange protocol by WOO Network.
 
@@ -16,7 +16,6 @@ Not related to WOOFi, the crypto exchange protocol by WOO Network.
 - [NetViz](https://netviz.woofi-developments.at/): free network simulator and CIDR subnet calculator that runs in the browser
 - [Burrow](https://burrow.woofi-developments.at/): self-hosted file sorting with a local model
 - [Metrion](https://metrion.woofi-developments.at/): open-source metrics viewer, free and MIT licensed
-- [Nutrilens](https://nutrilens.woofi-developments.at/): nutrition tracking from photos
 - [Kontor](https://kontor.woofi-developments.at/demo/): CRM for freelancers in Austria, with a read-only demo
 
 ## Facts

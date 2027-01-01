@@ -28,17 +28,6 @@
     "metrionKey": "ml-visualizer-preview"
   },
   {
-    "name": "Nutrilens",
-    "url": "https://nutrilens.woofi-developments.at",
-    "group": "Nutrilens",
-    "containerApp": {
-      "resourceGroup": "nutrilens-rg",
-      "name": "nutrilens",
-      "scaleToZero": true
-    },
-    "metrionKey": "nutrilens"
-  },
-  {
     "name": "Portfolio",
     "url": "https://www.woofi-developments.at/",
     "group": "Portfolio",
