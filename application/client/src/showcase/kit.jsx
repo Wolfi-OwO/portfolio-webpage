@@ -48,7 +48,7 @@ export function Credits({ ids }) {
     const t = useT();
     return (
         <details className="sx-credits">
-            <summary>{t('Photo credits', 'Bildnachweis')}</summary>
+            <summary>{t('Picture credits', 'Bildnachweis')}</summary>
             <ul>
                 {ids.map((id) => {
                     const p = PHOTOS[id];
@@ -65,12 +65,14 @@ export function Credits({ ids }) {
                     );
                 })}
             </ul>
-            <p>
-                {t(
-                    'From Wikimedia Commons, resized and cropped.',
-                    'Von Wikimedia Commons, verkleinert und zugeschnitten.',
-                )}
-            </p>
+            {ids.some((id) => !PHOTOS[id].render) && (
+                <p>
+                    {t(
+                        'Photos are from Wikimedia Commons, resized and cropped.',
+                        'Die Fotos stammen von Wikimedia Commons, verkleinert und zugeschnitten.',
+                    )}
+                </p>
+            )}
         </details>
     );
 }

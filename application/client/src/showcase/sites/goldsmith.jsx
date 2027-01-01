@@ -573,6 +573,12 @@ export default function Goldsmith({ page }) {
                             'Goldschmiede Lunzbach, Ringe, Reparaturen und Altgold',
                         )}
                     </p>
+                    <p>
+                        {t(
+                            'Invented business. The rings are 3D renders with light and textures from Poly Haven (CC0).',
+                            'Erfundener Betrieb. Die Ringe sind 3D-Renderings mit Licht und Texturen von Poly Haven (CC0).',
+                        )}
+                    </p>
                     {page === '' && <Credits ids={['gold-hands']} />}
                 </div>
             </footer>

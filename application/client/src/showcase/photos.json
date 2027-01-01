@@ -131,6 +131,7 @@
     "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
   },
   "painter-room": {
+    "render": true,
     "w": 2560,
     "h": 1440,
     "widths": [1280, 2560],
@@ -142,6 +143,7 @@
     "edited": true
   },
   "evening-room": {
+    "render": true,
     "w": 2560,
     "h": 1440,
     "widths": [1280, 1920, 2560],

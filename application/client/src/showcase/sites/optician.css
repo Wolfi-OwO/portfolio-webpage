@@ -50,16 +50,25 @@
     --gh: calc(var(--gw) * 0.41);
 }
 .op-blur .op-chart {
-    filter: blur(clamp(0.3rem, 0.55vw, 0.5rem));
     opacity: 0.85;
+}
+.op-blur .op-chart > * {
+    filter: blur(clamp(0.3rem, 0.55vw, 0.5rem));
     transition: filter 250ms var(--sx-ease);
+}
+/* The headline stays guessable, as large letters do without glasses: it has to be
+   readable before anyone has touched the page. */
+.op-blur .op-chart > .op-big {
+    filter: blur(clamp(0.125rem, 0.25vw, 0.25rem));
 }
 .op-sharp {
     background: var(--bg);
 }
 .is-sharp .op-blur .op-chart {
-    filter: none;
     opacity: 1;
+}
+.is-sharp .op-blur .op-chart > * {
+    filter: none;
 }
 .is-sharp .op-sharp {
     visibility: hidden;
@@ -83,6 +92,9 @@
     font-weight: 800;
     line-height: 0.94;
     letter-spacing: -0.035em;
+    /* One copy is an h1 and the others are paragraphs, and their default wrapping differs: the
+       lenses then showed other lines than the blurred text underneath. */
+    text-wrap: balance;
 }
 .op-l2 {
     font-size: clamp(1.75rem, 3.8vw, 3.5rem);

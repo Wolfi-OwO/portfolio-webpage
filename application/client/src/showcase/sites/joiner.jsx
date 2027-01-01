@@ -730,6 +730,12 @@ export default function Joiner({ page }) {
                             'Tischlerei Lärchenau, für ein Tal gebaut',
                         )}
                     </p>
+                    <p>
+                        {t(
+                            'Invented business. The table and boards are 3D renders with models and wood from Poly Haven (CC0).',
+                            'Erfundener Betrieb. Tisch und Bretter sind 3D-Renderings mit Modellen und Holz von Poly Haven (CC0).',
+                        )}
+                    </p>
                     {PHOTOS[page].length > 0 && <Credits ids={PHOTOS[page]} />}
                 </div>
             </footer>

@@ -295,4 +295,6 @@
 /* A short page still fills the window. */
 .wi-visit {
     min-height: calc(100 * var(--sx-svh) - 180px);
+    /* Without this the taller grid stretched every field and the button. */
+    align-content: start;
 }

@@ -385,6 +385,12 @@ function Foot() {
                     'Malerei Kalkreuther, innen und außen',
                 )}
             </p>
+            <p>
+                {t(
+                    'Invented business. The room is a 3D render with models and a floor from Poly Haven (CC0).',
+                    'Erfundener Betrieb. Das Zimmer ist ein 3D-Rendering mit Modellen und Boden von Poly Haven (CC0).',
+                )}
+            </p>
             <Credits ids={['painter-room']} />
         </footer>
     );
