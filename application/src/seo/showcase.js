@@ -107,15 +107,32 @@ export const SHOWCASE_SITES = [
             title: 'Steinzeug, von Hand gedreht',
         },
     },
+    {
+        slug: 'winery',
+        name: 'Weingut Amselgrund',
+        pages: ['visit'],
+        en: {
+            trade: 'Winery',
+            heading: 'Pack your own six bottles',
+            idea: 'Visitors fill a wooden crate bottle by bottle and see the price. The order arrives with the contents already listed.',
+            title: 'Wine from our own slope',
+        },
+        de: {
+            trade: 'Weingut',
+            heading: 'Sechs Flaschen selbst packen',
+            idea: 'Besucher füllen eine Holzkiste Flasche für Flasche und sehen den Preis. Die Bestellung kommt mit fertiger Liste an.',
+            title: 'Wein vom eigenen Hang',
+        },
+    },
 ];
 
 export const SHOWCASE_COPY = {
     en: {
         title: 'Example websites for small businesses',
         description:
-            'Six complete example websites you can click through: joiner, electrician, painter, hotel, goldsmith and pottery. Built by a web developer in Carinthia.',
+            'Seven complete example websites you can click through: joiner, electrician, painter, hotel, goldsmith, pottery and winery. Made by a web developer in Austria.',
         heading: 'What your website could look like',
-        intro: 'Six websites I built for six trades. The businesses are invented, the websites work. Open one and click around.',
+        intro: 'Seven websites I built for seven trades. The businesses are invented, the websites work. Open one and click around.',
         pick: 'Choose a trade',
         open: 'Open this website',
         costHeading: 'What a website like this costs',
@@ -135,9 +152,9 @@ export const SHOWCASE_COPY = {
     de: {
         title: 'Beispiel-Websites für kleine Betriebe',
         description:
-            'Sechs fertige Beispiel-Websites zum Durchklicken: Tischlerei, Elektriker, Malerei, Hotel, Goldschmiede und Töpferei. Von einem Webentwickler aus Kärnten.',
+            'Sieben fertige Beispiel-Websites zum Durchklicken: Tischlerei, Elektriker, Malerei, Hotel, Goldschmiede, Töpferei und Weingut. Von einem Entwickler aus Kärnten.',
         heading: 'So könnte deine Website aussehen',
-        intro: 'Sechs Websites, die ich für sechs Branchen gebaut habe. Die Betriebe sind erfunden, die Websites funktionieren. Öffne eine und klick dich durch.',
+        intro: 'Sieben Websites, die ich für sieben Branchen gebaut habe. Die Betriebe sind erfunden, die Websites funktionieren. Öffne eine und klick dich durch.',
         pick: 'Branche auswählen',
         open: 'Diese Website öffnen',
         costHeading: 'Was so eine Website kostet',

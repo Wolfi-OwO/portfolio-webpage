@@ -1,0 +1,266 @@
+/* Reference measured on tement.at: a high-contrast serif set very large over a quiet grotesque, no rounded
+   corners. The page is a cellar table seen from above: the crate lies in the middle and everything answers to it. */
+.sx-winery {
+    --bg: #2e0f16;
+    --ink: #f1e7d3;
+    --soft: #43202a;
+    --soft-2: #55303a;
+    --edge: #b4908c;
+    --field: #3c1a23;
+    --accent: #d9b066;
+    --on-accent: #24090f;
+    --focus: #f1e7d3;
+    --body: 'Libre Franklin Variable', system-ui, sans-serif;
+    --display: 'Libre Caslon Display', Georgia, serif;
+    --r: 0px;
+    --bad: #ffb4a4;
+    color-scheme: dark;
+}
+.wi-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 20px 72px;
+    text-align: center;
+}
+.wi h1 {
+    font-size: clamp(2.5rem, 5.4vw, 4.75rem);
+    font-weight: 400;
+    line-height: 1.04;
+}
+.wi h2 {
+    font-size: 2.25rem;
+    font-weight: 400;
+    line-height: 1.15;
+}
+.wi-lead {
+    max-width: 52ch;
+    margin-top: 10px !important;
+}
+/* As large as the screen allows while the order line stays in view under it. */
+.wi-crate {
+    position: relative;
+    width: min(880px, 100%, max(520px, (100 * var(--sx-svh) - 380px) * 1.476));
+    aspect-ratio: 62 / 42;
+    margin-block: 4px;
+    container-type: inline-size;
+}
+.wi-box {
+    position: absolute;
+    inset: 0;
+}
+/* Slot centres come from the render: six places, 86 mm apart, in a picture 620 mm wide. */
+.wi-slot {
+    position: absolute;
+    top: 7.143%;
+    left: calc(15.32% + var(--i) * 13.87% - 6.935%);
+    width: 13.87%;
+    height: 85.714%;
+}
+.wi-slot img {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 139.6%;
+    max-width: none;
+    height: 100%;
+    translate: -50% 0;
+    pointer-events: none;
+    animation: wi-lay 420ms var(--sx-ease) backwards;
+}
+@keyframes wi-lay {
+    from {
+        opacity: 0;
+        transform: translateY(-4%) scale(1.07);
+    }
+}
+.wi-slot button {
+    position: absolute;
+    inset: 4% 2%;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+.wi-slot button[aria-disabled='true'] {
+    cursor: default;
+}
+.wi-slot button:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: -2px;
+}
+@media (hover: hover) and (pointer: fine) {
+    .wi-slot img {
+        transition: transform 200ms var(--sx-ease);
+    }
+    .wi-slot:has(button:hover) img {
+        transform: translateY(-1.5%);
+    }
+}
+.wi-slot span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    font: 400 clamp(1.25rem, 5cqi, 2.5rem) / 1 var(--display);
+    color: #fff4dc;
+    text-shadow: 0 1px 6px #1a0a04;
+}
+.wi-order {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px 24px;
+}
+.wi-order p {
+    font-family: var(--display);
+    font-size: 1.5rem;
+    font-variant-numeric: tabular-nums;
+}
+.wi-order a {
+    text-decoration: none;
+}
+.wi-wines {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 48px;
+    width: min(1060px, 100%);
+    margin: 72px 0 0;
+    padding: 0;
+    list-style: none;
+}
+.wi-wines li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+/* The same bottle picture turned on its side, neck to the left. */
+.wi-flat {
+    position: relative;
+    width: 100%;
+    max-width: 300px;
+    aspect-ratio: 3 / 1;
+}
+.wi-flat img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 33.333%;
+    height: auto;
+    translate: -50% -50%;
+    rotate: -90deg;
+}
+.wi-wines p {
+    max-width: 32ch;
+}
+.wi-price {
+    margin-top: auto;
+    font-variant-numeric: tabular-nums;
+}
+.wi .sx-btn:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+.wi-hide {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+.wi-year {
+    padding-block: 72px;
+    border-top: 1px solid var(--soft-2);
+}
+.wi-year ol {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px;
+    margin: 40px 0 0;
+    padding: 0;
+    list-style: none;
+}
+.wi-month {
+    color: var(--accent);
+    font: 400 1.75rem/1.2 var(--display);
+}
+.wi-year h3 {
+    margin-block: 4px 6px;
+    font-family: var(--body);
+    font-size: 1.0625rem;
+    font-weight: 600;
+}
+.wi-send,
+.wi-visit {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 80px;
+    padding-block: 72px;
+    border-top: 1px solid var(--soft-2);
+}
+.wi-visit {
+    min-height: 60svh;
+    border-top: 0;
+}
+.wi-send h2 {
+    margin-bottom: 14px;
+}
+.wi-visit h1 {
+    margin-bottom: 18px;
+}
+.wi-send ul {
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+    font-variant-numeric: tabular-nums;
+}
+.wi-send li {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 10px;
+    border-bottom: 1px solid var(--soft-2);
+}
+.wi-send .wi-sum {
+    border-bottom: 0;
+    font-family: var(--display);
+    font-size: 1.375rem;
+}
+.wi-foot {
+    padding-block: 32px 48px;
+    border-top: 1px solid var(--soft-2);
+}
+
+@media (max-width: 760px) {
+    .wi-hero {
+        padding-inline: 8px;
+        padding-bottom: 48px;
+    }
+    .wi-lead {
+        padding-inline: 12px;
+    }
+    .wi-crate {
+        width: 100%;
+    }
+    .wi-wines,
+    .wi-send,
+    .wi-visit {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .wi-wines {
+        gap: 48px;
+        margin-top: 48px;
+        padding-inline: 12px;
+    }
+    .wi-year ol {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px 20px;
+    }
+}
+
+.wi .sx-head {
+    width: min(1160px, 100% - 40px);
+    margin-inline: auto;
+}

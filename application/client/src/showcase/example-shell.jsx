@@ -15,6 +15,7 @@ const SITES = {
     hotel: lazy(() => import('./sites/hotel.jsx')),
     goldsmith: lazy(() => import('./sites/goldsmith.jsx')),
     pottery: lazy(() => import('./sites/pottery.jsx')),
+    winery: lazy(() => import('./sites/winery.jsx')),
 };
 
 // The invented businesses stay out of search results. The server sends the same rule as a header;
