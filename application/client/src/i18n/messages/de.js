@@ -7,7 +7,7 @@ export default {
     'nav.logout': 'Abmelden',
     'nav.career': 'Werdegang',
     'nav.services': 'Leistungen',
-    'nav.showcase': 'Beispiele',
+    'nav.showcase': 'Showcase',
     'nav.caseStudies': 'Fallstudien',
     'nav.blog': 'Blog',
     'nav.menu': 'Menü',
