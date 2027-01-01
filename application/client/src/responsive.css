@@ -1196,10 +1196,10 @@ html.dark .contact-mail {
     }
 }
 
-/* Wide screens: overview pages use the whole width and start on the logo's edge (main's own gutter),
-   instead of sitting in a centred column with up to 1400px of nothing on each side. Pages made for
-   reading keep their measure and do not get this class. */
-@media (min-width: 1700px) {
+/* From a laptop up: overview pages use the whole width and start on the logo's edge (main's own gutter),
+   instead of sitting in a centred column with 200px (1440) to 1400px (5120) of nothing on each side.
+   Pages made for reading keep their measure and do not get this class. */
+@media (min-width: 1101px) {
     html .pw .page.wide {
         max-width: none;
     }
@@ -1209,6 +1209,8 @@ html.dark .contact-mail {
             margin-inline: -10px;
         }
     }
+}
+@media (min-width: 1700px) {
     /* Wider cards: a taller picture, or each screenshot shrinks to a 3:1 strip. */
     html .pw .home-work .pgrid.bento > .proj .pshot img {
         height: 16rem;
@@ -1286,6 +1288,19 @@ html.dark .contact-mail {
 
 /* The list pages use the width with more cards in a row, not with bigger cards. Pages
    made of running text keep the narrow column, because long lines are hard to read. */
+@media (min-width: 1101px) {
+    html .pw .svc-page.wide .svc-info > div {
+        display: grid;
+        flex: 1;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px 48px;
+    }
+    html .pw .svc-page.wide .svc-info p + p {
+        margin-top: 0;
+        padding-top: 0;
+        border-top: 0;
+    }
+}
 @media (min-width: 1700px) {
     html .pw .bl-page.wide .bl-list {
         grid-template-columns: repeat(auto-fit, minmax(32rem, 1fr));
@@ -1314,15 +1329,7 @@ html.dark .contact-mail {
         grid-template-columns: repeat(4, minmax(0, 1fr));
     }
     html .pw .svc-page.wide .svc-info > div {
-        display: grid;
-        flex: 1;
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 0 48px;
-    }
-    html .pw .svc-page.wide .svc-info p + p {
-        margin-top: 0;
-        padding-top: 0;
-        border-top: 0;
     }
     /* Work has more stations than school: it gets two of three columns. */
     html .pw .cp-page .cp-cols {
