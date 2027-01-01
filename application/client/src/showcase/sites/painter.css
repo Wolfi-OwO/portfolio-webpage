@@ -1,395 +1,481 @@
+/* Six houses stand on the navigation like on a pavement. White is the page, every other colour
+   comes from a photographed wall. Red, taken from the arch, always means "do this". */
 .sx-painter {
-    --ink: #1e2a33;
-    --bg: #9dbdd3;
+    --bg: #ffffff;
+    --ink: #1a1815;
+    --quiet: #57534c;
+    --accent: #b5122b;
+    --accent-deep: #8f0c20;
+    --on-accent: #ffffff;
+    --soft: #f3f2ef;
+    --edge: #8b867d;
+    --field: #ffffff;
+    --focus: #1a1815;
+    --bad: #b5122b;
+    --r: 4px;
+    --track: #cfcbc3;
+    --thumb-r: 4px;
     --body: 'Epilogue Variable', system-ui, sans-serif;
     --display: 'Epilogue Variable', system-ui, sans-serif;
-    --accent: #1e2a33;
-    --accent-2: #33434f;
-    --on-accent: #f7f6ee;
-    --soft: #d3e0e8;
-    --soft-2: #c0d0da;
-    --edge: #5c6d78;
-    --field: #f7f9f8;
-    --r: 6px;
-}
-/* These depend on the wall, so they are set where the wall is known. */
-.pa {
-    --bg: var(--wall);
-    --accent: var(--ink);
-    --accent-2: color-mix(in oklab, var(--ink) 84%, var(--wall));
-    --on-accent: var(--wall);
-    --soft: color-mix(in oklab, var(--ink) 9%, var(--wall));
-    --soft-2: color-mix(in oklab, var(--ink) 16%, var(--wall));
-    --edge: color-mix(in oklab, var(--ink) 66%, var(--wall));
-    --track: color-mix(in oklab, var(--ink) 40%, var(--wall));
-    --field: var(--soft);
-    --focus: var(--ink);
-    --bad: var(--ink);
-    position: relative;
-    isolation: isolate;
-    background: var(--wall);
-    color: var(--ink);
-    accent-color: var(--ink);
-    transition: color 240ms ease;
-}
-.pa-paint {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-}
-.pa-paint i {
-    margin-right: -1px;
-    transform-origin: top;
-    animation: pa-roll 300ms var(--sx-ease) calc(var(--i) * 55ms) both;
-}
-.pa-paint i:nth-child(even) {
-    transform-origin: bottom;
-}
-@keyframes pa-roll {
-    from {
-        transform: scaleY(0);
-    }
-}
-@keyframes pa-fade {
-    from {
-        opacity: 0;
-    }
-}
-
-.pa :is(h1, h2) {
-    font-weight: 650;
-    letter-spacing: -0.035em;
-    line-height: 1.04;
-}
-.pa h1 {
-    max-width: 13ch;
-    font-size: clamp(2.5rem, min(5.6vw, 10vh), 5rem);
-}
-.pa h2 {
-    font-size: clamp(2.125rem, 4.2vw, 3.5rem);
-}
-.pa h3 {
-    font-size: 1.5rem;
-    font-weight: 650;
-}
-.pa .sx-brand {
-    font-size: 1.1875rem;
-    font-weight: 650;
-    letter-spacing: -0.02em;
-}
-
-.pa-hero {
-    display: grid;
-    /* The room drawing is wider than a phone. An auto column would grow with it and push the text off screen. */
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
-    min-height: min(calc(calc(100 * var(--sx-svh)) - 104px), 860px);
-}
-.pa-hero > .sx-wrap {
-    display: grid;
-    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
-    gap: 28px 40px;
-    align-items: end;
-    padding-top: 24px;
-}
-.pa-hero-side {
-    display: grid;
-    justify-items: start;
-    gap: 18px;
-}
-.pa-hero-side p {
-    font-size: 1.125rem;
-}
-.pa-hero,
-.pa-house {
-    overflow-x: clip;
-}
-/* Sized by height and centred, so furniture is never cut at the top. Floor and skirting run on past both sides. */
-.pa-room {
-    display: block;
-    align-self: end;
-    justify-self: center;
-    width: auto;
-    max-width: none;
-    height: clamp(200px, min(40vh, 27vw), 330px);
-    aspect-ratio: 1200 / 330;
-    margin-top: 20px;
-    overflow: visible;
-}
-
-.pa-swatches {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: repeat(8, minmax(0, 1fr));
-    gap: 10px;
-}
-.pa-swatches button {
-    display: grid;
-    gap: 10px;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    font: 550 0.9375rem/1.2 var(--body);
-    text-align: left;
-    cursor: pointer;
-}
-.pa-swatches i {
-    height: 52px;
-    border-radius: var(--r);
-    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 38%, transparent);
-    transition: transform 160ms var(--sx-ease);
-}
-.pa-swatches button[aria-pressed='true'] i {
-    box-shadow:
-        inset 0 0 0 1px var(--ink),
-        0 0 0 3px var(--wall),
-        0 0 0 6px var(--ink);
-}
-.pa-swatches button[aria-pressed='true'] span {
-    font-weight: 700;
-}
-.pa-swatches button:active i {
-    transform: scale(0.97);
-}
-@media (hover: hover) and (pointer: fine) {
-    .pa-swatches button:not([aria-pressed='true']):hover i {
-        transform: translateY(-3px);
-    }
-}
-
-.pa-light {
-    padding-top: clamp(64px, 9vw, 128px);
-}
-.pa-light .sx-wrap {
-    display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: 16px 40px;
-    align-items: end;
-    padding-bottom: 32px;
-}
-.pa-light ul {
-    display: grid;
-    grid-template-columns: 2fr 3fr 2fr 1.4fr;
-    height: clamp(300px, 42vw, 520px);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-.pa-light li {
-    display: flex;
-    align-items: end;
-    padding: 16px;
-}
-.pa-light li span {
-    padding: 6px 10px;
-    border-radius: 4px;
-    background: #f7f6ee;
-    color: #1e2a33;
-    font-weight: 550;
-    line-height: 1.3;
-}
-
-.pa-front {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    gap: 32px clamp(32px, 7vw, 104px);
-    align-items: center;
-    padding-block: clamp(72px, 10vw, 144px);
-}
-.pa-front img {
-    height: clamp(460px, 58vw, 760px);
-}
-.pa-front > div {
-    display: grid;
-    justify-items: start;
-    gap: 22px;
-}
-
-.pa-paper {
-    --ink: #1e2a33;
-    --wall: #f1f4f3;
-    --bg: #f1f4f3;
-    --accent: #1e2a33;
-    --accent-2: #33434f;
-    --on-accent: #f7f6ee;
-    --edge: #64757f;
-    --field: #fafcfb;
-    --bad: #9a2f22;
-    --focus: #1d5c6e;
-    padding-block: clamp(64px, 8vw, 112px);
+    --gut: clamp(20px, 3.6vw, 72px);
+    --pave: 64px;
+    --room: clamp(88px, 11vw, 176px);
     background: var(--bg);
     color: var(--ink);
 }
-.pa-table {
-    overflow-x: auto;
-    margin-top: 32px;
-}
-.pa-table table {
-    width: 100%;
-    border-collapse: collapse;
-}
-.pa-table :is(th, td) {
-    padding: 18px 20px 18px 0;
-    text-align: left;
-    vertical-align: baseline;
-}
-.pa-table thead th {
-    padding-block: 0 10px;
-    font-size: 0.9375rem;
-    font-weight: 500;
-}
-.pa-table tbody tr {
-    border-top: 1px solid #c3ced2;
-}
-.pa-table tbody th {
-    font-size: clamp(1.75rem, 3vw, 2.5rem);
-    font-weight: 650;
-    letter-spacing: -0.03em;
-}
-.pa-table :is(th, td):last-child {
-    padding-right: 0;
-    text-align: right;
-}
-.pa-table tbody td:last-child {
-    font-size: 1.25rem;
-    font-weight: 650;
-    font-variant-numeric: tabular-nums;
-}
-
-.pa-days {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px clamp(32px, 6vw, 88px);
-    padding-block: clamp(72px, 9vw, 128px);
-}
-.pa-days h2 {
-    grid-column: 1 / -1;
-    padding-bottom: 12px;
-}
-.pa-days ul {
-    margin: 12px 0 0;
+.pa :is(h1, h2, h3, p, ul, ol, dl, dd) {
+    margin: 0;
     padding: 0;
+}
+.pa :is(ul, ol) {
     list-style: none;
 }
-.pa-days li {
-    display: grid;
-    grid-template-columns: 4.5rem 1fr;
-    padding-block: 14px;
-    border-top: 1px solid color-mix(in oklab, var(--ink) 45%, transparent);
-    font-size: 1.125rem;
-}
-.pa-days li span {
+.pa :is(h1, h2) {
+    font-family: var(--display);
     font-weight: 650;
-    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    text-wrap: balance;
+    overflow-wrap: break-word;
 }
-
-.pa-tools {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: end;
+.pa h1:focus {
+    outline: none;
 }
-.pa-tools > div {
-    display: grid;
-    gap: 20px;
-    padding: 48px clamp(20px, 5vw, 72px) 64px max(60px, calc((100 * var(--sx-vw) - 1160px) / 2));
+.pa h2 {
+    font-size: clamp(2.125rem, 4.4vw, 4.75rem);
 }
-.pa-tools img {
-    height: clamp(400px, 48vw, 680px);
+.pa h3 {
+    font: 600 1.375rem/1.25 var(--display);
+    letter-spacing: -0.015em;
 }
-
-.pa-end {
-    display: grid;
-    justify-items: start;
-    gap: 20px;
-    padding-block: clamp(72px, 10vw, 144px);
+.pa p {
+    max-width: 58ch;
+    text-wrap: pretty;
 }
-.pa-end h2 {
-    font-size: clamp(2.5rem, 6.4vw, 5.25rem);
+.pa a:focus-visible,
+.pa button:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
 }
-.pa-foot {
-    padding-block: 28px 32px;
-    border-top: 1px solid color-mix(in oklab, var(--ink) 45%, transparent);
-}
-
-/* House fronts */
-.pa-house {
-    display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: 32px clamp(28px, 5vw, 72px);
-    align-items: end;
-    padding-inline: max(20px, calc((100 * var(--sx-vw) - 1240px) / 2));
-}
-.pa-facade {
+.pa-crop,
+.pa-wall,
+.pa-strip {
     display: block;
-    overflow: visible;
-    width: 100%;
-    height: auto;
-    max-height: calc(calc(100 * var(--sx-svh)) - 110px);
-}
-.pa-tone {
-    transition: fill 240ms ease;
-}
-.pa-panel {
-    display: grid;
-    align-content: center;
-    justify-items: start;
-    gap: 18px;
-    align-self: center;
     position: relative;
-    padding-block: 16px 88px;
+    overflow: hidden;
 }
-.pa-panel h1 {
-    font-size: clamp(2.25rem, 3.8vw, 3.5rem);
+.pa :is(.pa-crop, .pa-wall, .pa-strip, .pa-chart-photo, .pa-outside) img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
-.pa-pairs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-.pa-pairs button {
+
+/* ---------- Action ---------- */
+.pa-btn,
+.sx-painter .sx-btn-main {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    min-height: 44px;
-    padding: 6px 14px 6px 8px;
-    border: 1px solid var(--edge);
+    justify-content: center;
+    min-height: 52px;
+    padding: 12px 24px;
+    border: 0;
     border-radius: var(--r);
-    background: transparent;
-    color: inherit;
-    font: 550 0.9375rem var(--body);
+    background: var(--accent);
+    color: var(--on-accent);
+    font: 600 1.0625rem/1.25 var(--body);
+    text-align: center;
+    text-decoration: none;
+    transition:
+        background-color 160ms ease,
+        transform 160ms var(--sx-ease);
+}
+.pa-btn:active,
+.sx-painter .sx-btn-main:active {
+    transform: scale(0.97);
+}
+.pa-text-btn {
+    align-self: start;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    font: 500 1.0625rem/1.25 var(--body);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
     cursor: pointer;
 }
-.pa-pairs button[aria-pressed='true'] {
-    border-color: var(--ink);
-    background: var(--ink);
-    color: var(--wall);
-}
-.pa-panel fieldset {
+
+/* ---------- Pavement ---------- */
+.pa-nav {
+    position: fixed;
+    z-index: 20;
+    inset: auto 0 0;
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
+    justify-content: space-between;
+    height: calc(var(--pave) + env(safe-area-inset-bottom));
+    padding: 0 var(--gut) env(safe-area-inset-bottom);
+    background: var(--ink);
+    color: #fff;
+}
+.pa-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: inherit;
+    font-weight: 500;
+    text-decoration: none;
+    text-underline-offset: 6px;
+    text-decoration-thickness: 2px;
+}
+.pa-nav a:focus-visible {
+    outline-color: #fff;
+}
+.pa-nav .pa-name {
+    font: 650 1.375rem/1 var(--display);
+    letter-spacing: -0.03em;
+}
+.pa-nav nav {
+    display: flex;
+    gap: clamp(20px, 2.4vw, 40px);
+}
+.pa-nav a[aria-current='page'] {
+    text-decoration-line: underline;
+}
+
+/* ---------- Street ---------- */
+.pa-street {
+    position: relative;
+    height: calc(100 * var(--sx-svh) - 44px - var(--pave));
+    min-height: 480px;
+    overflow: auto hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    cursor: grab;
+}
+.pa-street::-webkit-scrollbar,
+.pa-houses::-webkit-scrollbar {
+    display: none;
+}
+.pa-street[data-drag='true'] {
+    cursor: grabbing;
+    user-select: none;
+}
+.pa-claim {
+    position: absolute;
+    z-index: 1;
+    top: clamp(24px, 4.4%, 56px);
+    left: var(--gut);
+    width: calc(53 * var(--sx-vw));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 20px 32px;
+    align-items: center;
+}
+.pa-claim h1 {
+    grid-column: 1 / -1;
+    font-size: min(6 * var(--sx-vw), 12 * var(--sx-svh));
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+}
+.pa-claim h1 span {
+    display: block;
+}
+.pa-claim p {
+    max-width: 38ch;
+    font-size: clamp(1.0625rem, 1.3vw, 1.5rem);
+    line-height: 1.45;
+}
+.pa-claim .pa-btn {
+    margin-right: 24px;
+}
+.pa-houses {
+    display: flex;
+    align-items: flex-end;
+    width: max-content;
+    height: 100%;
+    padding-inline: var(--gut);
+}
+.pa-house {
+    flex: none;
+    width: calc(var(--w) * var(--sx-vw));
+    height: var(--h);
+}
+.pa-house-yellow {
+    --w: 19;
+    --h: 47%;
+}
+.pa-house-chalk {
+    --w: 14;
+    --h: 55%;
+}
+.pa-house-rose {
+    --w: 20;
+    --h: 50%;
+}
+.pa-house-ochre {
+    --w: 23;
+    --h: 88%;
+}
+.pa-house-sand {
+    --w: 24;
+    --h: 97%;
+}
+.pa-house-olive {
+    --w: 30;
+    --h: 78%;
+}
+.pa-house button {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+}
+.pa-house button:focus-visible {
+    outline-offset: -3px;
+}
+.pa-house .pa-crop {
+    order: 2;
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    background: var(--wall);
+}
+.pa-house img {
+    transition: transform 500ms var(--sx-ease);
+    user-select: none;
+    -webkit-user-drag: none;
+}
+.pa-tag {
+    order: 1;
+    padding: 0 8px 8px 0;
+    font: 500 1rem/1.25 var(--body);
+}
+.pa-house button:active img {
+    transform: scale(1.03);
+}
+
+/* ---------- Recipe ---------- */
+.pa-recipe {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    height: calc(100 * var(--sx-svh) - 44px - var(--pave));
+    min-height: 560px;
+}
+.pa-recipe-text {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: clamp(20px, 3.4vh, 40px) clamp(24px, 3vw, 64px) clamp(28px, 4vh, 48px) var(--gut);
+}
+.pa-recipe h1 {
+    margin-top: auto;
+    font-size: min(6 * var(--sx-vw), 13 * var(--sx-svh));
+    letter-spacing: -0.045em;
+}
+.pa-recipe p {
+    max-width: 40ch;
+    font-size: 1.125rem;
+}
+.pa-mix {
+    display: grid;
     gap: 8px;
+    max-width: 400px;
+    margin-block: 4px 8px !important;
+    font-size: 1.125rem;
+}
+.pa-mix div {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+}
+.pa-mix dt {
+    color: var(--quiet);
+}
+.pa-mix dd {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+.pa-recipe .pa-btn {
+    align-self: start;
+}
+.pa-recipe-photo {
+    position: relative;
+    min-height: 0;
+}
+.pa-recipe-photo .pa-crop {
+    height: 100%;
+}
+.pa-parts {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    display: flex;
+}
+.pa-parts li {
+    display: flex;
+    align-items: flex-end;
+    width: clamp(96px, 9vw, 152px);
+    aspect-ratio: 1;
+    padding: 12px;
+    background: var(--wall);
+    color: var(--on-wall);
+    font-weight: 500;
+    line-height: 1.25;
+}
+
+/* ---------- One bare wall, painted ---------- */
+.pa-wall {
+    position: absolute;
+    inset: 0;
+    isolation: isolate;
+}
+.pa-coat {
+    position: absolute;
+    inset: 0;
+    isolation: isolate;
+}
+.pa-coat > span {
+    position: absolute;
+    inset: 0;
+    mix-blend-mode: multiply;
+}
+/* Two multiplied coats would turn to mud, so each one brings its own copy of the white wall. */
+.pa-coat-new {
+    animation: pa-roll 700ms var(--sx-ease) backwards;
+}
+@keyframes pa-roll {
+    from {
+        clip-path: inset(0 100% 0 0);
+    }
+}
+.pa-repaint {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 64px;
+    min-height: min(calc(100 * var(--sx-svh) - var(--pave)), 1100px);
+    padding: clamp(40px, 5vw, 88px) var(--gut) clamp(32px, 3.6vw, 64px);
+    color: var(--on-wall);
+}
+.pa-repaint > :not(.pa-wall) {
+    position: relative;
+}
+.pa-repaint h2 {
+    max-width: 9em;
+    font-size: clamp(2.5rem, 7.4vw, 8.5rem);
+    letter-spacing: -0.045em;
+}
+.pa-repaint-foot {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+    gap: 32px clamp(32px, 6vw, 120px);
+    align-items: end;
+}
+.pa-repaint p {
+    max-width: 44ch;
+    font-size: 1.125rem;
+    font-weight: 500;
+}
+.pa-swatches {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    padding: 6px;
+    background: #fff;
+}
+.pa-swatches button {
+    display: flex;
+    align-items: flex-end;
+    min-height: 104px;
+    padding: 10px;
+    border: 0;
+    background: var(--wall);
+    color: var(--on-wall);
+    font: 500 0.9375rem/1.2 var(--body);
+    text-align: left;
+    hyphens: auto;
+    cursor: pointer;
+    transition: box-shadow 160ms ease;
+}
+.pa-swatches button[aria-pressed='true'] {
+    box-shadow: inset 0 0 0 3px var(--on-wall);
+}
+.pa-swatches button:focus-visible {
+    z-index: 1;
+}
+
+/* ---------- Price ---------- */
+.pa-price {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 48px clamp(40px, 7vw, 144px);
+    align-items: end;
+    max-width: 1760px;
+    margin-inline: auto;
+    padding: var(--room) var(--gut);
+}
+.pa-price h2 {
+    margin-bottom: 40px;
+}
+.pa-sliders {
+    display: grid;
+    gap: 16px;
+    max-width: 520px;
+}
+.pa-sliders > label {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    font-weight: 500;
+}
+.pa-sliders output {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+.pa-sliders input[type='range'] {
+    grid-column: 1 / -1;
+    width: 100%;
+}
+.pa-paint {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    min-width: 0;
     margin: 0;
     padding: 0;
     border: 0;
 }
-.pa-panel legend {
-    float: left;
-    width: 5rem;
-    font-weight: 650;
+.pa-paint legend {
+    margin-bottom: 8px;
+    padding: 0;
+    font-weight: 500;
 }
-.pa-panel fieldset label {
+.pa-paint label {
     position: relative;
-    width: 44px;
-    height: 44px;
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 8px 16px;
     border-radius: var(--r);
-    box-shadow: inset 0 0 0 1px rgb(30 42 51 / 0.4);
+    background: var(--soft);
+    font-weight: 500;
+    line-height: 1.25;
     cursor: pointer;
+    transition:
+        background-color 160ms ease,
+        color 160ms ease;
 }
-.pa-panel fieldset input {
+.pa-paint input {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -398,262 +484,467 @@
     opacity: 0;
     cursor: pointer;
 }
-.pa-panel fieldset label:has(:checked) {
-    box-shadow:
-        0 0 0 3px var(--wall),
-        0 0 0 5px var(--ink);
-}
-.pa-panel fieldset label:has(:focus-visible) {
-    outline: 3px solid #1d5c6e;
-    outline-offset: 6px;
-}
-
-/* Price */
-.pa-calc {
-    display: grid;
-    gap: 28px;
-    padding-block: 24px 72px;
-}
-.pa-calc h1 {
-    max-width: none;
-    font-size: clamp(2.25rem, 5vw, 4rem);
-}
-.pa-unfold {
-    display: block;
-    width: 100%;
-    height: clamp(120px, 24vh, 220px);
-}
-.pa-unfold text {
-    fill: currentColor;
-    font: 600 15px var(--body);
-}
-.pa-calc-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 6fr) minmax(0, 3fr) minmax(0, 4fr);
-    gap: 24px clamp(24px, 4vw, 56px);
-}
-.pa-sliders {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px 28px;
-}
-.pa-sliders label {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    font-weight: 600;
-}
-.pa-sliders output {
-    font-variant-numeric: tabular-nums;
-}
-.pa-sliders input {
-    grid-column: 1 / -1;
-    width: 100%;
-}
-.pa-choice {
-    display: grid;
-    gap: 12px;
-    align-content: start;
-}
-.pa-choice > div {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-}
-.pa-choice button {
-    min-height: 48px;
-    border: 1px solid var(--ink);
-    background: transparent;
-    color: inherit;
-    font: 600 1rem var(--body);
-    cursor: pointer;
-}
-.pa-choice button:first-child {
-    border-radius: var(--r) 0 0 var(--r);
-    border-right: 0;
-}
-.pa-choice button:last-child {
-    border-radius: 0 var(--r) var(--r) 0;
-}
-.pa-choice button[aria-pressed='true'] {
+.pa-paint label:has(:checked) {
     background: var(--ink);
-    color: var(--wall);
+    color: #fff;
 }
-.pa-choice label {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-height: 44px;
-    font-weight: 600;
+.pa-paint label:has(:focus-visible) {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
 }
-.pa-choice input {
-    width: 24px;
-    height: 24px;
-    margin: 0;
-}
-.pa-sum strong {
+.pa-euro {
     display: block;
-    font-size: clamp(3rem, 5.6vw, 4.75rem);
-    font-weight: 650;
-    letter-spacing: -0.04em;
-    line-height: 1;
+    font: 650 clamp(4.5rem, 14vw, 16rem) / 0.95 var(--display);
     font-variant-numeric: tabular-nums;
+    letter-spacing: -0.06em;
+    white-space: nowrap;
 }
 .pa-sum p {
-    padding-top: 10px;
-}
-.pa-ask .sx-wrap {
-    display: grid;
-    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-    gap: 36px clamp(32px, 7vw, 104px);
-    align-items: start;
-}
-.pa-ask .sx-wrap > div {
-    display: grid;
-    gap: 18px;
+    max-width: 40ch;
+    margin-block: 20px 28px;
+    font-size: 1.125rem;
 }
 
-@media (max-width: 1000px) {
-    .pa-house {
-        grid-template-columns: minmax(0, 1fr);
+/* ---------- Four days ---------- */
+.pa-days {
+    padding-bottom: var(--room);
+}
+.pa-days h2 {
+    padding: 0 var(--gut) clamp(32px, 4vw, 64px);
+}
+.pa-days ol {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.pa-strip {
+    height: clamp(260px, 34vw, 640px);
+}
+.pa-strip > span {
+    position: absolute;
+    inset: 0;
+    mix-blend-mode: multiply;
+    transition: background-color 300ms var(--sx-ease);
+}
+.pa-days :is(h3, p) {
+    padding-inline: var(--gut) 16px;
+}
+.pa-days li:not(:first-child) :is(h3, p) {
+    padding-left: 20px;
+}
+.pa-days h3 {
+    padding-top: 20px;
+}
+.pa-days p {
+    max-width: 36ch;
+    margin-top: 6px;
+}
+
+/* ---------- Two paints ---------- */
+.pa-two {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 3fr) minmax(0, 3fr);
+    gap: clamp(32px, 4vw, 72px);
+    align-content: space-between;
+    background: var(--soft);
+    padding-right: var(--gut);
+}
+.pa-two h2 {
+    grid-column: 2 / -1;
+    padding-top: clamp(48px, 6vw, 112px);
+}
+.pa-two .pa-two-photo {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    width: 100%;
+    height: 100%;
+    min-height: 620px;
+    object-fit: cover;
+}
+.pa-two > div {
+    align-self: end;
+    padding-bottom: clamp(48px, 6vw, 112px);
+}
+.pa-two > div p {
+    margin-top: 12px;
+}
+.pa-two .pa-rate {
+    margin-top: 20px;
+    font-weight: 600;
+    font-size: 1.25rem;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Outside ---------- */
+.pa-outside img {
+    height: min(80vh, 62vw) !important;
+}
+.pa-outside > div {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 24px clamp(32px, 6vw, 120px);
+    padding: clamp(32px, 4vw, 64px) var(--gut) 0;
+}
+.pa-outside p {
+    font-size: 1.125rem;
+}
+
+/* ---------- Questions ---------- */
+.pa-ask {
+    padding: var(--room) var(--gut);
+}
+.pa-ask dl {
+    display: grid;
+    gap: clamp(32px, 3.4vw, 56px);
+    margin-top: clamp(40px, 5vw, 80px);
+}
+.pa-ask dl > div {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 8px clamp(32px, 6vw, 120px);
+}
+.pa-ask dt {
+    font: 600 clamp(1.25rem, 1.9vw, 2rem) / 1.25 var(--display);
+    letter-spacing: -0.02em;
+}
+.pa-ask dd {
+    max-width: 52ch;
+    font-size: 1.125rem;
+}
+
+/* ---------- Foot ---------- */
+.pa-foot {
+    --ink: var(--on-wall);
+    --quiet: var(--on-wall);
+    --focus: var(--on-wall);
+    padding: clamp(40px, 5vw, 80px) var(--gut)
+        calc(var(--pave) + 32px + env(safe-area-inset-bottom));
+    background: var(--wall);
+    color: var(--on-wall);
+    transition: background-color 300ms var(--sx-ease);
+}
+.pa-foot .pa-foot-name {
+    max-width: none;
+    font: 650 calc(15.4 * var(--sx-vw)) / 1 var(--display);
+    letter-spacing: -0.055em;
+    margin-left: -0.05em;
+}
+.pa-foot > p:nth-child(2) {
+    margin-block: 8px 32px;
+    font-weight: 500;
+}
+
+/* ---------- Colours page ---------- */
+.pa-chart > h1 {
+    max-width: 11em;
+    padding: clamp(40px, 6vw, 104px) var(--gut) clamp(32px, 4vw, 64px);
+    font-size: clamp(2.5rem, 6.6vw, 7.5rem);
+    letter-spacing: -0.045em;
+}
+.pa-chart > ul a {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 4fr);
+    gap: 32px;
+    align-items: end;
+    height: clamp(200px, 19vw, 360px);
+    padding-left: var(--gut);
+    background: var(--wall);
+    color: var(--on-wall);
+    text-decoration: none;
+}
+.pa-chart > ul a:focus-visible {
+    outline-color: var(--on-wall);
+    outline-offset: -6px;
+}
+.pa-chart-name {
+    padding-bottom: 24px;
+    font: 650 clamp(1.75rem, 4.2vw, 4.5rem) / 1 var(--display);
+    letter-spacing: -0.04em;
+}
+.pa-chart-mix {
+    display: grid;
+    gap: 2px;
+    padding-bottom: 24px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+}
+.pa-chart-photo {
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+}
+.pa-chart-photo img {
+    transition: transform 500ms var(--sx-ease);
+}
+.pa-own {
+    display: grid;
+    justify-items: start;
+    gap: 24px;
+    padding: var(--room) var(--gut);
+}
+.pa-own p {
+    font-size: 1.125rem;
+}
+
+/* ---------- Quote page ---------- */
+.pa-quote {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+.pa-quote-wall {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    height: calc(100 * var(--sx-svh) - var(--pave));
+    min-height: 600px;
+    padding: clamp(32px, 4vw, 72px) var(--gut) 32px;
+    color: var(--on-wall);
+}
+.pa-quote-wall > :not(.pa-wall) {
+    position: relative;
+}
+.pa-quote-wall h1 {
+    max-width: 9em;
+    font-size: clamp(2.25rem, 4.6vw, 5.5rem);
+}
+.pa-quote-wall .pa-euro {
+    margin-top: auto;
+    font-size: clamp(4rem, 11.5vw, 13rem);
+}
+.pa-quote-what {
+    margin-block: 8px 28px !important;
+    font-weight: 500;
+}
+.pa-quote-form {
+    padding: clamp(32px, 4vw, 72px) var(--gut) var(--room) clamp(28px, 4vw, 80px);
+}
+.pa-quote-form h2 {
+    margin-bottom: 24px;
+    font-size: clamp(1.75rem, 2.4vw, 2.5rem);
+}
+.pa-quote-form .sx-form,
+.pa-quote-form .sx-done {
+    max-width: 520px;
+}
+.pa-quote-form .pa-sliders {
+    margin-bottom: 56px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .pa-btn:hover,
+    .sx-painter .sx-btn-main:hover {
+        background: var(--accent-deep);
+        color: var(--on-accent);
     }
-    .pa-facade {
-        max-height: calc(48 * var(--sx-svh));
+    .pa-nav a:not(.pa-name):hover {
+        text-decoration-line: underline;
     }
-    .pa-calc-grid {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    .pa-text-btn:hover {
+        color: var(--accent);
     }
-    .pa-sliders {
-        grid-column: 1 / -1;
+    .pa-house button:hover img,
+    .pa-chart a:hover img {
+        transform: scale(1.04);
+    }
+    .pa-house button:hover .pa-tag {
+        text-decoration: underline;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 4px;
+    }
+    .pa-paint label:not(:has(:checked)):hover {
+        background: #e5e3de;
+    }
+    .pa-swatches button:not([aria-pressed='true']):hover {
+        box-shadow: inset 0 -6px 0 var(--on-wall);
     }
 }
-@media (max-width: 760px) {
-    .pa-hero > .sx-wrap,
-    .pa-light .sx-wrap,
-    .pa-front,
-    .pa-days,
-    .pa-tools,
-    .pa-ask .sx-wrap {
-        grid-template-columns: minmax(0, 1fr);
-    }
-    .pa-hero {
-        min-height: 0;
-    }
-    .pa-hero > .sx-wrap {
-        gap: 20px;
-        padding-top: 12px;
-    }
-    .pa-hero-side {
-        gap: 14px;
-    }
-    .pa-hero-side p {
-        font-size: 1rem;
-    }
-    .pa-swatches {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 12px 10px;
-    }
-    .pa-swatches i {
-        height: 44px;
-    }
-    .pa-room {
-        justify-self: start;
-        height: 180px;
-    }
-    .pa-panel {
-        padding-bottom: 48px;
-    }
-    .pa-panel fieldset {
-        display: grid;
-        grid-template-columns: repeat(7, minmax(0, 44px));
-        width: 100%;
-    }
-    .pa-panel legend {
-        float: none;
-        width: auto;
-        padding-bottom: 6px;
-    }
-    .pa-panel fieldset label {
-        width: auto;
-    }
-    .pa-light ul {
-        grid-template-columns: 1fr 1fr;
-        grid-auto-rows: 1fr;
-        height: 420px;
-    }
-    .pa-front img {
-        height: 440px;
-    }
-    .pa-tools > div {
-        padding: 0 20px 40px;
-        justify-self: start;
-    }
-    .pa-table {
-        overflow: visible;
-    }
-    .pa-table table,
-    .pa-table tbody {
-        display: block;
-    }
-    .pa-table thead {
-        position: absolute;
-        width: 1px;
-        height: 1px;
+
+@media (max-width: 860px) {
+    .pa-street {
+        display: flex;
+        flex-direction: column;
+        height: calc(100 * var(--sx-svh) - 79px - var(--pave));
+        min-height: 440px;
         overflow: hidden;
-        clip-path: inset(50%);
     }
-    .pa-table tbody tr {
-        display: grid;
-        grid-template-columns: 1fr auto;
-        gap: 2px 16px;
-        padding-block: 16px;
+    .pa-claim {
+        position: static;
+        width: auto;
+        padding: 24px var(--gut) 20px;
+        gap: 12px 16px;
     }
-    .pa-table tbody :is(th, td) {
-        padding: 0;
+    .pa-claim h1 {
+        font-size: min(11.4 * var(--sx-vw), 4.5rem);
     }
-    .pa-table tbody td {
-        grid-column: 1 / -1;
-    }
-    .pa-table tbody td:last-child {
-        grid-area: 1 / 2;
-        align-self: center;
-    }
-    .pa-sliders {
-        gap: 10px 20px;
-    }
-    .pa-unfold {
-        height: 96px;
-    }
-}
-/* Below this the price and the paint switch need the full row each. */
-@media (max-width: 420px) {
-    .pa-swatches {
-        column-gap: 6px;
-    }
-    .pa-swatches span {
-        font-size: clamp(0.75rem, 3.9vw, 0.9375rem);
-        letter-spacing: -0.01em;
-    }
-    /* A thinner ring, so it ends before the next shade. */
-    .pa-swatches button[aria-pressed='true'] i {
-        box-shadow:
-            inset 0 0 0 1px var(--ink),
-            0 0 0 2px var(--wall),
-            0 0 0 4px var(--ink);
-    }
-    /* Too small to read in the drawing here; the sliders below say the same. */
-    .pa-unfold text {
+    .pa-claim .pa-btn {
         display: none;
     }
-    .pa-choice,
-    .pa-sum {
+    .pa-claim p {
         grid-column: 1 / -1;
+    }
+    .pa-houses {
+        flex: 1;
+        width: auto;
+        min-height: 0;
+        overflow: auto hidden;
+        overscroll-behavior-x: contain;
+        scroll-snap-type: x proximity;
+        scroll-padding-inline: var(--gut);
+        scrollbar-width: none;
+    }
+    .pa-house {
+        scroll-snap-align: start;
+    }
+    .pa-house-ochre {
+        --w: 52;
+        --h: 100%;
+        order: -1;
+    }
+    .pa-house-yellow {
+        --w: 46;
+        --h: 74%;
+    }
+    .pa-house-chalk {
+        --w: 36;
+        --h: 88%;
+    }
+    .pa-house-rose {
+        --w: 50;
+        --h: 70%;
+    }
+    .pa-house-sand {
+        --w: 52;
+        --h: 100%;
+    }
+    .pa-house-olive {
+        --w: 60;
+        --h: 80%;
+    }
+    .pa-recipe {
+        grid-template-columns: minmax(0, 1fr);
+        height: auto;
+        min-height: 0;
+    }
+    .pa-recipe-photo {
+        order: -1;
+        height: calc(44 * var(--sx-svh));
+        min-height: 240px;
+    }
+    .pa-recipe-text {
+        padding: 12px var(--gut) 56px;
+        gap: 16px;
+    }
+    .pa-recipe h1 {
+        margin-top: 0;
+        font-size: clamp(2.5rem, 12vw, 4.5rem);
+    }
+    .pa-parts li {
+        width: 84px;
+    }
+    .pa-repaint {
+        min-height: calc(92 * var(--sx-svh));
+    }
+    .pa-repaint-foot,
+    .pa-price,
+    .pa-outside > div,
+    .pa-ask dl > div,
+    .pa-quote {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .pa-swatches {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .pa-swatches button {
+        min-height: 72px;
+    }
+    .pa-euro {
+        font-size: clamp(4rem, 23vw, 9rem);
+    }
+    .pa-days ol {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .pa-days li {
+        display: grid;
+        grid-template-columns: 36% minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
+        min-height: 152px;
+    }
+    .pa-strip {
+        grid-row: 1 / 3;
+        height: 100%;
+    }
+    .pa-days li :is(h3, p),
+    .pa-days li:not(:first-child) :is(h3, p) {
+        padding-inline: 20px var(--gut);
+    }
+    .pa-days li p {
+        padding-bottom: 24px;
+    }
+    .pa-two {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+        padding: 0 var(--gut) 56px;
+    }
+    .pa-two h2,
+    .pa-two .pa-two-photo {
+        grid-column: 1;
+        grid-row: auto;
+    }
+    .pa-two h2 {
+        padding-top: 0;
+    }
+    .pa-two .pa-two-photo {
+        order: -1;
+        width: calc(100% + 2 * var(--gut));
+        height: 64vw;
+        min-height: 0;
+        margin-inline: calc(-1 * var(--gut));
+    }
+    .pa-two > div {
+        padding-bottom: 0;
+    }
+    .pa-chart > ul a {
+        grid-template-columns: minmax(0, 1fr) 42%;
+        grid-template-rows: 1fr auto;
+        gap: 0 16px;
+        height: 184px;
+    }
+    .pa-chart-name {
+        align-self: start;
+        padding: 20px 0 0;
+    }
+    .pa-chart-mix {
+        grid-row: 2;
+        padding-bottom: 16px;
+        font-size: 0.9375rem;
+        line-height: 1.4;
+    }
+    .pa-chart-photo {
+        grid-column: 2;
+        grid-row: 1 / 3;
+    }
+    .pa-quote-wall {
+        position: relative;
+        height: auto;
+        min-height: 0;
+        gap: 0;
+    }
+    .pa-quote-wall .pa-euro {
+        margin-top: 32px;
+        font-size: clamp(4rem, 22vw, 8rem);
+    }
+    .pa-quote-form {
+        padding-inline: var(--gut);
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .pa-paint i {
-        animation: pa-fade 200ms ease both;
+    .pa-coat-new {
+        animation: none;
     }
-    .pa-swatches i {
+    .pa-house img,
+    .pa-chart-photo img {
         transition: none;
+        transform: none !important;
     }
 }

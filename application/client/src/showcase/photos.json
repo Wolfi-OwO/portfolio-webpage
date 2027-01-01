@@ -291,5 +291,16 @@
     "lic": "CC0 1.0",
     "page": "https://commons.wikimedia.org/wiki/File:Colorful_apartment_building_(Unsplash).jpg",
     "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "wall-bare": {
+    "w": 2560,
+    "h": 1707,
+    "widths": [640, 1280, 1920, 2560],
+    "title": "Yellow wall (Unsplash)",
+    "by": "Rodion Kutsaev frostroomhead",
+    "lic": "CC0 1.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Yellow_wall_(Unsplash).jpg",
+    "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "edited": true
   }
 }
