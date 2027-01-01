@@ -688,3 +688,9 @@
         transition: none;
     }
 }
+/* Wide screens crop the ceiling, and the lamp's rim stayed behind as a stray line under the header. */
+@media (min-aspect-ratio: 1/1) {
+    .jo-hero .jo-stage {
+        mask-image: linear-gradient(transparent, #000 40px);
+    }
+}
