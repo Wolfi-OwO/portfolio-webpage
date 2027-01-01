@@ -13,7 +13,7 @@ const ROOM = { l: 5, w: 4, h: 2.6, paint: 'emulsion' };
 const SHOTS = '/showcase/painter-room';
 // The same width as in painter.css, where the phone gets its own view of the room.
 const TALL = '(max-width: 860px) and (orientation: portrait)';
-const DARK = '#1f1a15';
+const DARK = '#120e0a';
 const CHALK = '#fbf7ef';
 
 const find = (id) => COLOURS.find((c) => c.id === id);

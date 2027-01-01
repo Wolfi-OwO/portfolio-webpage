@@ -12,12 +12,12 @@
 .pa {
     --bg: color-mix(in srgb, var(--pa-paint) 13%, #f8f4ec);
     --panel: color-mix(in srgb, var(--pa-paint) 5%, #fffdf8);
-    --ink: #1f1a15;
+    --ink: #120e0a;
     --quiet: #4f4942;
     --soft: color-mix(in srgb, var(--pa-paint) 22%, #f6f1e8);
     --edge: color-mix(in srgb, var(--pa-paint) 35%, #8a8378);
     --field: #fffdf8;
-    --focus: #1f1a15;
+    --focus: #120e0a;
     --bad: #93212a;
     --accent-deep: var(--ink);
     --r: 12px;
@@ -119,10 +119,6 @@
     }
     .pa-tint {
         mask-image: url('/showcase/painter-room-tall-mask.webp');
-    }
-    .pa-hero {
-        height: auto;
-        min-height: calc(100 * var(--sx-svh) - 80px);
     }
     .pa-hero .pa-stage {
         flex: 1 0 auto;
@@ -597,6 +593,13 @@
         padding: 20px;
     }
 }
+/* After the block above, which would otherwise fix the height and push the paints out. */
+@media (max-width: 860px) and (orientation: portrait) {
+    .pa-hero {
+        height: auto;
+        min-height: calc(100 * var(--sx-svh) - 80px);
+    }
+}
 @media (max-width: 520px) {
     .pa-hero .pa-say {
         padding-top: 24px;
@@ -639,19 +642,50 @@
         transition: none !important;
     }
 }
-/* A phone on its side: less height than the headline was sized for. */
+/* A phone on its side: the furniture starts at 47% of the render, so the words stay left of it. */
 @media (orientation: landscape) and (max-height: 500px) {
     .pa-hero {
         min-height: 430px;
     }
+    .pa-room {
+        width: 100cqw;
+    }
     .pa .pa-hero .pa-say {
-        padding-top: 14px;
+        padding-top: 10px;
     }
     .pa .pa-hero .pa-say h1 {
-        font-size: 2.25rem;
+        max-width: 46cqw;
+        font-size: 1.75rem;
     }
     .pa .pa-hero .pa-say > p {
-        margin: 10px 0 14px;
-        max-width: 24rem;
+        max-width: 44cqw;
+        margin: 10px 0 12px;
+        font-size: 0.875rem;
+        line-height: 1.45;
+    }
+    .pa .pa-hero .pa-btn {
+        padding: 11px 20px;
+    }
+}
+/* Very wide screens: filling the width would blow the furniture up, so the wall runs on as plain paint. */
+@media (min-aspect-ratio: 5 / 2) and (min-height: 501px) {
+    .pa-room {
+        width: 205cqh;
+        mask-image: linear-gradient(90deg, transparent, #000 30%);
+    }
+}
+/* On the price page the paints sit over the furniture, so they get a tray like the one in the dock. */
+.pa-quote .pa-say .pa-chips {
+    width: max-content;
+    max-width: 100%;
+    padding: 10px;
+    border-radius: 20px;
+    background: var(--panel);
+}
+@media (min-width: 861px) {
+    .pa-quote .pa-say .pa-chips {
+        position: absolute;
+        left: 24px;
+        bottom: 20px;
     }
 }
