@@ -65,7 +65,7 @@ const YEAR = [
         ],
     ],
     [
-        ['April', 'April'],
+        ['December', 'Dezember'],
         ['Bottling', 'Füllung'],
         [
             'White and rosé go into the bottle. The red waits another year.',
@@ -87,6 +87,8 @@ function Crate() {
             return free < 0 ? s : s.with(free, id);
         });
     const remove = (i) => setSlots((s) => s.with(i, null));
+    // A full crate travels free; an empty one cannot be ordered.
+    const postage = count > 0 && count < 6 ? 6.9 : 0;
     const status =
         count === 6
             ? t(`Crate full, ${euro(total, 2)}`, `Kiste voll, ${euro(total, 2)}`)
@@ -97,7 +99,7 @@ function Crate() {
 
     return (
         <>
-            <section className="wi-hero">
+            <section className="wi-hero" id="top">
                 <h1>{t('Six bottles, packed your way', 'Sechs Flaschen, nach Ihrer Wahl')}</h1>
                 <p className="wi-lead">
                     {t(
@@ -106,45 +108,48 @@ function Crate() {
                     )}
                 </p>
 
-                <div className="wi-crate">
-                    <img
-                        className="wi-box"
-                        src={img('crate')}
-                        alt=""
-                        width="1500"
-                        height="1016"
-                        fetchPriority="high"
-                    />
-                    {slots.map((id, i) => (
-                        <div className="wi-slot" key={i} style={{ '--i': i }}>
-                            {id ? (
-                                <img key={id} src={img(id)} alt="" width="360" height="1080" />
-                            ) : (
-                                <span aria-hidden="true">{i + 1}</span>
-                            )}
-                            {/* Stays when the place is empty, so the keyboard focus does too. */}
-                            <button
-                                type="button"
-                                onClick={() => id && remove(i)}
-                                aria-disabled={!id}
-                                aria-label={
-                                    id
-                                        ? t(
-                                              `Take out ${byId(id).name}, place ${i + 1}`,
-                                              `${byId(id).name} herausnehmen, Platz ${i + 1}`,
-                                          )
-                                        : t(`Place ${i + 1}, empty`, `Platz ${i + 1}, leer`)
-                                }
-                            />
-                        </div>
-                    ))}
-                </div>
+                {/* On a phone this stays on screen while the wines scroll by. */}
+                <div className="wi-dock">
+                    <div className="wi-crate">
+                        <img
+                            className="wi-box"
+                            src={img('crate')}
+                            alt=""
+                            width="1500"
+                            height="1016"
+                            fetchPriority="high"
+                        />
+                        {slots.map((id, i) => (
+                            <div className="wi-slot" key={i} style={{ '--i': i }}>
+                                {id ? (
+                                    <img key={id} src={img(id)} alt="" width="360" height="1080" />
+                                ) : (
+                                    <span aria-hidden="true">{i + 1}</span>
+                                )}
+                                {/* Stays when the place is empty, so the keyboard focus does too. */}
+                                <button
+                                    type="button"
+                                    onClick={() => id && remove(i)}
+                                    aria-disabled={!id}
+                                    aria-label={
+                                        id
+                                            ? t(
+                                                  `Take out ${byId(id).name}, place ${i + 1}`,
+                                                  `${byId(id).name} herausnehmen, Platz ${i + 1}`,
+                                              )
+                                            : t(`Place ${i + 1}, empty`, `Platz ${i + 1}, leer`)
+                                    }
+                                />
+                            </div>
+                        ))}
+                    </div>
 
-                <div className="wi-order">
-                    <p role="status">{status}</p>
-                    <a className="sx-btn sx-btn-main" href="#order">
-                        {t('Order this crate', 'Diese Kiste bestellen')}
-                    </a>
+                    <div className="wi-order">
+                        <p role="status">{status}</p>
+                        <a className="sx-btn sx-btn-main" href="#order">
+                            {t('Order this crate', 'Diese Kiste bestellen')}
+                        </a>
+                    </div>
                 </div>
 
                 <ul className="wi-wines">
@@ -188,8 +193,8 @@ function Crate() {
                     <h2 id="wi-send-h">{t('Have it sent', 'Zusenden lassen')}</h2>
                     <p>
                         {t(
-                            'A full crate of six travels free within Austria. We pack on Mondays.',
-                            'Eine volle Kiste mit sechs Flaschen reist in Österreich gratis. Gepackt wird montags.',
+                            'A full crate of six travels free within Austria, fewer bottles cost €6.90. We pack on Mondays.',
+                            'Eine volle Kiste mit sechs Flaschen reist in Österreich gratis, weniger Flaschen kosten € 6,90. Gepackt wird montags.',
                         )}
                     </p>
                     <ul>
@@ -204,42 +209,67 @@ function Crate() {
                                 </li>
                             ) : null;
                         })}
+                        {postage ? (
+                            <li>
+                                <span>{t('Postage', 'Versand')}</span>
+                                <span>{euro(postage, 2)}</span>
+                            </li>
+                        ) : null}
                         <li className="wi-sum">
-                            <span>{status}</span>
+                            <span>
+                                {count
+                                    ? t('Together', 'Zusammen')
+                                    : t('Your crate is empty.', 'Ihre Kiste ist leer.')}
+                            </span>
+                            {count ? <span>{euro(total + postage, 2)}</span> : null}
                         </li>
                     </ul>
                 </div>
-                <ExampleForm
-                    submit={t('Send the order', 'Bestellung absenden')}
-                    fields={[
-                        {
-                            name: 'name',
-                            label: t('Your name', 'Ihr Name'),
-                            autoComplete: 'name',
-                            missing: t(
-                                'Please tell us your name.',
-                                'Bitte sagen Sie uns Ihren Namen.',
-                            ),
-                        },
-                        {
-                            name: 'email',
-                            label: t('Email', 'E-Mail'),
-                            type: 'email',
-                            autoComplete: 'email',
-                            missing: t(
-                                'We need your email to confirm.',
-                                'Für die Bestätigung brauchen wir Ihre E-Mail.',
-                            ),
-                        },
-                        {
-                            name: 'address',
-                            label: t('Street, postcode and town', 'Straße, Postleitzahl und Ort'),
-                            autoComplete: 'street-address',
-                            rows: 2,
-                            missing: t('Where should the crate go?', 'Wohin soll die Kiste gehen?'),
-                        },
-                    ]}
-                />
+                {count ? (
+                    <ExampleForm
+                        submit={t('Send the order', 'Bestellung absenden')}
+                        fields={[
+                            {
+                                name: 'name',
+                                label: t('Your name', 'Ihr Name'),
+                                autoComplete: 'name',
+                                missing: t(
+                                    'Please tell us your name.',
+                                    'Bitte sagen Sie uns Ihren Namen.',
+                                ),
+                            },
+                            {
+                                name: 'email',
+                                label: t('Email', 'E-Mail'),
+                                type: 'email',
+                                autoComplete: 'email',
+                                missing: t(
+                                    'We need your email to confirm.',
+                                    'Für die Bestätigung brauchen wir Ihre E-Mail.',
+                                ),
+                            },
+                            {
+                                name: 'address',
+                                label: t(
+                                    'Street, postcode and town',
+                                    'Straße, Postleitzahl und Ort',
+                                ),
+                                autoComplete: 'street-address',
+                                rows: 2,
+                                missing: t(
+                                    'Where should the crate go?',
+                                    'Wohin soll die Kiste gehen?',
+                                ),
+                            },
+                        ]}
+                    />
+                ) : (
+                    <p>
+                        <a href="#top">
+                            {t('Add a bottle first', 'Zuerst eine Flasche dazulegen')}
+                        </a>
+                    </p>
+                )}
             </section>
         </>
     );

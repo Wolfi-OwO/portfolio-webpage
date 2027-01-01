@@ -37,10 +37,17 @@
     max-width: 52ch;
     margin-top: 10px !important;
 }
+/* The crate and its price line move together. */
+.wi-dock {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
 /* As large as the screen allows while the order line stays in view under it. */
 .wi-crate {
     position: relative;
-    width: min(880px, 100%, max(520px, (100 * var(--sx-svh) - 380px) * 1.476));
+    width: min(1400px, 100%, max(520px, (100 * var(--sx-svh) - 380px) * 1.476));
     aspect-ratio: 62 / 42;
     margin-block: 4px;
     container-type: inline-size;
@@ -263,4 +270,29 @@
 .wi .sx-head {
     width: min(1160px, 100% - 40px);
     margin-inline: auto;
+}
+
+/* Tall, narrow screens only: on a short landscape one the crate would fill everything. */
+@media (max-width: 760px) and (min-height: 540px) {
+    .wi-dock {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        margin-inline: -8px;
+        width: calc(100% + 16px);
+        padding: 4px 8px 10px;
+        background: var(--bg);
+        box-shadow: 0 12px 16px -12px #0009;
+    }
+    .wi-order {
+        gap: 6px 14px;
+    }
+    .wi-order p {
+        font-size: 1.125rem;
+    }
+}
+
+/* A short page still fills the window. */
+.wi-visit {
+    min-height: calc(100 * var(--sx-svh) - 180px);
 }

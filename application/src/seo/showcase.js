@@ -130,7 +130,7 @@ export const SHOWCASE_COPY = {
     en: {
         title: 'Example websites for small businesses',
         description:
-            'Seven complete example websites you can click through: joiner, electrician, painter, hotel, goldsmith, pottery and winery. Made by a web developer in Austria.',
+            'Seven example websites you can click through, for a joiner, a hotel, a winery and four more trades. Made by a web developer in Austria.',
         heading: 'What your website could look like',
         intro: 'Seven websites I built for seven trades. The businesses are invented, the websites work. Open one and click around.',
         pick: 'Choose a trade',
@@ -152,7 +152,7 @@ export const SHOWCASE_COPY = {
     de: {
         title: 'Beispiel-Websites für kleine Betriebe',
         description:
-            'Sieben fertige Beispiel-Websites zum Durchklicken: Tischlerei, Elektriker, Malerei, Hotel, Goldschmiede, Töpferei und Weingut. Von einem Entwickler aus Kärnten.',
+            'Sieben Beispiel-Websites zum Durchklicken, für Tischlerei, Hotel, Weingut und vier weitere Branchen. Von einem Webentwickler aus Kärnten.',
         heading: 'So könnte deine Website aussehen',
         intro: 'Sieben Websites, die ich für sieben Branchen gebaut habe. Die Betriebe sind erfunden, die Websites funktionieren. Öffne eine und klick dich durch.',
         pick: 'Branche auswählen',
