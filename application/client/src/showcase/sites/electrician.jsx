@@ -770,6 +770,12 @@ export default function Electrician({ page }) {
                         'Elektro Drahtner, zwei Elektriker für Haus und Wohnung',
                     )}
                 </p>
+                <p>
+                    {t(
+                        'Invented business. The evening room is a 3D render with models from Poly Haven (CC0), the other pictures are photos.',
+                        'Erfundener Betrieb. Das Abendzimmer ist ein 3D-Rendering mit Modellen von Poly Haven (CC0), die anderen Bilder sind Fotos.',
+                    )}
+                </p>
                 <Credits
                     ids={[
                         'evening-room',

@@ -1,4 +1,4 @@
-// The showcase: five example websites for invented businesses. The server needs the routes and the words of the
+// The showcase: example websites for invented businesses. The server needs the routes and the words of the
 // overview, the client renders the same words, so this file has no imports (the client bundles it).
 //
 // Only the overview is meant for search engines. The example sites answer with noindex, because a business that
@@ -62,14 +62,14 @@ export const SHOWCASE_SITES = [
         pages: ['rooms', 'stay'],
         en: {
             trade: 'Hotel',
-            heading: 'One day, from mist to stars',
-            idea: 'You scroll through one day at the house, from morning mist to stars. At the end you ask for your dates.',
+            heading: 'One day at one window',
+            idea: 'You scroll through one day at the house while the light in the window changes, from morning mist to night. Then you ask for your dates.',
             title: 'Twelve rooms by the lake',
         },
         de: {
             trade: 'Hotel',
-            heading: 'Ein Tag, vom Nebel bis zu den Sternen',
-            idea: 'Man scrollt durch einen Tag im Haus, vom Morgennebel bis zu den Sternen. Am Ende fragt man seine Tage an.',
+            heading: 'Ein Tag an einem Fenster',
+            idea: 'Man scrollt durch einen Tag im Haus, während sich das Licht im Fenster ändert, vom Morgennebel bis zur Nacht. Dann fragt man seine Tage an.',
             title: 'Zwölf Zimmer am See',
         },
     },
@@ -79,15 +79,66 @@ export const SHOWCASE_SITES = [
         pages: ['pieces', 'ring-size'],
         en: {
             trade: 'Goldsmith',
-            heading: 'The screen measures your ring',
-            idea: 'Lay a ring on the screen and the site tells you its size. That is one phone call less for the workshop.',
+            heading: 'Two rings, priced while you choose',
+            idea: 'Pick the metal and the width and see the pair and its price. The site also measures a ring size on the screen.',
             title: 'Rings made at one bench',
         },
         de: {
             trade: 'Goldschmiede',
-            heading: 'Der Bildschirm misst deinen Ring',
-            idea: 'Ring auf den Bildschirm legen, Größe ablesen. Das spart der Werkstatt einen Anruf.',
+            heading: 'Zwei Ringe, mit Preis beim Auswählen',
+            idea: 'Metall und Breite wählen, Paar und Preis sofort sehen. Die Ringgröße lässt sich auch am Bildschirm messen.',
             title: 'Ringe von einer Werkbank',
+        },
+    },
+    {
+        slug: 'pottery',
+        name: 'Töpferei Lehmrot',
+        pages: ['courses'],
+        en: {
+            trade: 'Pottery',
+            heading: 'Change the glaze, see the shelf',
+            idea: 'Visitors pick one of four glazes and every pot on the page wears it. What they put aside reaches the studio with the glaze already named.',
+            title: 'Stoneware, thrown by hand',
+        },
+        de: {
+            trade: 'Töpferei',
+            heading: 'Glasur wechseln, Regal ansehen',
+            idea: 'Besucher wählen eine von vier Glasuren, und jedes Stück auf der Seite trägt sie. Was sie zurücklegen, kommt samt Glasur in der Werkstatt an.',
+            title: 'Steinzeug, von Hand gedreht',
+        },
+    },
+    {
+        slug: 'winery',
+        name: 'Weingut Amselgrund',
+        pages: ['visit'],
+        en: {
+            trade: 'Winery',
+            heading: 'Pack your own six bottles',
+            idea: 'Visitors fill a wooden crate bottle by bottle and see the price. The order arrives with the contents already listed.',
+            title: 'Wine from our own slope',
+        },
+        de: {
+            trade: 'Weingut',
+            heading: 'Sechs Flaschen selbst packen',
+            idea: 'Besucher füllen eine Holzkiste Flasche für Flasche und sehen den Preis. Die Bestellung kommt mit fertiger Liste an.',
+            title: 'Wein vom eigenen Hang',
+        },
+    },
+    {
+        slug: 'optician',
+        name: 'Optik Tannwieser',
+        pages: ['eyetest'],
+        en: {
+            trade: 'Optician',
+            heading: 'Read the page through the glasses',
+            idea: 'The page starts out of focus. Visitors drag a pair of glasses over it and see it sharp, then book an eye test.',
+            title: 'See it sharp again',
+        },
+        de: {
+            trade: 'Optiker',
+            heading: 'Die Seite durch die Brille lesen',
+            idea: 'Die Seite beginnt unscharf. Besucher ziehen eine Brille darüber, sehen alles scharf und buchen einen Sehtest.',
+            title: 'Wieder scharf sehen',
         },
     },
 ];
@@ -96,9 +147,9 @@ export const SHOWCASE_COPY = {
     en: {
         title: 'Example websites for small businesses',
         description:
-            'Five complete example websites you can click through: joiner, electrician, painter, hotel and goldsmith. Built by a web developer in Carinthia.',
+            'Eight example websites you can click through, for a joiner, a hotel, a winery and five more trades. Made by a web developer in Austria.',
         heading: 'What your website could look like',
-        intro: 'Five websites I built for five trades. The businesses are invented, the websites work. Open one and click around.',
+        intro: 'Eight websites I built for eight trades. The businesses are invented, the websites work. Open one and click around.',
         pick: 'Choose a trade',
         open: 'Open this website',
         costHeading: 'What a website like this costs',
@@ -113,14 +164,14 @@ export const SHOWCASE_COPY = {
         ask: 'That question is usually the best start for a website. Write me two sentences about your business and I will answer with an idea.',
         cta: 'Write to me',
         credits:
-            'The photos come from free libraries. Each website names the photographers at the bottom.',
+            'The pictures are 3D renders or photos from free libraries. Each website says which at the bottom.',
     },
     de: {
         title: 'Beispiel-Websites für kleine Betriebe',
         description:
-            'Fünf fertige Beispiel-Websites zum Durchklicken: Tischlerei, Elektriker, Malerei, Hotel und Goldschmiede. Von einem Webentwickler aus Kärnten.',
+            'Acht Beispiel-Websites zum Durchklicken, für Tischlerei, Hotel, Weingut und fünf weitere Branchen. Von einem Webentwickler aus Kärnten.',
         heading: 'So könnte deine Website aussehen',
-        intro: 'Fünf Websites, die ich für fünf Branchen gebaut habe. Die Betriebe sind erfunden, die Websites funktionieren. Öffne eine und klick dich durch.',
+        intro: 'Acht Websites, die ich für acht Branchen gebaut habe. Die Betriebe sind erfunden, die Websites funktionieren. Öffne eine und klick dich durch.',
         pick: 'Branche auswählen',
         open: 'Diese Website öffnen',
         costHeading: 'Was so eine Website kostet',
@@ -135,7 +186,7 @@ export const SHOWCASE_COPY = {
         ask: 'Mit dieser Frage fängt eine gute Website meistens an. Schreib mir zwei Sätze über deinen Betrieb, dann antworte ich mit einer Idee.',
         cta: 'Schreib mir',
         credits:
-            'Die Fotos kommen aus freien Bibliotheken. Jede Website nennt unten die Fotografen.',
+            'Die Bilder sind 3D-Renderings oder Fotos aus freien Bibliotheken. Jede Website sagt unten, was davon.',
     },
 };
 

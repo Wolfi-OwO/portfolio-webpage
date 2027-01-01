@@ -1,3 +1,9 @@
+/* Goldschmiede Lunzbach. Reference measured: wwake.com (light weight 300 type, ink near black,
+   square corners, the jewellery itself carries the page).
+   Tokens: ink #33202e, cloth #ece9ef, plum #47283f, leather = the colour at the edge of the
+   rendered leather, type Commissioner 300 and 440, corners 3px. The pictures are our own renders
+   (Blender, CC0 studio light and leather from Poly Haven): jewellery on the pale cloth casts its
+   own shadow there, jewellery on leather fades into a section of the same colour. */
 .sx-goldsmith {
     --ink: #33202e;
     --bg: #ece9ef;
@@ -11,27 +17,30 @@
     --edge: #7e6f80;
     --field: #f8f6f9;
     --track: #a597ab;
-    --r: 14px;
+    --r: 3px;
     --under: #d6cddd;
+    --leather: #2c1b28;
 }
 .go {
+    position: relative;
     --plum: #47283f;
 }
 .go :is(h1, h2, .sx-brand, .go-price strong, .go-result strong) {
     font-family: var(--display);
     font-variation-settings: 'FLAR' 100;
-    font-weight: 560;
-    letter-spacing: -0.028em;
+    font-weight: 300;
+    letter-spacing: -0.02em;
     line-height: 1.04;
 }
 .go h1 {
-    font-size: clamp(2.5rem, min(5.4vw, 9.5vh), 4.75rem);
+    font-size: clamp(2.75rem, min(6.4vw, 11vh), 6rem);
 }
 .go h2 {
-    font-size: clamp(1.875rem, 3.5vw, 3rem);
+    font-size: clamp(2rem, 3.8vw, 3.25rem);
 }
 .go p {
     max-width: 33em;
+    font-weight: 320;
 }
 .go .sx-brand {
     font-size: 1.5rem;
@@ -40,207 +49,279 @@
     width: min(1160px, 100% - 40px);
     margin-inline: auto;
 }
-
-.go-open {
-    display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-    height: clamp(432px, calc(calc(100 * var(--sx-svh)) - 108px), 920px);
+/* On the opening picture the header lies on the leather. */
+.go[data-page='home'] > .sx-head {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 5;
 }
-.go-open img {
-    width: 100%;
-    height: 100%;
-    min-height: 0;
+.go[data-page='home'] > .sx-head[data-open='false'] {
+    color: #f5eef3;
 }
-.go-open > div {
-    display: grid;
-    align-content: end;
-    justify-items: start;
-    gap: 20px;
-    padding: clamp(24px, 3.2vw, 52px);
-    background: var(--plum);
-    color: #f5f0f5;
+.go[data-page='home'] > .sx-head[data-open='true'] {
+    background: var(--bg);
 }
-.go-open h1 {
-    font-size: clamp(2.5rem, min(4.7vw, 10vh), 5rem);
-}
-.go-open p {
-    font-size: 1.125rem;
-}
-.go-open .sx-btn-main {
-    background: #ece9ef;
+.go[data-page='home'] > .sx-head[data-open='false'] .sx-cta {
+    background: #f5eef3;
     color: var(--ink);
 }
 
-.go-tray {
-    padding-block: clamp(56px, 7vw, 96px) clamp(36px, 4vw, 56px);
+/* The opening picture */
+.go-hero {
+    position: relative;
+    display: grid;
+    height: clamp(520px, calc(100 * var(--sx-svh) - 44px), 1200px);
+    overflow: clip;
+    background: var(--leather);
+    color: #f8f1f6;
 }
-.go-tray > div {
+.go-hero picture,
+.go-hero img,
+.go-hero-text {
+    grid-area: 1 / 1;
+    min-width: 0;
+    min-height: 0;
+}
+.go-hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 72% 0%;
+}
+.go-hero-text {
+    position: relative;
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: 22px;
+}
+.go-hero h1 {
+    max-width: 8.5em;
+}
+/* "einer Werkbank" is long enough to run into the rings at the English size. */
+@media (min-aspect-ratio: 1/1) {
+    .go-hero h1:lang(de) {
+        font-size: clamp(2.25rem, 5vw, 5.5rem);
+    }
+}
+.go-hero p {
+    max-width: 22em;
+    font-size: clamp(1.0625rem, 1.5vw, 1.375rem);
+}
+.go-hero .sx-btn,
+.go-shop .sx-btn {
+    display: inline-flex;
+    background: #f5eef3;
+    color: var(--ink);
+}
+
+/* This week's pieces, all to one scale */
+.go-tray {
+    --mm: clamp(2px, 0.34vw, 5px);
+    padding-block: clamp(64px, 8vw, 128px);
+}
+.go-tray-head {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: baseline;
-    gap: 12px 32px;
+    gap: 8px 32px;
 }
-.go-tray > div a {
-    padding-block: 10px;
+.go-tray-head a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     color: inherit;
-    font-weight: 600;
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 5px;
+    text-underline-offset: 6px;
 }
 .go-tray ul {
-    display: flex;
-    align-items: flex-end;
-    gap: clamp(36px, 5vw, 72px);
-    margin: 20px 0 0;
-    padding: 24px max(20px, calc((100% - 1160px) / 2)) 28px;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(28px, 4vw, 64px) 16px;
+    margin: clamp(24px, 4vw, 48px) 0 0;
+    padding: 0;
     list-style: none;
-    scrollbar-color: #a597ab transparent;
-    scrollbar-width: thin;
 }
 .go-tray li a {
     display: grid;
-    justify-items: start;
+    grid-template-rows: 1fr auto auto;
+    justify-items: center;
+    gap: 4px;
+    height: 100%;
     color: inherit;
+    text-align: center;
     text-decoration: none;
 }
-.go-tray li span {
-    padding-top: 22px;
-    white-space: nowrap;
-    font-weight: 600;
-}
 .go-tray li strong {
-    font-weight: 400;
+    font-weight: 320;
     font-variant-numeric: tabular-nums;
 }
-.go-tray li a:hover span {
-    text-decoration: underline;
-    text-underline-offset: 5px;
-}
-.go-piece {
+.go-shot {
     display: block;
     max-width: 100%;
     height: auto;
+    align-self: center;
 }
-.go-tray .go-piece {
+.go-shot-true {
     max-width: none;
 }
+.go-tray .go-shot {
+    transition: transform 280ms var(--sx-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+    .go-tray li a:hover .go-shot {
+        transform: scale(1.04);
+    }
+}
 
+/* Old gold: the picture is the section. */
 .go-old {
-    padding-block: clamp(40px, 5vw, 72px) clamp(64px, 8vw, 120px);
-}
-.go-old .sx-wrap {
+    position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 32px clamp(32px, 7vw, 104px);
-    align-items: center;
+    min-height: clamp(520px, 56.25vw, 860px);
+    overflow: clip;
+    background: var(--leather);
+    color: #f8f1f6;
 }
-.go-old .sx-wrap > div {
+.go-old > img,
+.go-old > .sx-wrap {
+    grid-area: 1 / 1;
+    min-width: 0;
+}
+.go-old > img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+    object-position: 70% 50%;
+    contain: size;
+}
+/* The rings may reach under the words; the shade keeps the words readable. */
+.go-old::after {
+    content: '';
+    grid-area: 1 / 1;
+    background: linear-gradient(90deg, rgb(28 16 25 / 88%) 25%, rgb(28 16 25 / 0%) 62%);
+}
+.go-old > .sx-wrap {
+    z-index: 1;
+    position: relative;
+    display: grid;
+    align-content: center;
+    padding-block: 48px;
+}
+.go-old > .sx-wrap > div {
     display: grid;
     gap: 18px;
-}
-.go-old p {
-    font-size: 1.125rem;
-}
-.go-old img {
-    height: clamp(380px, 42vw, 560px);
-    border-radius: var(--r);
+    max-width: 24rem;
 }
 
+/* Wedding rings */
 .go-pair {
-    padding-block: clamp(56px, 7vw, 104px);
-    background: var(--under);
+    padding-block: clamp(64px, 8vw, 128px);
 }
 .go-pair .sx-wrap {
     display: grid;
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: 32px clamp(28px, 5vw, 72px);
+    gap: 24px clamp(28px, 5vw, 80px);
     align-items: center;
 }
-.go-pair svg {
+.go-pair .sx-wrap > div:last-child {
+    display: grid;
+    justify-items: start;
+    gap: 20px;
+}
+.go-pair-stage {
+    aspect-ratio: 3 / 2;
+}
+.go-pair-stage img {
     display: block;
     width: 100%;
     height: auto;
+    animation: go-swap 240ms ease-out;
 }
-.go-pair .sx-wrap > div {
-    display: grid;
-    gap: 18px;
+@keyframes go-swap {
+    from {
+        opacity: 0.35;
+    }
 }
 .go-metals {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
 }
 .go-metals button {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 12px;
-    min-height: 48px;
-    padding: 0;
-    border: 0;
-    background: none;
+    gap: 9px;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid #b9adbf;
+    border-radius: var(--r);
+    background: transparent;
     color: inherit;
-    font: 500 1rem var(--body);
-    text-align: left;
+    font: 400 0.9375rem/1.2 var(--body);
     cursor: pointer;
-}
-.go-metals span {
-    flex: none;
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    outline: 2px solid transparent;
-    outline-offset: 3px;
-    transition: outline-color 160ms ease;
+    transition:
+        border-color 160ms ease,
+        background-color 160ms ease;
 }
 .go-metals button[aria-pressed='true'] {
-    font-weight: 700;
+    border-color: var(--ink);
+    background: var(--field);
 }
-.go-metals button[aria-pressed='true'] span {
-    outline-color: var(--ink);
+.go-metals span {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
 }
 .go-range {
     display: grid;
-    gap: 4px;
-}
-.go-range > span {
-    display: flex;
-    justify-content: space-between;
-    font-weight: 600;
+    gap: 6px;
+    width: 100%;
+    max-width: 24rem;
 }
 .go-range output {
+    font-weight: 600;
     font-variant-numeric: tabular-nums;
 }
 .go-range input {
     width: 100%;
-}
-.go-check {
-    display: flex;
-    align-items: center;
-    gap: 12px;
     min-height: 44px;
-    font-weight: 600;
-}
-.go-check input {
-    width: 24px;
-    height: 24px;
-    margin: 0;
     accent-color: var(--accent);
 }
+.go-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    cursor: pointer;
+}
+.go-check input {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--accent);
+}
+.go-price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 16px;
+    margin: 0;
+}
 .go-price strong {
-    display: block;
     font-size: clamp(2.25rem, 4vw, 3.25rem);
     font-variant-numeric: tabular-nums;
 }
 
+/* Repairs */
 .go-fix {
     display: grid;
-    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
-    gap: 28px clamp(32px, 6vw, 88px);
-    padding-block: clamp(64px, 8vw, 120px);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 24px clamp(28px, 5vw, 80px);
+    align-items: start;
+    padding-block: 0 clamp(64px, 8vw, 128px);
 }
 .go-fix table {
     width: 100%;
@@ -249,41 +330,42 @@
     font-variant-numeric: tabular-nums;
 }
 .go-fix :is(th, td) {
-    padding: 14px 0;
+    padding-block: 16px;
+    border-bottom: 1px solid #b9adbf;
+    text-align: right;
+    font-weight: 320;
+}
+.go-fix tr > :first-child {
     text-align: left;
-    font-weight: 400;
 }
 .go-fix thead th {
-    padding-top: 0;
-    font-size: 0.9375rem;
-}
-.go-fix tbody th {
-    font-weight: 600;
-}
-.go-fix tbody tr {
-    border-top: 1px solid #b9adbf;
-}
-.go-fix :is(th, td):not(:first-child) {
-    padding-left: 20px;
-    text-align: right;
-    white-space: nowrap;
+    font-size: 0.875rem;
+    font-weight: 500;
 }
 
-.go-shop > :first-child {
-    display: block;
-    width: 100%;
-    height: clamp(360px, 50vw, 720px);
-}
-.go-shop .sx-wrap {
+/* Visit: the bench photo runs to the edge of the screen. */
+.go-shop {
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) auto;
-    gap: 24px clamp(28px, 4vw, 64px);
-    align-items: end;
-    padding-block: 40px clamp(56px, 6vw, 88px);
+    grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+    background: var(--leather);
+    color: #f8f1f6;
+}
+.go-shop > img {
+    width: 100%;
+    height: 100%;
+    min-height: 420px;
+    object-fit: cover;
+}
+.go-shop > div {
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: 24px;
+    padding: clamp(40px, 6vw, 96px) clamp(20px, 5vw, 80px);
 }
 .go-shop dl {
-    display: grid;
-    gap: 8px;
+    width: 100%;
+    max-width: 30rem;
     margin: 0;
     font-size: 1.125rem;
 }
@@ -291,9 +373,11 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 16px;
+    padding-block: 12px;
+    border-top: 1px solid rgb(248 241 246 / 22%);
 }
 .go-shop dt {
-    font-weight: 600;
+    font-weight: 500;
 }
 .go-shop dd {
     margin: 0;
@@ -316,43 +400,32 @@
     gap: 8px 32px;
 }
 .go-wall {
+    --mm: clamp(1.8px, 0.24vw, 3.3px);
     display: grid;
-    grid-template: 'bangle bangle bangle signet signet' 306px 'pendant garnet hoops hoops studs' 290px / 1.1fr 0.9fr 0.8fr 0.8fr 0.9fr;
-    gap: 12px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 4px;
     margin: 0;
     padding: 0;
     list-style: none;
 }
+.go-wall:has(.go-shot-true) {
+    grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr));
+}
 .go-wall li {
     min-width: 0;
-}
-.go-wall [data-piece='signet'] {
-    grid-area: signet;
-}
-.go-wall [data-piece='pendant'] {
-    grid-area: pendant;
-}
-.go-wall [data-piece='garnet'] {
-    grid-area: garnet;
-}
-.go-wall [data-piece='hoops'] {
-    grid-area: hoops;
-}
-.go-wall [data-piece='bangle'] {
-    grid-area: bangle;
-}
-.go-wall [data-piece='studs'] {
-    grid-area: studs;
 }
 .go-wall button {
     display: grid;
     place-items: center;
     width: 100%;
     height: 100%;
-    padding: 12px;
-    border: 2px solid transparent;
+    min-height: 150px;
+    padding: 4px;
+    overflow: clip;
+    border: 1px solid transparent;
     border-radius: var(--r);
-    background: var(--under);
+    background: transparent;
     cursor: pointer;
     transition:
         border-color 160ms ease,
@@ -364,7 +437,7 @@
 }
 @media (hover: hover) and (pointer: fine) {
     .go-wall button[aria-pressed='false']:hover {
-        background: #cdc3d4;
+        background: #e3dee7;
     }
 }
 .go-detail {
@@ -386,7 +459,7 @@
 }
 .go-detail dd {
     margin: 0;
-    font-weight: 600;
+    font-weight: 500;
     font-variant-numeric: tabular-nums;
 }
 .go-hint a {
@@ -410,7 +483,7 @@
     grid-template-rows: auto minmax(3.2em, auto) auto auto;
     gap: 10px;
 }
-.go-step h2 {
+.go .go-step h2 {
     font-size: 1.625rem;
 }
 .go-stage {
@@ -457,6 +530,9 @@
     max-width: none;
     font-size: 1.125rem;
 }
+.go .go-result {
+    max-width: none;
+}
 .go-result strong {
     font-size: clamp(3rem, 7vw, 6rem);
     font-variant-numeric: tabular-nums;
@@ -479,8 +555,9 @@
     font-size: 1.125rem;
 }
 .go-note {
-    font-weight: 700;
+    font-weight: 600;
 }
+
 .go-foot {
     padding-block: 28px 32px;
     background: var(--plum);
@@ -490,29 +567,67 @@
     color: inherit;
 }
 
-@media (max-width: 760px) {
-    .go-open {
-        grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
-        height: clamp(480px, calc(calc(100 * var(--sx-svh)) - 130px), 760px);
+/* Upright screens get the tall picture: words above, rings below. */
+@media (max-aspect-ratio: 1/1) {
+    .go-hero {
+        height: clamp(600px, calc(100 * var(--sx-svh) - 56px), 1500px);
     }
-    .go-open > div {
-        padding: 24px 20px 28px;
+    .go-hero img {
+        object-position: 50% 100%;
+    }
+    .go-hero-text {
+        align-content: start;
+        padding-top: clamp(76px, 11vh, 160px);
         gap: 14px;
     }
-    .go-old .sx-wrap,
+}
+/* Phones held sideways */
+@media (min-aspect-ratio: 1/1) and (max-height: 480px) {
+    .go-hero {
+        height: 360px;
+    }
+    /* Keeps the top ring clear of the navigation in the short frame. */
+    .go-hero img {
+        object-position: 72% 0;
+    }
+    .go-hero-text {
+        align-content: end;
+        gap: 10px;
+        padding-bottom: 24px;
+    }
+    .go .go-hero h1 {
+        font-size: 2.25rem;
+    }
+}
+@media (max-width: 860px) {
     .go-pair .sx-wrap,
     .go-fix,
-    .go-shop .sx-wrap,
+    .go-shop,
     .go-pieces,
     .go-size,
     .go-visit .sx-wrap {
         grid-template-columns: minmax(0, 1fr);
     }
-    .go-shop .sx-wrap {
-        justify-items: start;
+    .go-old {
+        grid-template-rows: auto auto;
+        min-height: 0;
     }
-    .go-shop dl {
-        width: 100%;
+    .go-old::after {
+        content: none;
+    }
+    .go-old > img {
+        aspect-ratio: 4 / 3;
+        height: auto;
+        contain: none;
+        object-position: 80% 50%;
+    }
+    .go-old > .sx-wrap {
+        grid-area: 2 / 1;
+        padding-block: 32px 48px;
+    }
+    .go-shop > img {
+        min-height: 0;
+        aspect-ratio: 4 / 3;
     }
     .go-fix table {
         font-size: 1rem;
@@ -520,17 +635,52 @@
     .go-fix :is(th, td):not(:first-child) {
         padding-left: 12px;
     }
-    .go-wall {
-        grid-template: 'bangle bangle' 250px 'signet pendant' 250px 'garnet hoops' 180px 'studs hoops' 84px / 1fr 1.15fr;
-        gap: 8px;
-    }
-    .go-wall button {
-        padding: 8px;
-    }
-    .go-wall .go-piece {
-        max-height: 100%;
-    }
     .go-step {
         grid-template-rows: none;
+    }
+}
+@media (max-width: 600px) {
+    .go-tray {
+        --mm: 2.3px;
+    }
+    .go-tray ul,
+    .go-wall {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .go-pair-stage img {
+        animation: none;
+    }
+    .go-tray .go-shot {
+        transition: none;
+    }
+}
+
+/* On short screens a ring ends up behind the menu words; shade the top of the photo so they stay readable. */
+.go-hero::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset: 0 0 auto;
+    height: 130px;
+    background: linear-gradient(rgb(24 10 22 / 0.6), transparent);
+    pointer-events: none;
+}
+/* The small line sits on the lit part of the leather and fell to 3:1. A shadow, as if the light ends there. */
+@media (min-aspect-ratio: 1/1) {
+    .go-hero::after {
+        content: '';
+        grid-area: 1 / 1;
+        pointer-events: none;
+        background: radial-gradient(
+            40% 60% at 16% 56%,
+            rgb(24 10 22 / 0.55),
+            rgb(24 10 22 / 0.4) 55%,
+            transparent
+        );
+    }
+    .go-hero-text {
+        z-index: 1;
     }
 }

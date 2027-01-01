@@ -1,0 +1,385 @@
+/* Reference measured on heathceramics.com: brown ink on a warm ground, a text serif for headings,
+   a quiet grotesque, square corners. Here the ground takes its colour from the chosen glaze, and the
+   pots are rendered on a shadow catcher so that colour runs under them without an edge. */
+.sx-pottery {
+    --body: 'Host Grotesk Variable', system-ui, sans-serif;
+    --display: 'Newsreader', Georgia, serif;
+    --r: 0px;
+    --bad: #8f1d10;
+    color-scheme: light;
+}
+.po {
+    --bg: #d8cab3;
+    --ink: #2b2019;
+    --soft: #cebd9f;
+    --soft-2: #c2af8e;
+    --edge: #6b5744;
+    --field: #efe7d8;
+    --line: #b7a383;
+    --accent: #2b2019;
+    --accent-2: #473528;
+    --on-accent: #f7f0e4;
+    --focus: #2b2019;
+    background: var(--bg);
+    color: var(--ink);
+    transition:
+        background-color 300ms var(--sx-ease),
+        color 300ms var(--sx-ease);
+}
+.po[data-glaze='celadon'] {
+    --bg: #c6ccb6;
+    --ink: #1e2419;
+    --soft: #b9c1a7;
+    --soft-2: #abb497;
+    --edge: #55604a;
+    --field: #e9ecdf;
+    --line: #9ea889;
+    --accent: #1e2419;
+    --accent-2: #384230;
+    --focus: #1e2419;
+}
+.po[data-glaze='tenmoku'] {
+    --bg: #c98f5c;
+    --ink: #1d0f07;
+    --soft: #bd8250;
+    --soft-2: #b07544;
+    --edge: #4a2a15;
+    --field: #ecd3bb;
+    --line: #9d6a41;
+    --accent: #1d0f07;
+    --accent-2: #3a2113;
+    --focus: #1d0f07;
+    --bad: #5c0d05;
+}
+.po[data-glaze='cobalt'] {
+    --bg: #dcd9d1;
+    --ink: #121a36;
+    --soft: #cfccc2;
+    --soft-2: #c0bcb1;
+    --edge: #565b70;
+    --field: #f1efe9;
+    --line: #aeaba2;
+    --accent: #121a36;
+    --accent-2: #27335e;
+    --focus: #121a36;
+}
+.po :is(h1, h2, h3) {
+    font-family: var(--display);
+    font-weight: 400;
+    line-height: 1.04;
+    text-wrap: balance;
+}
+.po h1 {
+    font-size: clamp(2.75rem, min(7vw, 11vh), 6.5rem);
+    letter-spacing: -0.02em;
+}
+.po h2 {
+    font-size: clamp(2rem, 3.6vw, 3.25rem);
+}
+.po h3 {
+    font-size: 1.5rem;
+}
+.po p {
+    max-width: 34em;
+}
+.po .sx-brand {
+    font: 400 1.5rem/1 var(--display);
+}
+.po .sx-head {
+    padding-inline: max(20px, (100% - 1160px) / 2);
+}
+.po-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* The still life stands on the bottom edge of the first screen; the words sit in the calm above it. */
+.po-hero {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    height: max(620px, calc(100 * var(--sx-svh) - 112px));
+    max-height: 1300px;
+}
+.po-words {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 16px 48px;
+    align-items: end;
+    padding: clamp(16px, 4vh, 48px) max(16px, (100% - 1160px) / 2) 0;
+}
+.po-words h1 {
+    grid-row: span 2;
+    max-width: 11em;
+}
+.po-still {
+    display: block;
+    min-height: 0;
+}
+.po-still img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: 50% 100%;
+    animation: po-in 300ms var(--sx-ease);
+}
+@keyframes po-in {
+    from {
+        opacity: 0.35;
+    }
+}
+
+.po-glazes {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+.po-glazes legend {
+    padding: 0;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+.po-glazes > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+}
+.po-glazes p {
+    min-height: 1.5em;
+    margin-top: 8px;
+}
+.po-dot {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    min-width: 56px;
+    cursor: pointer;
+    font-size: 0.875rem;
+}
+.po-dot::before {
+    content: '';
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--dot);
+    box-shadow:
+        inset -6px -8px 14px rgb(0 0 0 / 35%),
+        inset 5px 6px 10px rgb(255 255 255 / 35%);
+    outline: 2px solid transparent;
+    outline-offset: 3px;
+    transition: outline-color 150ms var(--sx-ease);
+}
+.po-dot-ash {
+    --dot: #cfc4ad;
+}
+.po-dot-celadon {
+    --dot: #8ba585;
+}
+.po-dot-tenmoku {
+    --dot: #2a140c;
+}
+.po-dot-cobalt {
+    --dot: #1c3a82;
+}
+.po-dot input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    margin: 0;
+    cursor: pointer;
+}
+.po-dot:has(:checked)::before {
+    outline-color: var(--ink);
+}
+.po-dot input:checked + span {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+.po-dot:has(:focus-visible)::before {
+    outline: 3px solid var(--focus);
+}
+.po-dot input:focus-visible + span {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+}
+
+.po-stack {
+    display: grid;
+}
+.po-stack img {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: auto;
+    opacity: 0;
+    transition: opacity 300ms var(--sx-ease);
+}
+.po-stack img[data-on='true'] {
+    opacity: 1;
+}
+
+.po-shelf,
+.po-order,
+.po-weeks,
+.po-course {
+    padding-block: clamp(56px, 9vw, 128px);
+}
+/* One shared baseline: the pieces keep their real sizes against each other. */
+.po-shelf ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 40px 8px;
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+}
+.po-shelf li {
+    display: grid;
+    justify-items: start;
+    align-content: start;
+    gap: 6px;
+}
+.po-shelf .po-stack {
+    justify-self: stretch;
+    margin-bottom: -6%;
+}
+.po-shelf button {
+    margin-top: 8px;
+}
+
+.po-order {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 48px 80px;
+    border-top: 1px solid var(--line);
+}
+.po-order ul {
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+}
+.po-order li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 8px 16px;
+    align-items: center;
+    padding-block: 10px;
+    border-bottom: 1px solid var(--line);
+}
+.po-order li button {
+    min-height: 44px;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+}
+.po-order .po-total {
+    grid-template-columns: minmax(0, 1fr) auto;
+    font: 400 1.5rem/1.2 var(--display);
+    border-bottom: 0;
+}
+
+.po-weeks {
+    border-top: 1px solid var(--line);
+}
+.po-weeks ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 32px;
+    margin: 32px 0 0;
+    padding: 0;
+    list-style: none;
+}
+.po-weeks li {
+    border-top: 2px solid var(--ink);
+    padding-top: 14px;
+}
+.po-weeks h3 {
+    margin-bottom: 8px;
+}
+
+.po-course {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+    gap: 32px 72px;
+    align-items: start;
+}
+.po-course h1 {
+    margin-bottom: 20px;
+}
+.po-course-show .po-glazes > div,
+.po-course-show .po-glazes {
+    justify-content: center;
+    text-align: center;
+}
+.po-evenings {
+    border: 0;
+    padding: 0;
+    margin: 32px 0;
+}
+.po-evenings legend {
+    padding: 0;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+.po-evenings label {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    min-height: 48px;
+    border-bottom: 1px solid var(--line);
+}
+.po-evenings small {
+    margin-left: auto;
+    font-size: 0.875rem;
+}
+.po-evenings input {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--ink);
+}
+.po-foot {
+    padding-block: 32px 48px;
+    border-top: 1px solid var(--line);
+}
+
+@media (max-width: 760px), (orientation: portrait) {
+    .po-words {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .po-words h1 {
+        grid-row: auto;
+        font-size: clamp(2.5rem, 11vw, 5rem);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .po,
+    .po-stack img,
+    .po-dot::before {
+        transition: none;
+    }
+    .po-still img {
+        animation: none;
+    }
+}
+/* Phones: two pots a row, or every pot fills a screen and the shelf never ends. */
+@media (max-width: 599px) {
+    .po-shelf ul {
+        grid-template-columns: 1fr 1fr;
+        gap: 24px 12px;
+    }
+    /* Five pots: the last one sits in the middle, not alone on the left. */
+    .po-shelf li:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: calc(50% - 6px);
+    }
+}

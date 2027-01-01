@@ -98,6 +98,15 @@
     width: 100%;
     height: 100%;
 }
+/* The rendered wall is darker than the paint itself, and dark lettering on ochre or rose then fell
+   under 4.5:1. The clean paint is laid back over the wall only; the furniture is not touched. */
+.pa-room::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: color-mix(in srgb, var(--pa-paint) 60%, transparent);
+    mask: url('/showcase/painter-room-mask.webp') 0 0 / 100% 100%;
+}
 .pa-tint {
     position: absolute;
     inset: 0;
@@ -117,7 +126,8 @@
         aspect-ratio: 20 / 31;
         mask-image: linear-gradient(transparent, #000 24%);
     }
-    .pa-tint {
+    .pa-tint,
+    .pa-room::after {
         mask-image: url('/showcase/painter-room-tall-mask.webp');
     }
     .pa-hero .pa-stage {

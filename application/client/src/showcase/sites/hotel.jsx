@@ -1,25 +1,30 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import '@fontsource/tenor-sans/400.css';
-import '@fontsource-variable/mulish/wght.css';
+import '@fontsource/schibsted-grotesk/400.css';
+import '@fontsource/schibsted-grotesk/600.css';
+import '@fontsource/schibsted-grotesk/800.css';
 import { Link } from '../../i18n/router-links.jsx';
 import { useLocale } from '../../i18n/LocaleContext.jsx';
-import { Credits, ExampleForm, Photo, SiteHeader, useEuro, useT } from '../kit.jsx';
+import { Credits, ExampleForm, SiteHeader, useEuro, useT } from '../kit.jsx';
 import { DINNER, KINDS, nightsBetween, stayPrice } from './hotel-stay.js';
-import { PeakMark, RoomPlan } from './hotel-drawings.jsx';
+import { PeakMark } from './hotel-mark.jsx';
 import './hotel.css';
 
 const BASE = '/showcase/hotel';
-const HOURS = ['6', '7', '10', '16', '19', '22'];
+// The rooms are renders, one per hour of light, with the same lake photograph behind the glass.
+const win = (name) => `/showcase/hotel-win-${name}.webp`;
+const HOURS = ['6', '10', '16', '19', '22'];
+const LIGHT = { 6: '06', 10: '10', 16: '16', 19: '16', 22: '22' };
+const ROOM_WINDOW = { gable: 'gable-16', lake: 'wide-16', corner: 'corner-16' };
 
-function DayLine() {
+// The window beside the day. Its light follows the section in the middle of the screen.
+function Window() {
     const t = useT();
     const [now, setNow] = useState('6');
     useEffect(() => {
-        // The hour whose section crosses the middle of the screen is the current one.
         const watch = new IntersectionObserver(
             (entries) => entries.forEach((e) => e.isIntersecting && setNow(e.target.dataset.hour)),
-            { rootMargin: '-49% 0px -50% 0px' },
+            { rootMargin: '-60% 0px -39% 0px' },
         );
         document.querySelectorAll('.ho [data-hour]').forEach((el) => watch.observe(el));
         return () => watch.disconnect();
@@ -32,21 +37,39 @@ function DayLine() {
             .scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
     };
     return (
-        <nav className="ho-line" aria-label={t('Hours of the day', 'Stunden des Tages')}>
-            <ol style={{ '--at': HOURS.indexOf(now) }}>
+        <div className="ho-window">
+            {['06', '10', '16', '22'].map((light) => (
+                <img
+                    key={light}
+                    src={win(`tall-${light}`)}
+                    alt={
+                        light === LIGHT[now]
+                            ? t(
+                                  'The window to the lake in the light of this hour',
+                                  'Das Fenster zum See im Licht dieser Stunde',
+                              )
+                            : ''
+                    }
+                    width="1080"
+                    height="1350"
+                    loading="lazy"
+                    decoding="async"
+                    data-on={light === LIGHT[now] || undefined}
+                />
+            ))}
+            <nav className="ho-line" aria-label={t('Hours of the day', 'Stunden des Tages')}>
                 {HOURS.map((h) => (
-                    <li key={h}>
-                        <a
-                            href={`#hour-${h}`}
-                            aria-current={now === h ? 'true' : undefined}
-                            onClick={(e) => go(e, h)}
-                        >
-                            {h}:00
-                        </a>
-                    </li>
+                    <a
+                        key={h}
+                        href={`#hour-${h}`}
+                        aria-current={now === h ? 'true' : undefined}
+                        onClick={(e) => go(e, h)}
+                    >
+                        {h}:00
+                    </a>
                 ))}
-            </ol>
-        </nav>
+            </nav>
+        </div>
     );
 }
 
@@ -54,38 +77,42 @@ function Home() {
     const t = useT();
     const euro = useEuro();
     return (
-        <div className="ho-day">
-            <DayLine />
-            <div className="ho-hours">
-                <section className="ho-open" id="hour-6" data-hour="6">
-                    <div>
-                        <h1>
-                            {t('A day at the lake starts quietly', 'Ein Tag am See beginnt leise')}
-                        </h1>
-                        <p>
-                            {t(
-                                'Twelve rooms below the rock face, open all year.',
-                                'Zwölf Zimmer unter der Felswand, das ganze Jahr offen.',
-                            )}
-                        </p>
-                        <Link className="sx-btn sx-btn-main" to={`${BASE}/stay`}>
-                            {t('Choose your nights', 'Nächte auswählen')}
-                        </Link>
-                    </div>
-                    <Photo
-                        id="hotel-lake"
-                        alt={t(
-                            'Mist over a still lake, forest on the shore',
-                            'Nebel über einem stillen See, Wald am Ufer',
-                        )}
-                        sizes="100vw"
-                        eager
-                        pos="60% 62%"
+        <>
+            <section className="ho-hero">
+                <picture>
+                    <source
+                        media="(max-width: 760px), (orientation: portrait)"
+                        srcSet={win('tall-06')}
                     />
-                </section>
-
-                <section className="ho-seven" id="hour-7" data-hour="7">
-                    <div>
+                    <img
+                        src={win('wide-06')}
+                        alt={t(
+                            'A dark wooden room with a window on a misty lake at sunrise',
+                            'Ein dunkles Holzzimmer mit einem Fenster auf einen See im Morgennebel',
+                        )}
+                        width="1920"
+                        height="1080"
+                        fetchPriority="high"
+                    />
+                </picture>
+                <div>
+                    <h1>{t('A day at the lake starts quietly', 'Ein Tag am See beginnt leise')}</h1>
+                    <p>
+                        {t(
+                            'Twelve rooms below the rock face, open all year.',
+                            'Zwölf Zimmer unter der Felswand, das ganze Jahr offen.',
+                        )}
+                    </p>
+                    <Link className="sx-btn sx-btn-main" to={`${BASE}/stay`}>
+                        {t('Choose your nights', 'Nächte auswählen')}
+                    </Link>
+                </div>
+            </section>
+            <div className="ho-day">
+                <Window />
+                <div className="ho-hours">
+                    <section id="hour-6" data-hour="6">
+                        <p className="ho-time">6:00</p>
                         <h2>
                             {t(
                                 'Breakfast stands by the window until eleven',
@@ -98,24 +125,9 @@ function Home() {
                                 'Brot aus dem eigenen Ofen, Butter vom Hof nebenan, Eier, wenn Sie sich setzen. Niemand räumt ab, solange Sie noch lesen.',
                             )}
                         </p>
-                    </div>
-                    <Photo
-                        id="hotel-breakfast"
-                        alt={t(
-                            'Laid table at a wooden window',
-                            'Gedeckter Tisch an einem Holzfenster',
-                        )}
-                        sizes="(max-width: 760px) 100vw, 48vw"
-                    />
-                </section>
-
-                <section className="ho-ten" id="hour-10" data-hour="10">
-                    <Photo
-                        id="hotel-ridge"
-                        alt={t('Snowy mountain ridge', 'Verschneiter Bergrücken')}
-                        sizes="100vw"
-                    />
-                    <div className="ho-in">
+                    </section>
+                    <section id="hour-10" data-hour="10">
+                        <p className="ho-time">10:00</p>
                         <h2>
                             {t(
                                 'Four walks start at the front door',
@@ -161,16 +173,9 @@ function Home() {
                                 </li>
                             ))}
                         </ul>
-                    </div>
-                </section>
-
-                <section className="ho-four" id="hour-16" data-hour="16">
-                    <Photo
-                        id="hotel-lounge"
-                        alt={t('Daybed between green doors', 'Liege zwischen grünen Türen')}
-                        sizes="(max-width: 760px) 100vw, 60vw"
-                    />
-                    <div>
+                    </section>
+                    <section id="hour-16" data-hour="16">
+                        <p className="ho-time">16:00</p>
                         <h2>
                             {t('Boots off, cake at four', 'Schuhe aus, um vier gibt es Kuchen')}
                         </h2>
@@ -180,11 +185,9 @@ function Home() {
                                 'Die Sauna heizt ab drei. Wenn es regnet, gibt es zwei Regale Bücher und eine gute Liege, also seien Sie schnell.',
                             )}
                         </p>
-                    </div>
-                </section>
-
-                <section className="ho-seventeen" id="hour-19" data-hour="19">
-                    <div className="ho-in">
+                    </section>
+                    <section id="hour-19" data-hour="19">
+                        <p className="ho-time">19:00</p>
                         <h2>{t('One menu each evening', 'Jeden Abend ein Menü')}</h2>
                         <ol>
                             {[
@@ -217,17 +220,9 @@ function Home() {
                                 `${euro(DINNER)} für Hausgäste. Sagen Sie uns bis Mittag, was Sie nicht essen.`,
                             )}
                         </p>
-                    </div>
-                </section>
-
-                <section className="ho-night" id="hour-22" data-hour="22">
-                    <Photo
-                        id="hotel-stars"
-                        alt={t('Milky Way over a dark lake', 'Milchstraße über einem dunklen See')}
-                        sizes="100vw"
-                        pos="50% 70%"
-                    />
-                    <div>
+                    </section>
+                    <section id="hour-22" data-hour="22">
+                        <p className="ho-time">22:00</p>
                         <h2>
                             {t(
                                 'At ten we switch off the outside lights',
@@ -237,41 +232,35 @@ function Home() {
                         <p>
                             {t('Blankets hang by the lake door.', 'Decken hängen an der Seetür.')}
                         </p>
-                    </div>
-                </section>
-
-                <section className="ho-sleep">
-                    <Photo
-                        id="hotel-room"
-                        alt={t(
-                            'Four-poster bed with white curtains',
-                            'Himmelbett mit weißen Vorhängen',
-                        )}
-                        sizes="(max-width: 760px) 100vw, 50vw"
-                    />
-                    <div>
-                        <h2>{t('And then you sleep', 'Und dann schlafen Sie')}</h2>
-                        <ul>
-                            {KINDS.map((k) => (
-                                <li key={k.id}>
-                                    <Link to={`${BASE}/rooms?room=${k.id}`}>{t(k.en, k.de)}</Link>
-                                    <span>{euro(k.price)}</span>
-                                </li>
-                            ))}
-                        </ul>
-                        <p>
-                            {t(
-                                'Per night for two, with breakfast',
-                                'Pro Nacht für zwei, mit Frühstück',
-                            )}
-                        </p>
-                        <Link className="sx-btn sx-btn-main" to={`${BASE}/stay`}>
-                            {t('Choose your nights', 'Nächte auswählen')}
-                        </Link>
-                    </div>
-                </section>
+                    </section>
+                </div>
             </div>
-        </div>
+            <section className="sx-wrap ho-sleep">
+                <h2>{t('And then you sleep', 'Und dann schlafen Sie')}</h2>
+                <ul>
+                    {KINDS.map((k) => (
+                        <li key={k.id}>
+                            <Link to={`${BASE}/rooms?room=${k.id}`}>
+                                <img
+                                    src={win(ROOM_WINDOW[k.id])}
+                                    alt=""
+                                    width="1440"
+                                    height="1080"
+                                    loading="lazy"
+                                    decoding="async"
+                                />
+                                <strong>{t(k.en, k.de)}</strong>
+                                <span>{euro(k.price)}</span>
+                            </Link>
+                        </li>
+                    ))}
+                </ul>
+                <p>{t('Per night for two, with breakfast', 'Pro Nacht für zwei, mit Frühstück')}</p>
+                <Link className="sx-btn sx-btn-main" to={`${BASE}/stay`}>
+                    {t('Choose your nights', 'Nächte auswählen')}
+                </Link>
+            </section>
+        </>
     );
 }
 
@@ -317,7 +306,7 @@ function Rooms() {
     };
     return (
         <>
-            <section className="sx-wrap ho-rooms">
+            <section className="ho-rooms">
                 <div>
                     <h1>{t('Twelve rooms in three sizes', 'Zwölf Zimmer in drei Größen')}</h1>
                     <KindPicker kind={kind} onPick={setKind} />
@@ -344,25 +333,15 @@ function Rooms() {
                         {t('Choose nights for this room', 'Nächte für dieses Zimmer wählen')}
                     </Link>
                 </div>
-                <RoomPlan
-                    kind={kind}
-                    label={t(
-                        `Floor plan, ${kind.en.toLowerCase()}, ${size} m²`,
-                        `Grundriss, ${kind.de}, ${size} m²`,
-                    )}
+                <img
+                    key={kind.id}
+                    className="ho-view"
+                    src={win(ROOM_WINDOW[kind.id])}
+                    alt={t(`The window of the ${kind.en.toLowerCase()}`, `Das Fenster: ${kind.de}`)}
+                    width="1440"
+                    height="1080"
                 />
             </section>
-            <figure className="ho-wide">
-                <Photo
-                    id="hotel-room"
-                    alt={t(
-                        'Four-poster bed with white curtains',
-                        'Himmelbett mit weißen Vorhängen',
-                    )}
-                    sizes="100vw"
-                    pos="50% 62%"
-                />
-            </figure>
             <section className="sx-wrap ho-have">
                 <div>
                     <h2>{t('In every room', 'In jedem Zimmer')}</h2>
@@ -621,10 +600,16 @@ function Stay() {
                 </div>
             </section>
             <section className="ho-way">
-                <Photo
-                    id="hotel-hut"
-                    alt={t('Wooden house in deep snow', 'Holzhaus im tiefen Schnee')}
-                    sizes="(max-width: 760px) 100vw, 55vw"
+                <img
+                    src={win('tall-22')}
+                    alt={t(
+                        'The window at night with the reading lamp on',
+                        'Das Fenster bei Nacht mit brennender Leselampe',
+                    )}
+                    width="1080"
+                    height="1350"
+                    loading="lazy"
+                    decoding="async"
                 />
                 <div>
                     <h2>
@@ -681,22 +666,13 @@ export default function Hotel({ page }) {
                             'Hotel Steinwandhof, zwölf Zimmer am See',
                         )}
                     </p>
-                    <Credits
-                        ids={
-                            {
-                                '': [
-                                    'hotel-lake',
-                                    'hotel-breakfast',
-                                    'hotel-ridge',
-                                    'hotel-lounge',
-                                    'hotel-stars',
-                                    'hotel-room',
-                                ],
-                                rooms: ['hotel-room'],
-                                stay: ['hotel-hut'],
-                            }[page]
-                        }
-                    />
+                    <p>
+                        {t(
+                            'The rooms are 3D renders with models and textures from Poly Haven (CC0).',
+                            'Die Zimmer sind 3D-Renderings mit Modellen und Texturen von Poly Haven (CC0).',
+                        )}
+                    </p>
+                    <Credits ids={['hotel-lake']} />
                 </div>
             </footer>
         </div>

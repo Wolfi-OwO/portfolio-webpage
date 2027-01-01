@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import '@fontsource-variable/familjen-grotesk/wght.css';
+import '@fontsource/newsreader/400.css';
 import { Link } from '../../i18n/router-links.jsx';
 import { useLocale } from '../../i18n/LocaleContext.jsx';
 import { Credits, ExampleForm, Photo, SiteHeader, useEuro, useT } from '../kit.jsx';
-import { Grain, PieceFront, PieceSheet, RoomDrawing, TableDrawing } from './joiner-drawings.jsx';
-import { LENGTH, PIECES, WOODS } from './joiner-data.js';
+import { Shot, Stage } from './joiner-stage.jsx';
+import { LENGTH, PIECES, STEP, WOODS } from './joiner-data.js';
 import './joiner.css';
 
 const BASE = '/showcase/joiner';
@@ -23,7 +24,11 @@ const toQuery = ({ length, wood, drawer }) =>
 const fromQuery = (q) => {
     const length = Number(q.get('length'));
     return {
-        length: length >= LENGTH.min && length <= LENGTH.max ? length : START.length,
+        // Only the rendered lengths exist, so any other number in the address snaps to the nearest one.
+        length:
+            length >= LENGTH.min && length <= LENGTH.max
+                ? LENGTH.min + Math.round((length - LENGTH.min) / STEP) * STEP
+                : START.length,
         wood: Object.hasOwn(WOODS, q.get('wood') ?? '') ? q.get('wood') : START.wood,
         drawer: q.get('drawer') === '1',
     };
@@ -50,7 +55,7 @@ function TableControls({ table, change }) {
                     type="range"
                     min={LENGTH.min}
                     max={LENGTH.max}
-                    step="5"
+                    step={STEP}
                     value={table.length}
                     onChange={(e) => change({ length: Number(e.target.value) })}
                 />
@@ -65,10 +70,12 @@ function TableControls({ table, change }) {
                             checked={table.wood === key}
                             onChange={() => change({ wood: key })}
                         />
-                        <svg viewBox="0 0 44 28" width="44" height="28" aria-hidden="true">
-                            <rect width="44" height="28" fill={w.top} />
-                            <Grain x={0} y={0} w={44} h={28} color={w.grain} seed={4} lines={5} />
-                        </svg>
+                        <img
+                            src={`/showcase/join-wood-${key}.webp`}
+                            alt=""
+                            width="56"
+                            height="56"
+                        />
                         <span>{w[locale]}</span>
                     </label>
                 ))}
@@ -90,8 +97,8 @@ function useTableLabel() {
     const { locale } = useLocale();
     return ({ length, wood, drawer }) =>
         t(
-            `Drawing of a ${WOODS[wood][locale].toLowerCase()} table, ${length} cm long, 90 cm deep, 75 cm high${drawer ? ', with a drawer' : ''}`,
-            `Zeichnung eines Tisches aus ${WOODS[wood][locale]}, ${length} cm lang, 90 cm tief, 75 cm hoch${drawer ? ', mit Lade' : ''}`,
+            `A ${WOODS[wood][locale].toLowerCase()} table, ${length} cm long, 90 cm deep, 75 cm high${drawer ? ', with a drawer' : ''}`,
+            `Ein Tisch aus ${WOODS[wood][locale]}, ${length} cm lang, 90 cm tief, 75 cm hoch${drawer ? ', mit Lade' : ''}`,
         );
 }
 
@@ -177,17 +184,23 @@ function Home() {
     return (
         <>
             <section className="jo-hero">
-                <div className="sx-wrap jo-hero-grid">
-                    <div className="jo-hero-text">
-                        <h1>
-                            {t('A table, built to your room', 'Ein Tisch, gebaut für Ihren Raum')}
-                        </h1>
-                        <p>
-                            {t(
-                                'Pull the table to the length you need. We build it that way.',
-                                'Ziehen Sie den Tisch auf die Länge, die Sie brauchen. So bauen wir ihn.',
-                            )}
-                        </p>
+                <div className="jo-hero-text">
+                    <h1>{t('A table, built to your room', 'Ein Tisch, gebaut für Ihren Raum')}</h1>
+                    <p>
+                        {t(
+                            'Pull the table to the length you need. We build it that way.',
+                            'Ziehen Sie den Tisch auf die Länge, die Sie brauchen. So bauen wir ihn.',
+                        )}
+                    </p>
+                </div>
+                <Stage
+                    table={table}
+                    onLength={(length) => change({ length })}
+                    label={label(table)}
+                />
+                <div className="sx-wrap jo-bar">
+                    <TableControls table={table} change={change} />
+                    <div className="jo-buy">
                         <Range table={table} />
                         <Link
                             className="sx-btn sx-btn-main"
@@ -196,12 +209,6 @@ function Home() {
                             {t('Ask for this table', 'Diesen Tisch anfragen')}
                         </Link>
                     </div>
-                    <TableDrawing
-                        table={table}
-                        onLength={(length) => change({ length })}
-                        label={label(table)}
-                    />
-                    <TableControls table={table} change={change} />
                 </div>
             </section>
 
@@ -233,12 +240,16 @@ function Home() {
             <section className="jo-build">
                 <div className="sx-wrap">
                     <h2>{t('What leaves our workshop', 'Was unsere Werkstatt verlässt')}</h2>
-                    <RoomDrawing
-                        label={t(
-                            'Drawing of a wall with a kitchen, a table with a bench, a door and a stair',
-                            'Zeichnung einer Wand mit Küche, Tisch mit Bank, Tür und Stiege',
-                        )}
-                    />
+                    <div className="jo-floorline" aria-hidden="true">
+                        {['wardrobe', 'hall', 'sideboard', 'table', 'stool'].map((kind) => (
+                            <Shot
+                                key={kind}
+                                kind={kind}
+                                wood={LINEUP.find((p) => p.kind === kind).wood}
+                                size={[PIECES[kind].w, PIECES[kind].h]}
+                            />
+                        ))}
+                    </div>
                     <div className="jo-build-text">
                         <div>
                             <h3>{t('Kitchens', 'Küchen')}</h3>
@@ -278,24 +289,15 @@ function Home() {
                 <h2 id="jo-planks" className="sx-wrap">
                     {t('Four woods we keep in the yard', 'Vier Hölzer, die bei uns liegen')}
                 </h2>
-                {Object.entries(woods).map(([key, text], i) => (
-                    <div
-                        key={key}
-                        className={`jo-plank jo-plank-${key}`}
-                        style={{ backgroundColor: WOODS[key].top }}
-                    >
-                        <svg viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
-                            <rect width="1200" height="120" fill={WOODS[key].top} />
-                            <Grain
-                                x={0}
-                                y={0}
-                                w={1200}
-                                h={120}
-                                color={WOODS[key].grain}
-                                seed={i + 3}
-                                lines={13}
-                            />
-                        </svg>
+                {Object.entries(woods).map(([key, text]) => (
+                    <div key={key} className={`jo-plank jo-plank-${key}`}>
+                        <img
+                            src={`/showcase/join-board-${key}.webp`}
+                            alt=""
+                            loading="lazy"
+                            width="1600"
+                            height="320"
+                        />
                         <h3>{WOODS[key][locale]}</h3>
                         <p>{text}</p>
                     </div>
@@ -482,23 +484,19 @@ function Furniture() {
                             const size = PIECES[p.kind];
                             const off = room !== 'all' && p.room !== room;
                             return (
-                                <li
-                                    key={p.kind}
-                                    data-off={off}
-                                    style={{ '--w': size.w, '--h': size.h }}
-                                >
+                                <li key={p.kind} data-off={off}>
                                     <button
                                         type="button"
                                         disabled={off}
                                         aria-pressed={kind === p.kind}
                                         onClick={() => pick(p)}
                                     >
-                                        <svg
-                                            viewBox={`-5 ${-size.h - 1} ${size.w + 10} ${size.h + 1}`}
-                                            aria-hidden="true"
-                                        >
-                                            <PieceFront kind={p.kind} wood={p.wood} />
-                                        </svg>
+                                        <Shot
+                                            kind={p.kind}
+                                            wood={p.wood}
+                                            size={[size.w, size.h]}
+                                            eager
+                                        />
                                         <span>{p[locale]}</span>
                                     </button>
                                 </li>
@@ -509,14 +507,26 @@ function Furniture() {
             </section>
 
             <section className="sx-wrap jo-open" aria-live="polite">
-                <PieceSheet
-                    kind={kind}
-                    wood={wood}
-                    label={t(
-                        `Front and side of the ${open.en.toLowerCase()}: ${w} cm wide, ${h} cm high, ${d} cm deep`,
-                        `Vorder- und Seitenansicht: ${open.de}, ${w} cm breit, ${h} cm hoch, ${d} cm tief`,
-                    )}
-                />
+                <figure className="jo-sheet">
+                    <div className="jo-measure">
+                        <Shot
+                            key={`${kind}-${wood}`}
+                            kind={kind}
+                            wood={wood}
+                            size={[w, h]}
+                            eager
+                            alt={t(
+                                `${open.en}: ${w} cm wide, ${h} cm high, ${d} cm deep`,
+                                `${open.de}: ${w} cm breit, ${h} cm hoch, ${d} cm tief`,
+                            )}
+                        />
+                    </div>
+                    <figcaption>
+                        <span>{t(`${w} cm wide`, `${w} cm breit`)}</span>
+                        <span>{t(`${h} cm high`, `${h} cm hoch`)}</span>
+                        <span>{t(`${d} cm deep`, `${d} cm tief`)}</span>
+                    </figcaption>
+                </figure>
                 <div>
                     <h2>{open[locale]}</h2>
                     <p className="jo-price">
@@ -540,18 +550,12 @@ function Furniture() {
                                     checked={wood === key}
                                     onChange={() => setWood(key)}
                                 />
-                                <svg viewBox="0 0 44 28" width="44" height="28" aria-hidden="true">
-                                    <rect width="44" height="28" fill={x.top} />
-                                    <Grain
-                                        x={0}
-                                        y={0}
-                                        w={44}
-                                        h={28}
-                                        color={x.grain}
-                                        seed={4}
-                                        lines={5}
-                                    />
-                                </svg>
+                                <img
+                                    src={`/showcase/join-wood-${key}.webp`}
+                                    alt=""
+                                    width="56"
+                                    height="56"
+                                />
                                 <span>{x[locale]}</span>
                             </label>
                         ))}
@@ -619,7 +623,7 @@ function Enquiry() {
                                   'Wenn es ein Tisch ist, stellen Sie hier die Größe ein. Alles andere beschreiben Sie im Formular.',
                               )}
                     </p>
-                    <TableDrawing
+                    <Stage
                         table={table}
                         onLength={(length) => change({ length })}
                         label={label(table)}
@@ -724,6 +728,12 @@ export default function Joiner({ page }) {
                         {t(
                             'Tischlerei Lärchenau, joinery for one valley',
                             'Tischlerei Lärchenau, für ein Tal gebaut',
+                        )}
+                    </p>
+                    <p>
+                        {t(
+                            'Invented business. The table and boards are 3D renders with models and wood from Poly Haven (CC0).',
+                            'Erfundener Betrieb. Tisch und Bretter sind 3D-Renderings mit Modellen und Holz von Poly Haven (CC0).',
                         )}
                     </p>
                     {PHOTOS[page].length > 0 && <Credits ids={PHOTOS[page]} />}

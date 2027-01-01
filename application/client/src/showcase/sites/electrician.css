@@ -160,8 +160,13 @@
     z-index: 1;
     inset: 0;
     background:
-        linear-gradient(rgb(12 15 13 / 0.75), rgb(12 15 13 / 0.6) 12%, transparent 24%),
-        linear-gradient(90deg, rgb(12 15 13 / 0.7), rgb(12 15 13 / 0.55) 42%, transparent 64%);
+        linear-gradient(rgb(12 15 13 / 0.7), rgb(12 15 13 / 0.3) 10%, transparent 17%),
+        radial-gradient(
+            62% 58% at 14% 62%,
+            rgb(12 15 13 / 0.82),
+            rgb(12 15 13 / 0.68) 55%,
+            transparent
+        );
     pointer-events: none;
     opacity: 0;
     transition: opacity 260ms var(--sx-ease);
@@ -187,6 +192,10 @@
     font-weight: 300;
     line-height: 1.06;
     letter-spacing: -0.03em;
+}
+/* The German line is longer and ran across the chair. */
+.el-hero h1:lang(de) {
+    font-size: clamp(2.25rem, min(4.3vw, 8.5 * var(--sx-svh)), 6.25rem);
 }
 .el-hero h1 span {
     display: block;
@@ -341,7 +350,8 @@
     --accent: #191712;
     --track: #191712;
     --focus: #191712;
-    width: min(46%, 780px);
+    /* Ends before the photo turns from lit wall to shadow. */
+    width: min(39%, 780px);
     padding: var(--gut);
 }
 .el-warmth h2 {
@@ -350,7 +360,7 @@
 }
 .el-kelvin {
     margin-top: 16px;
-    font-size: clamp(4.5rem, 11vw, 13rem);
+    font-size: clamp(4.5rem, 9vw, 11rem);
     line-height: 0.9;
     letter-spacing: -0.055em;
     font-variant-numeric: tabular-nums;
@@ -481,6 +491,11 @@
 }
 .el-fuse .el-btn {
     margin: 0;
+}
+/* The section is lamp yellow, so its one action is filled dark. */
+.el-fuse .el-btn-dark {
+    background: #1d1704;
+    color: var(--lamp);
 }
 .el-fuse-burnt {
     font-weight: 600;

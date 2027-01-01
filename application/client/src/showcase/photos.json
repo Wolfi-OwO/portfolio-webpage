@@ -71,60 +71,6 @@
     "lic": "CC BY 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Herbert_Lake_beim_Icefields_Parkway.jpg"
   },
-  "hotel-breakfast": {
-    "w": 1920,
-    "h": 2175,
-    "widths": [640, 1280, 1920],
-    "title": "Breakfast in Île d'Orléans 072",
-    "by": "Wilfredor",
-    "lic": "CC0",
-    "page": "https://commons.wikimedia.org/wiki/File:Breakfast_in_%C3%8Ele_d%27Orl%C3%A9ans_072.jpg"
-  },
-  "hotel-ridge": {
-    "w": 1920,
-    "h": 1080,
-    "widths": [640, 1280, 1920],
-    "title": "Winter in Tatry Mountains - Poland",
-    "by": "Radek Kucharski",
-    "lic": "CC BY 4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Winter_in_Tatry_Mountains_-_Poland.jpg"
-  },
-  "hotel-lounge": {
-    "w": 1920,
-    "h": 1280,
-    "widths": [640, 1280, 1920],
-    "title": "Lobby lounge of Amantaka Suite Amantaka luxury Resort & Hotel Luang Prabang Laos",
-    "by": "Basile Morin",
-    "lic": "CC BY-SA 4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Lobby_lounge_of_Amantaka_Suite_Amantaka_luxury_Resort_%26_Hotel_Luang_Prabang_Laos.jpg"
-  },
-  "hotel-stars": {
-    "w": 1920,
-    "h": 3509,
-    "widths": [640, 1280, 1920],
-    "title": "036 Milky Way during Perseids seen from Oeschinensee with water reflections Photo by Giles Laurent",
-    "by": "Giles Laurent",
-    "lic": "CC BY-SA 4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:036_Milky_Way_during_Perseids_seen_from_Oeschinensee_with_water_reflections_Photo_by_Giles_Laurent.jpg"
-  },
-  "hotel-room": {
-    "w": 1920,
-    "h": 1280,
-    "widths": [640, 1280, 1920],
-    "title": "Canopy bed of Khan Pool Suite in Amantaka luxury Resort & Hotel in Luang Prabang Laos",
-    "by": "Basile Morin",
-    "lic": "CC BY-SA 4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Canopy_bed_of_Khan_Pool_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg"
-  },
-  "hotel-hut": {
-    "w": 1920,
-    "h": 1281,
-    "widths": [640, 1280, 1920],
-    "title": "Mountain hut Ciadinat Sëlva",
-    "by": "Wolfgang Moroder. Feel free to use my photos, but please",
-    "lic": "CC BY-SA 3.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Mountain_hut_Ciadinat_S%C3%ABlva.jpg"
-  },
   "gold-hands": {
     "w": 1920,
     "h": 1080,
@@ -133,24 +79,6 @@
     "by": "SerChevalerie",
     "lic": "CC0",
     "page": "https://commons.wikimedia.org/wiki/File:Traditional_goldsmith_engraving_a_ring,_Goa,_India.jpg"
-  },
-  "gold-anvil": {
-    "w": 1920,
-    "h": 1280,
-    "widths": [640, 1280, 1920],
-    "title": "Anvil, 5 kg in a jewellery workshop",
-    "by": "W.carter",
-    "lic": "CC BY-SA 4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Anvil,_5_kg_in_a_jewellery_workshop.jpg"
-  },
-  "gold-benches": {
-    "w": 1920,
-    "h": 1440,
-    "widths": [640, 1280, 1920],
-    "title": "Jewellery Workshop, University for the Creative Arts (Farnham Campus), Surrey - September 2025 - 01",
-    "by": "Mertbiol",
-    "lic": "CC0",
-    "page": "https://commons.wikimedia.org/wiki/File:Jewellery_Workshop,_University_for_the_Creative_Arts_(Farnham_Campus),_Surrey_-_September_2025_-_01.jpg"
   },
   "joiner-workshop": {
     "w": 1920,
@@ -203,6 +131,7 @@
     "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
   },
   "painter-room": {
+    "render": true,
     "w": 2560,
     "h": 1440,
     "widths": [1280, 2560],
@@ -214,6 +143,7 @@
     "edited": true
   },
   "evening-room": {
+    "render": true,
     "w": 2560,
     "h": 1440,
     "widths": [1280, 1920, 2560],
