@@ -10,12 +10,11 @@
     --ink: #f3f6fa;
 }
 .shw-painter {
-    --field: #9dbdd3;
-    --ink: #1e2a33;
+    --field: #d8c9ae;
+    --ink: #221d16;
 }
-/* the capture has this same blue, so the stage around it goes darker or its edge disappears */
 .shw-screens.shw-painter {
-    --field: #35566b;
+    --field: #2a241d;
 }
 .shw-hotel {
     --field: #34495a;
@@ -245,13 +244,13 @@
         height: 100%;
         min-height: 240px;
         object-fit: cover;
-        object-position: 0 0;
+        object-position: 72% 100%;
     }
     .shw-goldsmith .shw-pictures img {
         height: 100%;
         min-height: 420px;
         object-fit: cover;
-        object-position: 0 0;
+        object-position: 72% 100%;
     }
     .shw-goldsmith.shw-idea {
         grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
