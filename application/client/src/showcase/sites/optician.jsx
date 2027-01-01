@@ -59,11 +59,11 @@ const PRICES = [
         ['from €89', 'ab € 89'],
     ],
     [
-        ['Glasses for one distance, complete', 'Einstärkenbrille, komplett'],
+        ['One distance, frame and lenses', 'Einstärken, Fassung und Gläser'],
         ['from €149', 'ab € 149'],
     ],
     [
-        ['Varifocals, complete', 'Gleitsichtbrille, komplett'],
+        ['Varifocals, frame and lenses', 'Gleitsicht, Fassung und Gläser'],
         ['from €389', 'ab € 389'],
     ],
 ];
@@ -192,7 +192,7 @@ function Glasses() {
                 </ol>
             </section>
             <section className="op-prices sx-wrap" aria-labelledby="op-prices-h">
-                <h2 id="op-prices-h">{t('Prices, lenses included', 'Preise, Gläser inklusive')}</h2>
+                <h2 id="op-prices-h">{t('Prices', 'Preise')}</h2>
                 <dl>
                     {PRICES.map(([name, price]) => (
                         <div key={name[0]}>
@@ -218,6 +218,7 @@ function EyeTest() {
                         'Bring deine alte Brille mit. Kontaktlinsen bitte einen Tag vorher herausnehmen.',
                     )}
                 </p>
+                <img src="/showcase/glasses.webp" alt="" width="1800" height="738" />
             </div>
             <ExampleForm
                 submit={t('Ask for this time', 'Termin anfragen')}
