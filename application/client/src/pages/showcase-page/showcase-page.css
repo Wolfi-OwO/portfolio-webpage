@@ -127,41 +127,59 @@
 .shw-open {
     justify-self: start;
 }
-/* Laptop screens are wide but short: the whole preview has to be visible without scrolling, so the heading
-   gets tighter and the two screens are sized from the height that is left. */
-@media (min-width: 900px) and (max-height: 960px) {
-    .shw-page .page-h {
-        gap: 6px;
-        padding-top: 0;
-        /* the shell already leaves 40px above the page */
-        margin-top: -20px;
+/* Wide screens: words and switch in a narrow column, the example beside them, as large as the height allows.
+   The preview has to fit on a laptop screen without scrolling. */
+@media (min-width: 900px) {
+    .shw-stage {
+        grid-template-columns: minmax(250px, 320px) minmax(0, 1fr);
+        grid-template-rows: auto auto 1fr;
+        grid-template-areas:
+            'head screens'
+            'trades screens'
+            'open screens';
+        gap: 20px 32px;
     }
-    .shw-page .page-h h1 {
+    .shw-stage .page-h {
+        grid-area: head;
+        margin: 0;
+        padding-top: 0;
+    }
+    .shw-stage .page-h h1 {
         font-size: 2.25rem;
     }
-    .shw-page .page-h + .shw-stage {
-        margin-top: -56px;
+    .shw-trades {
+        grid-area: trades;
+        display: grid;
+        grid-template-columns: repeat(2, auto);
+        justify-content: start;
+        justify-items: start;
+        gap: 0 32px;
+    }
+    .shw-open {
+        grid-area: open;
+        align-self: start;
     }
     .shw-screens {
-        padding-block: 20px;
+        grid-area: screens;
+        display: grid;
+        align-content: center;
+        padding: clamp(16px, 2.4vw, 32px);
     }
+    /* the phone leans on the corner of the desktop window instead of standing beside it */
     .shw-pair {
-        max-width: max(460px, calc((100svh / var(--page-zoom, 1) - 360px) * 2.1));
+        position: relative;
+        display: block;
+        width: 100%;
+        max-width: calc((100svh / var(--page-zoom, 1) - 240px) * 1.6);
         margin-inline: auto;
+        padding: 0 4% 3% 0;
     }
-}
-@media (min-width: 900px) {
-    /* the page gap is made for sections; the switch belongs to the heading above it */
-    .shw-page .page-h + .shw-stage {
-        margin-top: -40px;
-    }
-    .shw-stage {
-        grid-template-columns: minmax(0, 1fr) auto;
-        align-items: center;
-    }
-    .shw-screens {
-        grid-column: 1 / -1;
-        order: 1;
+    .shw-pair .shw-phone {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        width: 19%;
+        box-shadow: 0 18px 40px -12px #000a;
     }
 }
 @media (max-width: 599px) {

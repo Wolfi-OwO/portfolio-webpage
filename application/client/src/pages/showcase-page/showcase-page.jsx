@@ -45,12 +45,13 @@ const PICTURES = {
     optician: (alt) => <Shot name="optician-idea" size={DESKTOP} alt={alt} />,
 };
 
-function Stage({ copy, locale }) {
+function Stage({ copy, locale, children }) {
     // Not the first one: its own section follows right below and would show the same picture twice.
     const [picked, setPicked] = useState('painter');
     const site = SHOWCASE_SITES.find((s) => s.slug === picked);
     return (
         <section className="shw-stage" aria-label={copy.pick}>
+            {children}
             <div className="shw-trades" role="group" aria-label={copy.pick}>
                 {SHOWCASE_SITES.map((s) => (
                     <button
@@ -88,12 +89,12 @@ export default function ShowcasePage() {
         <div className="pw">
             <div className="page wide shw-page" style={{ padding: 0 }}>
                 <div className="shw-lead">
-                    <header className="page-h">
-                        <h1>{copy.heading}</h1>
-                        <p className="lead">{copy.intro}</p>
-                    </header>
-
-                    <Stage copy={copy} locale={locale} />
+                    <Stage copy={copy} locale={locale}>
+                        <header className="page-h">
+                            <h1>{copy.heading}</h1>
+                            <p className="lead">{copy.intro}</p>
+                        </header>
+                    </Stage>
                 </div>
 
                 <div className="shw-rest">
