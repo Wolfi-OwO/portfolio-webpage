@@ -25,7 +25,7 @@ const anotherExampleProject = {
     title: 'Alpinfex',
     description:
         'A blog website for enthusiastic mountaineers who want to share their experiences with others.',
-    repositoryUrl: 'https://github.com/Wolfi-OwO/alpinfex.git',
+    repositoryUrl: 'https://github.com/example/alpinfex.git',
     technologies: [
         {
             tech: 'React',
