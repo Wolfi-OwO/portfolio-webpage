@@ -16,7 +16,7 @@
     --bad: #a3130d;
 }
 .op .sx-head {
-    width: min(1200px, 100% - 40px);
+    width: min(1160px, 100% - 40px);
     margin-inline: auto;
 }
 .op h2 {
@@ -88,7 +88,8 @@
     max-width: none;
 }
 .op .op-big {
-    font-size: clamp(3.25rem, 11vw, 10.5rem);
+    /* Also bound by the height: two German lines pushed the buttons under the fold. */
+    font-size: clamp(3.25rem, min(11vw, 17 * var(--sx-svh)), 10.5rem);
     font-weight: 800;
     line-height: 0.94;
     letter-spacing: -0.035em;
@@ -165,6 +166,7 @@
     color: var(--bg);
 }
 .op-steps,
+.op-frames,
 .op-prices,
 .op-test {
     padding-block: 72px;
@@ -205,6 +207,101 @@
 }
 .op-steps li p {
     max-width: 46ch;
+}
+.op-frames {
+    text-align: center;
+}
+.op-frames fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 12px;
+    margin: 28px 0 0;
+    padding: 0;
+    border: 0;
+}
+.op-frames legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+.op-frames label {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 18px 0 12px;
+    border: 2px solid var(--soft-2);
+    border-radius: 999px;
+    cursor: pointer;
+    transition:
+        border-color 150ms var(--sx-ease),
+        transform 150ms var(--sx-ease);
+}
+.op-frames label:active {
+    transform: scale(0.97);
+}
+.op-frames label:has(:checked) {
+    border-color: var(--ink);
+}
+.op-frames label:has(:focus-visible) {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+}
+.op-frames input {
+    position: absolute;
+    opacity: 0;
+}
+.op-frames label span {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+}
+.op-frames ul {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin: 48px 0 0;
+    padding: 0;
+    list-style: none;
+}
+.op-frames li img {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 16px 12px rgb(18 26 110 / 0.22));
+    transition: opacity 220ms var(--sx-ease);
+}
+@starting-style {
+    .op-frames li img {
+        opacity: 0;
+    }
+}
+.op-frames h3 {
+    margin-top: 20px;
+    font-size: 1.5rem;
+    font-weight: 750;
+}
+.op-frames li p {
+    margin: 6px auto 0;
+}
+@media (max-width: 760px) {
+    .op-frames ul {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    .op-frames li {
+        justify-self: center;
+        width: min(100%, 420px);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .op-frames label,
+    .op-frames li img {
+        transition: none;
+    }
 }
 .op-prices dl {
     margin: 32px 0 0;

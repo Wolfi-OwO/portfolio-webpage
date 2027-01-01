@@ -86,7 +86,7 @@
     font: 400 1.5rem/1 var(--display);
 }
 .po .sx-head {
-    padding-inline: clamp(16px, 4vw, 56px);
+    padding-inline: max(20px, (100% - 1160px) / 2);
 }
 .po-hidden {
     position: absolute;
@@ -109,7 +109,7 @@
     grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
     gap: 16px 48px;
     align-items: end;
-    padding: clamp(16px, 4vh, 48px) clamp(16px, 4vw, 56px) 0;
+    padding: clamp(16px, 4vh, 48px) max(16px, (100% - 1160px) / 2) 0;
 }
 .po-words h1 {
     grid-row: span 2;
@@ -375,5 +375,11 @@
     .po-shelf ul {
         grid-template-columns: 1fr 1fr;
         gap: 24px 12px;
+    }
+    /* Five pots: the last one sits in the middle, not alone on the left. */
+    .po-shelf li:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: calc(50% - 6px);
     }
 }

@@ -46,7 +46,7 @@
     letter-spacing: -0.02em;
 }
 .ho-head {
-    padding-inline: clamp(16px, 3vw, 44px);
+    padding-inline: clamp(20px, 5vw, 88px);
 }
 
 /* The hero: the window above, the words on the boards below it. */

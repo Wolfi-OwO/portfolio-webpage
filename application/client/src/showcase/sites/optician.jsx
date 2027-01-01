@@ -68,6 +68,66 @@ const PRICES = [
     ],
 ];
 
+const SHAPES = [
+    ['panto', ['Panto', 'Panto'], ['Flat on top, round below.', 'Oben gerade, unten rund.']],
+    [
+        'round',
+        ['Round', 'Rund'],
+        ['A true circle, small and light.', 'Ein echter Kreis, klein und leicht.'],
+    ],
+    ['square', ['Square', 'Eckig'], ['Wide, low and straight.', 'Breit, flach und gerade.']],
+];
+
+const COLOURS = [
+    ['tortoise', ['Tortoiseshell', 'Schildpatt'], '#8a4a12'],
+    ['black', ['Black', 'Schwarz'], '#141416'],
+    ['honey', ['Honey', 'Honig'], '#c98a2b'],
+    ['green', ['Fir green', 'Tannengrün'], '#1f4d3c'],
+];
+
+// One colour switch for all three shapes, so they can be compared side by side.
+function Frames() {
+    const t = useT();
+    const [colour, setColour] = useState(COLOURS[0][0]);
+    return (
+        <section className="op-frames sx-wrap" aria-labelledby="op-frames-h">
+            <h2 id="op-frames-h">{t('Frames in the shop', 'Fassungen im Laden')}</h2>
+            <fieldset>
+                <legend>{t('Colour of the acetate', 'Farbe des Acetats')}</legend>
+                {COLOURS.map(([id, name, hex]) => (
+                    <label key={id}>
+                        <input
+                            type="radio"
+                            name="colour"
+                            value={id}
+                            checked={colour === id}
+                            onChange={() => setColour(id)}
+                        />
+                        <span style={{ background: hex }} />
+                        {t(...name)}
+                    </label>
+                ))}
+            </fieldset>
+            <ul>
+                {SHAPES.map(([id, name, text]) => (
+                    <li key={id}>
+                        <img
+                            key={colour}
+                            src={`/showcase/frame-${id}-${colour}.webp`}
+                            alt=""
+                            width="900"
+                            height="369"
+                            loading="lazy"
+                        />
+                        <h3>{t(...name)}</h3>
+                        <p>{t(...text)}</p>
+                    </li>
+                ))}
+            </ul>
+        </section>
+    );
+}
+
 // Printed twice: once out of focus, once sharp and cut to the two lenses.
 function Chart({ sharp }) {
     const t = useT();
@@ -191,6 +251,7 @@ function Glasses() {
                     ))}
                 </ol>
             </section>
+            <Frames />
             <section className="op-prices sx-wrap" aria-labelledby="op-prices-h">
                 <h2 id="op-prices-h">{t('Prices', 'Preise')}</h2>
                 <dl>
@@ -280,8 +341,8 @@ export default function Optician({ page }) {
                 <div className="sx-wrap">
                     <p>
                         {t(
-                            'Optik Tannwieser is an invented business. The glasses are a 3D render made for this example.',
-                            'Optik Tannwieser ist erfunden. Die Brille ist ein 3D-Rendering für dieses Beispiel.',
+                            'Optik Tannwieser is an invented business. The glasses are 3D renders made for this example.',
+                            'Optik Tannwieser ist erfunden. Die Brillen sind 3D-Renderings für dieses Beispiel.',
                         )}
                     </p>
                     <p>
