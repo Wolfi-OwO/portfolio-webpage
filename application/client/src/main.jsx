@@ -19,15 +19,20 @@ const render = (key) =>
 
 // Drawn at once: waiting for /api/info held back the first paint of every visitor for a flag that only test runs set.
 // In test mode the tree is mounted again, so that the pages decide anew who is signed in.
-render('visitor');
+// The admin pages are the exception: they send a visitor to the sign-in form at once, before a late answer could help.
+const adminPage = /^(\/de)?\/admin\//.test(window.location.pathname);
+if (!adminPage) render('visitor');
 fetch('/api/info')
     .then((r) => (r.ok ? r.json() : null))
     .then((info) => {
         if (info?.testMode !== true) return;
         setTestMode(true);
-        render('test-mode');
+        if (!adminPage) render('test-mode');
     })
-    .catch(() => {});
+    .catch(() => {})
+    .finally(() => {
+        if (adminPage) render('visitor');
+    });
 
 // Production only: in development a cached shell would hide every change.
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
