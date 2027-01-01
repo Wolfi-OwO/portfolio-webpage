@@ -370,3 +370,10 @@
         animation: none;
     }
 }
+/* Phones: two pots a row, or every pot fills a screen and the shelf never ends. */
+@media (max-width: 599px) {
+    .po-shelf ul {
+        grid-template-columns: 1fr 1fr;
+        gap: 24px 12px;
+    }
+}
