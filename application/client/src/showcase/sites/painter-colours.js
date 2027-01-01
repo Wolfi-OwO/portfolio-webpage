@@ -1,143 +1,57 @@
-/**
- * Six painted houses. Every `hex` was measured in the photo itself (median of a patch of wall),
- * so the recipe, the page and the picture show the same colour.
- * `mix` is grams of pigment for ten litres of white lime paint.
- */
-export const HOUSES = [
+/** The six paints of the example painter. Each one can take over the whole website. */
+export const COLOURS = [
     {
-        id: 'yellow',
-        photo: 'wall-yellow',
-        name: ['Broom yellow', 'Ginstergelb'],
-        alt: [
-            'Bright yellow wall with a person walking past',
-            'Leuchtend gelbe Wand, eine Person geht vorbei',
-        ],
-        hex: '#fcc802',
-        pos: '100% 100%',
-        wide: '78% 100%',
-        parts: [],
+        id: 'lake',
+        name: ['Lake blue', 'Seeblau'],
+        hex: '#1f5c74',
         mix: [
-            ['Bismuth yellow', 'Bismutgelb', 640],
-            ['Yellow ochre', 'Gelber Ocker', 85],
-        ],
-        note: [
-            'Loud in a shop, warm in a stairwell. On a full living room wall it takes three coats.',
-            'Laut im Geschäft, warm im Stiegenhaus. An einer ganzen Wohnzimmerwand braucht es drei Anstriche.',
+            ['Ultramarine', 'Ultramarin', 180],
+            ['Chrome oxide green', 'Chromoxidgrün', 60],
         ],
     },
     {
-        id: 'chalk',
-        photo: 'arch-red',
-        name: ['Chalk and red', 'Kalk und Rot'],
-        alt: [
-            'Cream wall with a red base and a red door in an arch',
-            'Cremeweiße Wand mit rotem Sockel und roter Tür im Bogen',
-        ],
-        hex: '#fef9e5',
-        pos: '51% 100%',
-        wide: '50% 100%',
-        parts: [
-            ['Base', 'Sockel', '#be132e'],
-            ['Door', 'Tür', '#831318'],
-        ],
+        id: 'brick',
+        name: ['Brick red', 'Ziegelrot'],
+        hex: '#93392a',
         mix: [
-            ['Yellow ochre', 'Gelber Ocker', 12],
-            ['Raw umber', 'Umbra natur', 3],
-        ],
-        note: [
-            'The red base hides splashes from the street. Inside it does the same for school bags.',
-            'Der rote Sockel schluckt Spritzer von der Straße. Innen macht er das Gleiche bei Schultaschen.',
+            ['Red iron oxide', 'Eisenoxidrot', 420],
+            ['Raw umber', 'Umbra natur', 40],
         ],
     },
     {
         id: 'rose',
-        photo: 'house-pink',
         name: ['Old rose', 'Altrosa'],
-        alt: [
-            'Pink brick house with dark green doors and windows',
-            'Rosa Ziegelhaus mit dunkelgrünen Türen und Fenstern',
-        ],
-        hex: '#d6c5c7',
-        pos: '20% 30%',
-        wide: '40% 40%',
-        parts: [['Doors', 'Türen', '#1d3740']],
+        hex: '#d9b8b1',
         mix: [
             ['Red iron oxide', 'Eisenoxidrot', 46],
             ['Bone black', 'Beinschwarz', 9],
         ],
-        note: [
-            'Nearly grey at noon, clearly pink in the evening. The dark green keeps it from turning sweet.',
-            'Zu Mittag fast grau, am Abend deutlich rosa. Das dunkle Grün nimmt ihm die Süße.',
-        ],
     },
     {
         id: 'ochre',
-        photo: 'door-ochre',
         name: ['Ochre', 'Ocker'],
-        alt: [
-            'Ochre wall with a pale blue door and the house number 38',
-            'Ockerfarbene Wand mit hellblauer Tür und der Hausnummer 38',
-        ],
-        hex: '#dc9e3c',
-        pos: '47% 40%',
-        wide: '50% 60%',
-        parts: [
-            ['Door', 'Tür', '#b1daef'],
-            ['Frame', 'Rahmen', '#dddddb'],
-        ],
+        hex: '#d99a3f',
         mix: [
             ['Yellow ochre', 'Gelber Ocker', 520],
             ['Burnt sienna', 'Siena gebrannt', 70],
         ],
-        note: [
-            'The oldest wall colour there is, made of earth. It fades slowly and evenly.',
-            'Die älteste Wandfarbe überhaupt, aus Erde. Sie verblasst langsam und gleichmäßig.',
-        ],
-    },
-    {
-        id: 'sand',
-        photo: 'house-dusk',
-        name: ['Evening sand', 'Abendsand'],
-        alt: [
-            'Tall sand-yellow house with a hard shadow against a dark blue sky',
-            'Hohes sandgelbes Haus mit hartem Schatten vor dunkelblauem Himmel',
-        ],
-        hex: '#e3b265',
-        pos: '50% 0%',
-        wide: '50% 20%',
-        parts: [['Door', 'Tür', '#023041']],
-        mix: [
-            ['Yellow ochre', 'Gelber Ocker', 310],
-            ['Raw sienna', 'Siena natur', 60],
-        ],
-        note: [
-            'Made for the sun from the west. On a north wall we add a little more ochre.',
-            'Gemacht für Sonne aus dem Westen. An einer Nordwand nehmen wir etwas mehr Ocker.',
-        ],
     },
     {
         id: 'olive',
-        photo: 'walls-modern',
-        name: ['Dark olive', 'Dunkles Oliv'],
-        alt: [
-            'Olive, white and pale yellow walls under a blue sky',
-            'Olivfarbene, weiße und blassgelbe Mauern unter blauem Himmel',
-        ],
-        hex: '#765911',
-        pos: '27% 50%',
-        wide: '30% 50%',
-        parts: [
-            ['Corner', 'Kante', '#e4e5df'],
-            ['Next wall', 'Nachbarwand', '#ece2c0'],
-        ],
+        name: ['Olive', 'Olivgrün'],
+        hex: '#625d31',
         mix: [
-            ['Raw umber', 'Umbra natur', 430],
-            ['Yellow ochre', 'Gelber Ocker', 380],
-            ['Bone black', 'Beinschwarz', 40],
+            ['Yellow ochre', 'Gelber Ocker', 300],
+            ['Raw umber', 'Umbra natur', 260],
         ],
-        note: [
-            'Needs a white corner next to it. Then a small room looks deep, not dark.',
-            'Braucht eine weiße Kante daneben. Dann wirkt ein kleiner Raum tief und nicht dunkel.',
+    },
+    {
+        id: 'chalk',
+        name: ['Chalk', 'Kreide'],
+        hex: '#efe9da',
+        mix: [
+            ['Yellow ochre', 'Gelber Ocker', 10],
+            ['Raw umber', 'Umbra natur', 6],
         ],
     },
 ];

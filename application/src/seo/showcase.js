@@ -45,15 +45,15 @@ export const SHOWCASE_SITES = [
         pages: ['colours', 'quote'],
         en: {
             trade: 'Painter',
-            heading: 'A street of colours',
-            idea: 'Six painted houses stand side by side. Tap one to get its paint mix and the price for a room in that colour.',
-            title: 'Pick a house, get its colour',
+            heading: 'One wall, six colours',
+            idea: 'Pick a paint and the whole website takes it on, from the wall in the room to the price button.',
+            title: 'Try the colour on our wall first',
         },
         de: {
             trade: 'Malerei',
-            heading: 'Eine Gasse voller Farben',
-            idea: 'Sechs gestrichene Häuser stehen nebeneinander. Ein Tipp zeigt die Farbmischung und den Preis für ein Zimmer.',
-            title: 'Haus aussuchen, Farbe bekommen',
+            heading: 'Eine Wand, sechs Farben',
+            idea: 'Wählen Sie eine Farbe, und die ganze Website nimmt sie an, von der Wand bis zum Knopf.',
+            title: 'Die Farbe erst an unserer Wand testen',
         },
     },
     {
