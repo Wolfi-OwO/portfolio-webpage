@@ -62,14 +62,14 @@ export const SHOWCASE_SITES = [
         pages: ['rooms', 'stay'],
         en: {
             trade: 'Hotel',
-            heading: 'One day, from mist to stars',
-            idea: 'You scroll through one day at the house, from morning mist to stars. At the end you ask for your dates.',
+            heading: 'One day at one window',
+            idea: 'You scroll through one day at the house while the light in the window changes, from morning mist to night. Then you ask for your dates.',
             title: 'Twelve rooms by the lake',
         },
         de: {
             trade: 'Hotel',
-            heading: 'Ein Tag, vom Nebel bis zu den Sternen',
-            idea: 'Man scrollt durch einen Tag im Haus, vom Morgennebel bis zu den Sternen. Am Ende fragt man seine Tage an.',
+            heading: 'Ein Tag an einem Fenster',
+            idea: 'Man scrollt durch einen Tag im Haus, während sich das Licht im Fenster ändert, vom Morgennebel bis zur Nacht. Dann fragt man seine Tage an.',
             title: 'Zwölf Zimmer am See',
         },
     },

@@ -2,11 +2,7 @@
   "joiner-plane": {
     "w": 1920,
     "h": 1371,
-    "widths": [
-      640,
-      1280,
-      1920
-    ],
+    "widths": [640, 1280, 1920],
     "title": "Germany Plane-with-wood-shavings-01",
     "by": "CEphoto, Uwe Aranas",
     "lic": "CC BY-SA 3.0",
@@ -15,11 +11,7 @@
   "joiner-lathe": {
     "w": 1920,
     "h": 1280,
-    "widths": [
-      640,
-      1280,
-      1920
-    ],
+    "widths": [640, 1280, 1920],
     "title": "Woodturning Indonesia",
     "by": "Bertrand from Paris, France",
     "lic": "CC BY 2.0",
@@ -28,11 +20,7 @@
   "joiner-chairs": {
     "w": 1920,
     "h": 2876,
-    "widths": [
-      640,
-      1280,
-      1920
-    ],
+    "widths": [640, 1280, 1920],
     "title": "Wooden chairs in workshop awaiting restoration and repair in a rustic setting",
     "by": "Shixart1985",
     "lic": "CC BY 2.0",
@@ -41,11 +29,7 @@
   "electric-car": {
     "w": 1920,
     "h": 1277,
-    "widths": [
-      640,
-      1280,
-      1920
-    ],
+    "widths": [640, 1280, 1920],
     "title": "Close-up of an electric car charging. Traffic lights in a blurry background",
     "by": "Ivan Radic",
     "lic": "CC BY 2.0",
@@ -54,11 +38,7 @@
   "electric-stair": {
     "w": 1920,
     "h": 1080,
-    "widths": [
-      640,
-      1280,
-      1920
-    ],
+    "widths": [640, 1280, 1920],
     "title": "Staircase of the BGK Building (26620981474)",
     "by": "Bart Lumber",
     "lic": "CC0",
@@ -67,11 +47,7 @@
   "paint-lane": {
     "w": 1920,
     "h": 2880,
-    "widths": [
-      640,
-      1280,
-      1920
-    ],
+    "widths": [640, 1280, 1920],
     "title": "Alley in Gamla Stan, Stockholm",
     "by": "OleNeitzel",
     "lic": "CC BY 4.0",
@@ -80,11 +56,7 @@
   "paint-house": {
     "w": 1920,
     "h": 1898,
-    "widths": [
-      640,
-      1280,
-      1920
-    ],
+    "widths": [640, 1280, 1920],
     "title": "342 East Church Street Frederick MD1",
     "by": "Acroterion",
     "lic": "CC BY-SA 4.0",
@@ -93,102 +65,16 @@
   "hotel-lake": {
     "w": 1920,
     "h": 1280,
-    "widths": [
-      640,
-      1280,
-      1920
-    ],
+    "widths": [640, 1280, 1920],
     "title": "Herbert Lake beim Icefields Parkway",
     "by": "Florian Fuchs",
     "lic": "CC BY 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Herbert_Lake_beim_Icefields_Parkway.jpg"
   },
-  "hotel-breakfast": {
-    "w": 1920,
-    "h": 2175,
-    "widths": [
-      640,
-      1280,
-      1920
-    ],
-    "title": "Breakfast in Île d'Orléans 072",
-    "by": "Wilfredor",
-    "lic": "CC0",
-    "page": "https://commons.wikimedia.org/wiki/File:Breakfast_in_%C3%8Ele_d%27Orl%C3%A9ans_072.jpg"
-  },
-  "hotel-ridge": {
-    "w": 1920,
-    "h": 1080,
-    "widths": [
-      640,
-      1280,
-      1920
-    ],
-    "title": "Winter in Tatry Mountains - Poland",
-    "by": "Radek Kucharski",
-    "lic": "CC BY 4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Winter_in_Tatry_Mountains_-_Poland.jpg"
-  },
-  "hotel-lounge": {
-    "w": 1920,
-    "h": 1280,
-    "widths": [
-      640,
-      1280,
-      1920
-    ],
-    "title": "Lobby lounge of Amantaka Suite Amantaka luxury Resort & Hotel Luang Prabang Laos",
-    "by": "Basile Morin",
-    "lic": "CC BY-SA 4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Lobby_lounge_of_Amantaka_Suite_Amantaka_luxury_Resort_%26_Hotel_Luang_Prabang_Laos.jpg"
-  },
-  "hotel-stars": {
-    "w": 1920,
-    "h": 3509,
-    "widths": [
-      640,
-      1280,
-      1920
-    ],
-    "title": "036 Milky Way during Perseids seen from Oeschinensee with water reflections Photo by Giles Laurent",
-    "by": "Giles Laurent",
-    "lic": "CC BY-SA 4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:036_Milky_Way_during_Perseids_seen_from_Oeschinensee_with_water_reflections_Photo_by_Giles_Laurent.jpg"
-  },
-  "hotel-room": {
-    "w": 1920,
-    "h": 1280,
-    "widths": [
-      640,
-      1280,
-      1920
-    ],
-    "title": "Canopy bed of Khan Pool Suite in Amantaka luxury Resort & Hotel in Luang Prabang Laos",
-    "by": "Basile Morin",
-    "lic": "CC BY-SA 4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Canopy_bed_of_Khan_Pool_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg"
-  },
-  "hotel-hut": {
-    "w": 1920,
-    "h": 1281,
-    "widths": [
-      640,
-      1280,
-      1920
-    ],
-    "title": "Mountain hut Ciadinat Sëlva",
-    "by": "Wolfgang Moroder. Feel free to use my photos, but please",
-    "lic": "CC BY-SA 3.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Mountain_hut_Ciadinat_S%C3%ABlva.jpg"
-  },
   "gold-hands": {
     "w": 1920,
     "h": 1080,
-    "widths": [
-      640,
-      1280,
-      1920
-    ],
+    "widths": [640, 1280, 1920],
     "title": "Traditional goldsmith engraving a ring, Goa, India",
     "by": "SerChevalerie",
     "lic": "CC0",
@@ -197,11 +83,7 @@
   "joiner-workshop": {
     "w": 1920,
     "h": 1280,
-    "widths": [
-      640,
-      1280,
-      1920
-    ],
+    "widths": [640, 1280, 1920],
     "title": "Carpentry Workshop (22349230515)",
     "by": "IQRemix from Canada",
     "lic": "CC BY-SA 2.0",
@@ -211,12 +93,7 @@
   "wall-lamp": {
     "w": 2560,
     "h": 1709,
-    "widths": [
-      640,
-      1280,
-      1920,
-      2560
-    ],
+    "widths": [640, 1280, 1920, 2560],
     "title": "Flat lampshade (Unsplash)",
     "by": "chuttersnap chuttersnap",
     "lic": "CC0 1.0",
@@ -226,12 +103,7 @@
   "glass-lamp": {
     "w": 2560,
     "h": 1707,
-    "widths": [
-      640,
-      1280,
-      1920,
-      2560
-    ],
+    "widths": [640, 1280, 1920, 2560],
     "title": "Electric hanging light (Unsplash)",
     "by": "John Salzarulo johnsalzarulo",
     "lic": "CC0 1.0",
@@ -241,12 +113,7 @@
   "bulbs": {
     "w": 2560,
     "h": 1922,
-    "widths": [
-      640,
-      1280,
-      1920,
-      2560
-    ],
+    "widths": [640, 1280, 1920, 2560],
     "title": "Glowing bulbs (Unsplash)",
     "by": "Patrick Tomasso impatrickt",
     "lic": "CC0 1.0",
@@ -256,12 +123,7 @@
   "filament": {
     "w": 2560,
     "h": 1695,
-    "widths": [
-      640,
-      1280,
-      1920,
-      2560
-    ],
+    "widths": [640, 1280, 1920, 2560],
     "title": "Light bulb filament (Unsplash)",
     "by": "Blake Wheeler blakesox",
     "lic": "CC0 1.0",
@@ -271,10 +133,7 @@
   "painter-room": {
     "w": 2560,
     "h": 1440,
-    "widths": [
-      1280,
-      2560
-    ],
+    "widths": [1280, 2560],
     "title": "Room rendered from Poly Haven models and floor",
     "by": "polyhaven.com",
     "lic": "CC0 1.0",
@@ -285,11 +144,7 @@
   "evening-room": {
     "w": 2560,
     "h": 1440,
-    "widths": [
-      1280,
-      1920,
-      2560
-    ],
+    "widths": [1280, 1920, 2560],
     "title": "Evening room rendered from Poly Haven models and floor",
     "by": "polyhaven.com",
     "lic": "CC0 1.0",

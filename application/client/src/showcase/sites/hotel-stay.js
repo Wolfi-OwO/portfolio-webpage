@@ -9,7 +9,7 @@ export const KINDS = [
         d: 4.4,
         price: 168,
         bed: 160,
-        view: ['Orchard', 'Obstgarten'],
+        view: ['Lake, from under the roof', 'See, unter dem Dach'],
     },
     {
         id: 'lake',
