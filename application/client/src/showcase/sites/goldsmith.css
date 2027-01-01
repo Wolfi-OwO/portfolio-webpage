@@ -100,6 +100,12 @@
 .go-hero h1 {
     max-width: 8.5em;
 }
+/* "einer Werkbank" is long enough to run into the rings at the English size. */
+@media (min-aspect-ratio: 1/1) {
+    .go-hero h1:lang(de) {
+        font-size: clamp(2.25rem, 5vw, 5.5rem);
+    }
+}
 .go-hero p {
     max-width: 22em;
     font-size: clamp(1.0625rem, 1.5vw, 1.375rem);
@@ -579,6 +585,10 @@
 @media (min-aspect-ratio: 1/1) and (max-height: 480px) {
     .go-hero {
         height: 360px;
+    }
+    /* Keeps the top ring clear of the navigation in the short frame. */
+    .go-hero img {
+        object-position: 72% 0;
     }
     .go-hero-text {
         align-content: end;
