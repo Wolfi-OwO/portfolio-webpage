@@ -65,7 +65,7 @@ function CareerView() {
         : null;
     return (
         <div className="pw">
-            <div className="page cp-page" style={{ padding: 0 }}>
+            <div className="page wide cp-page" style={{ padding: 0 }}>
                 <header className="page-h">
                     <h1>
                         <FormattedMessage id="career.page.headline" defaultMessage="Career" />

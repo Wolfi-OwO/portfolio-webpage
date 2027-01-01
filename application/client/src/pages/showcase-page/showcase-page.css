@@ -320,3 +320,37 @@
         opacity: 0;
     }
 }
+
+/* One column: both halves hand their children to the page's own rhythm. */
+.shw-lead,
+.shw-rest {
+    display: contents;
+}
+/* Wide: the switch stays in view on the left while the five ideas pass on the right.
+   Not on an 8K TV, where the scaled-up type leaves no room for two columns. */
+@media (min-width: 1700px) and (max-width: 6999px) {
+    html .pw .page.shw-page {
+        display: grid;
+        /* the picture is about 3:2, so its width is limited by the height that is left for it */
+        grid-template-columns:
+            minmax(0, min(46%, (100svh / var(--page-zoom, 1) - 24rem) * 1.5))
+            minmax(0, 1fr);
+        gap: clamp(48px, 3vw, 96px);
+        align-items: start;
+    }
+    .shw-lead,
+    .shw-rest {
+        display: grid;
+        gap: 56px;
+        min-width: 0;
+    }
+    .shw-lead {
+        position: sticky;
+        top: 0;
+    }
+}
+@media (min-width: 4500px) and (max-height: 1799px) {
+    .shw-rest {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

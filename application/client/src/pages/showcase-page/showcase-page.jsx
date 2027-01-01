@@ -83,50 +83,54 @@ export default function ShowcasePage() {
     const copy = SHOWCASE_COPY[locale];
     return (
         <div className="pw">
-            <div className="page shw-page" style={{ padding: 0 }}>
-                <header className="page-h">
-                    <h1>{copy.heading}</h1>
-                    <p className="lead">{copy.intro}</p>
-                </header>
+            <div className="page wide shw-page" style={{ padding: 0 }}>
+                <div className="shw-lead">
+                    <header className="page-h">
+                        <h1>{copy.heading}</h1>
+                        <p className="lead">{copy.intro}</p>
+                    </header>
 
-                <Stage copy={copy} locale={locale} />
+                    <Stage copy={copy} locale={locale} />
+                </div>
 
-                {SHOWCASE_SITES.map((s) => (
-                    <section key={s.slug} className={`shw-idea shw-${s.slug}`}>
-                        <div className="shw-text">
-                            <h2>{s[locale].heading}</h2>
-                            <p>{s[locale].idea}</p>
-                            <Link to={`/showcase/${s.slug}`}>{s.name}</Link>
-                        </div>
-                        <div className="shw-pictures">
-                            {PICTURES[s.slug](`${s.name}, ${s[locale].trade}`)}
+                <div className="shw-rest">
+                    {SHOWCASE_SITES.map((s) => (
+                        <section key={s.slug} className={`shw-idea shw-${s.slug}`}>
+                            <div className="shw-text">
+                                <h2>{s[locale].heading}</h2>
+                                <p>{s[locale].idea}</p>
+                                <Link to={`/showcase/${s.slug}`}>{s.name}</Link>
+                            </div>
+                            <div className="shw-pictures">
+                                {PICTURES[s.slug](`${s.name}, ${s[locale].trade}`)}
+                            </div>
+                        </section>
+                    ))}
+
+                    <section className="shw-cost">
+                        <h2>{copy.costHeading}</h2>
+                        <div>
+                            <dl>
+                                {copy.cost.map(([term, value]) => (
+                                    <div key={term}>
+                                        <dt>{term}</dt>
+                                        <dd>{value}</dd>
+                                    </div>
+                                ))}
+                            </dl>
+                            <p>{copy.costNote}</p>
                         </div>
                     </section>
-                ))}
 
-                <section className="shw-cost">
-                    <h2>{copy.costHeading}</h2>
-                    <div>
-                        <dl>
-                            {copy.cost.map(([term, value]) => (
-                                <div key={term}>
-                                    <dt>{term}</dt>
-                                    <dd>{value}</dd>
-                                </div>
-                            ))}
-                        </dl>
-                        <p>{copy.costNote}</p>
-                    </div>
-                </section>
-
-                <section className="shw-ask">
-                    <h2>{copy.askHeading}</h2>
-                    <p>{copy.ask}</p>
-                    <Link className="btn" to="/contact">
-                        {copy.cta}
-                    </Link>
-                </section>
-                <p className="shw-credits">{copy.credits}</p>
+                    <section className="shw-ask">
+                        <h2>{copy.askHeading}</h2>
+                        <p>{copy.ask}</p>
+                        <Link className="btn" to="/contact">
+                            {copy.cta}
+                        </Link>
+                    </section>
+                    <p className="shw-credits">{copy.credits}</p>
+                </div>
             </div>
         </div>
     );

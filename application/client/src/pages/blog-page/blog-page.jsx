@@ -12,7 +12,7 @@ export default function BlogPage() {
     const copy = BLOG_COPY[locale];
     return (
         <div className="pw">
-            <div className="page cs-page bl-page" style={{ padding: 0 }}>
+            <div className="page wide cs-page bl-page" style={{ padding: 0 }}>
                 <header className="page-h">
                     <h1>{copy.h1}</h1>
                     <p className="lead">{copy.lead}</p>

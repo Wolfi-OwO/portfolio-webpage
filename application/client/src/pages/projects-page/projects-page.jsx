@@ -39,7 +39,7 @@ function ProjectsView() {
     const spansP = rowSpans(plain.length);
     return (
         <div className="pw">
-            <div className="page" style={{ padding: 0 }}>
+            <div className="page wide pr-page" style={{ padding: 0 }}>
                 <header className="page-h">
                     <h1>
                         <FormattedMessage
