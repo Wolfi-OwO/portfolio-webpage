@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import '@fontsource-variable/commissioner/flar.css';
 import { Link } from '../../i18n/router-links.jsx';
@@ -18,10 +18,61 @@ import {
     saveInner,
     saveScale,
 } from './goldsmith-work.js';
-import { Band, GoldMark, Piece } from './goldsmith-drawings.jsx';
 import './goldsmith.css';
 
 const BASE = '/showcase/goldsmith';
+const MARGIN = 8; // every piece is rendered with 4 mm of cloth around it
+
+/** A piece photographed from above. With `mm` (pixels per millimetre) it is shown at that scale. */
+function Shot({ piece, mm, alt = '' }) {
+    const w = piece.w + MARGIN;
+    return (
+        <img
+            className={mm ? 'go-shot go-shot-true' : 'go-shot'}
+            src={`/showcase/gold-piece-${piece.id}.webp`}
+            width={w * 22}
+            height={(piece.h + MARGIN) * 22}
+            alt={alt}
+            style={{ width: mm ? w * mm : `calc(${w} * var(--mm))` }}
+            loading="lazy"
+            decoding="async"
+        />
+    );
+}
+
+/** The new pair is swapped in only once it has loaded, so the stage is never empty. */
+function PairShot({ src, alt }) {
+    const [shown, setShown] = useState(src);
+    useEffect(() => {
+        let live = true;
+        const next = new Image();
+        next.src = src;
+        next.decode()
+            .catch(() => {}) // a failed load still has to show its alt text
+            .then(() => live && setShown(src));
+        return () => {
+            live = false;
+        };
+    }, [src]);
+    return <img key={shown} src={shown} width="720" height="480" alt={alt} decoding="async" />;
+}
+
+function GoldMark() {
+    return (
+        <svg
+            width="26"
+            height="30"
+            viewBox="0 0 28 32"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+        >
+            <circle cx="14" cy="20" r="9.6" />
+            <path d="M9 8l2.5-5h5L19 8l-5 4z" strokeLinejoin="round" />
+        </svg>
+    );
+}
 
 function useNumber() {
     const { locale } = useLocale();
@@ -42,17 +93,15 @@ function PairMaker() {
     return (
         <section className="go-pair">
             <div className="sx-wrap">
-                <svg
-                    viewBox="-13 -12 56 32"
-                    role="img"
-                    aria-label={t(
-                        `Two bands, ${width} mm wide, ${metal.en}`,
-                        `Zwei Ringe, ${num(width)} mm breit, ${metal.de}`,
-                    )}
-                >
-                    <Band metal={metal} width={width} curved={curved} x={26} y={-3} r={11.6} />
-                    <Band metal={metal} width={width} curved={curved} x={3} y={4} />
-                </svg>
+                <div className="go-pair-stage">
+                    <PairShot
+                        src={`/showcase/gold-pair-${metal.id}-${width}-${curved ? 1 : 0}.webp`}
+                        alt={t(
+                            `Two bands, ${width} mm wide, ${metal.en}`,
+                            `Zwei Ringe, ${num(width)} mm breit, ${metal.de}`,
+                        )}
+                    />
+                </div>
                 <div>
                     <h2>
                         {t('Make your wedding rings with us', 'Machen Sie Ihre Eheringe mit uns')}
@@ -82,9 +131,9 @@ function PairMaker() {
                         </span>
                         <input
                             type="range"
-                            min="2.5"
+                            min="3"
                             max="7"
-                            step="0.5"
+                            step="1"
                             value={width}
                             onChange={(e) => setWidth(Number(e.target.value))}
                         />
@@ -117,17 +166,29 @@ function Home() {
     const euro = useEuro();
     return (
         <>
-            <section className="go-open">
-                <Photo
-                    id="gold-hands"
-                    alt={t(
-                        'Hands working on a small piece of metal at the bench',
-                        'Hände arbeiten an der Werkbank an einem kleinen Metallstück',
-                    )}
-                    sizes="(max-width: 760px) 100vw, 66vw"
-                    eager
-                />
-                <div>
+            <section className="go-hero">
+                <picture>
+                    <source
+                        media="(max-aspect-ratio: 1/1)"
+                        srcSet="/showcase/gold-hero-tall-640.webp 640w, /showcase/gold-hero-tall-960.webp 960w"
+                        sizes="100vw"
+                        width="960"
+                        height="1440"
+                    />
+                    <img
+                        src="/showcase/gold-hero-1280.webp"
+                        srcSet="/showcase/gold-hero-1280.webp 1280w, /showcase/gold-hero-1920.webp 1920w"
+                        sizes="100vw"
+                        width="1920"
+                        height="1080"
+                        alt={t(
+                            'Two wedding bands, a signet ring, a garnet ring and two studs on plum leather',
+                            'Zwei Eheringe, ein Siegelring, ein Granatring und zwei Ohrstecker auf pflaumenfarbenem Leder',
+                        )}
+                        fetchPriority="high"
+                    />
+                </picture>
+                <div className="sx-wrap go-hero-text">
                     <h1>{t('Rings made at one bench', 'Ringe von einer Werkbank')}</h1>
                     <p>
                         {t(
@@ -135,14 +196,14 @@ function Home() {
                             'Von der ersten Skizze bis zur Politur dieselben zwei Hände.',
                         )}
                     </p>
-                    <Link className="sx-btn sx-btn-main" to={`${BASE}/ring-size`}>
+                    <Link className="sx-btn" to={`${BASE}/ring-size`}>
                         {t('Find your ring size', 'Ringgröße finden')}
                     </Link>
                 </div>
             </section>
 
-            <section className="go-tray" aria-labelledby="go-tray-head">
-                <div className="sx-wrap">
+            <section className="sx-wrap go-tray" aria-labelledby="go-tray-head">
+                <div className="go-tray-head">
                     <h2 id="go-tray-head">
                         {t('On the bench this week', 'Diese Woche auf der Werkbank')}
                     </h2>
@@ -150,15 +211,11 @@ function Home() {
                         {t('See them at real size', 'In echter Größe ansehen')}
                     </Link>
                 </div>
-                <ul tabIndex={0} aria-labelledby="go-tray-head">
+                <ul>
                     {PIECES.map((p) => (
                         <li key={p.id}>
                             <Link to={`${BASE}/pieces?piece=${p.id}`}>
-                                <Piece
-                                    piece={p}
-                                    mm={p.id === 'bangle' ? 4.4 : p.id === 'studs' ? 8 : 6.6}
-                                    label=""
-                                />
+                                <Shot piece={p} />
                                 <span>{t(p.en, p.de)}</span>
                                 <strong>{euro(p.price)}</strong>
                             </Link>
@@ -168,6 +225,19 @@ function Home() {
             </section>
 
             <section className="go-old">
+                <img
+                    src="/showcase/gold-old-960.webp"
+                    srcSet="/showcase/gold-old-960.webp 960w, /showcase/gold-old-1920.webp 1920w"
+                    sizes="(max-width: 860px) 100vw, 100vw"
+                    width="1920"
+                    height="1080"
+                    alt={t(
+                        'A small heap of old gold rings, worn and dull',
+                        'Ein kleiner Haufen alter, matt getragener Goldringe',
+                    )}
+                    loading="lazy"
+                    decoding="async"
+                />
                 <div className="sx-wrap">
                     <div>
                         <h2>
@@ -189,14 +259,6 @@ function Home() {
                             )}
                         </p>
                     </div>
-                    <Photo
-                        id="gold-anvil"
-                        alt={t(
-                            'Small anvil on a wooden block',
-                            'Kleiner Amboss auf einem Holzblock',
-                        )}
-                        sizes="(max-width: 760px) 100vw, 44vw"
-                    />
                 </div>
             </section>
 
@@ -236,11 +298,14 @@ function Home() {
 
             <section className="go-shop">
                 <Photo
-                    id="gold-benches"
-                    alt={t('Workbenches at a window', 'Werkbänke an einem Fenster')}
-                    sizes="100vw"
+                    id="gold-hands"
+                    alt={t(
+                        'Hands working on a small piece of metal at the bench',
+                        'Hände arbeiten an der Werkbank an einem kleinen Metallstück',
+                    )}
+                    sizes="(max-width: 860px) 100vw, 55vw"
                 />
-                <div className="sx-wrap">
+                <div>
                     <h2>{t('The workshop is the shop', 'Die Werkstatt ist der Laden')}</h2>
                     <dl>
                         <div>
@@ -252,7 +317,7 @@ function Home() {
                             <dd>{t('wedding rings only', 'nur Eheringe')}</dd>
                         </div>
                     </dl>
-                    <Link className="sx-btn sx-btn-main" to={`${BASE}/ring-size#visit`}>
+                    <Link className="sx-btn" to={`${BASE}/ring-size#visit`}>
                         {t('Arrange a visit', 'Besuch vereinbaren')}
                     </Link>
                 </div>
@@ -293,19 +358,7 @@ function Pieces() {
                             aria-label={t(p.en, p.de)}
                             onClick={() => pick(p.id)}
                         >
-                            <Piece
-                                piece={p}
-                                mm={
-                                    real
-                                        ? (scale ?? CSS_MM)
-                                        : p.id === 'bangle'
-                                          ? 4.6
-                                          : p.id === 'studs'
-                                            ? 7
-                                            : 6.2
-                                }
-                                label=""
-                            />
+                            <Shot piece={p} mm={real ? (scale ?? CSS_MM) : undefined} />
                         </button>
                     </li>
                 ))}
@@ -520,7 +573,7 @@ export default function Goldsmith({ page }) {
                             'Goldschmiede Lunzbach, Ringe, Reparaturen und Altgold',
                         )}
                     </p>
-                    {page === '' && <Credits ids={['gold-hands', 'gold-anvil', 'gold-benches']} />}
+                    {page === '' && <Credits ids={['gold-hands']} />}
                 </div>
             </footer>
         </div>
