@@ -667,3 +667,20 @@
     background: linear-gradient(rgb(24 10 22 / 0.6), transparent);
     pointer-events: none;
 }
+/* The small line sits on the lit part of the leather and fell to 3:1. A shadow, as if the light ends there. */
+@media (min-aspect-ratio: 1/1) {
+    .go-hero::after {
+        content: '';
+        grid-area: 1 / 1;
+        pointer-events: none;
+        background: radial-gradient(
+            40% 60% at 16% 56%,
+            rgb(24 10 22 / 0.55),
+            rgb(24 10 22 / 0.4) 55%,
+            transparent
+        );
+    }
+    .go-hero-text {
+        z-index: 1;
+    }
+}

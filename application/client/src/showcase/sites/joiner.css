@@ -688,9 +688,10 @@
         transition: none;
     }
 }
-/* Wide screens crop the ceiling, and the lamp's rim stayed behind as a stray line under the header. */
-@media (min-aspect-ratio: 1/1) {
-    .jo-hero .jo-stage {
-        mask-image: linear-gradient(transparent, #000 40px);
+/* Laptop screens cut the pendant lamp in half. The picture grows a little there, so the crop takes
+   the whole lamp; taller screens show all of it. */
+@media (min-aspect-ratio: 17/10) {
+    .jo-hero .jo-scene {
+        width: min(118%, (var(--sx-svh) * 100 - 108px) * 2.3);
     }
 }
