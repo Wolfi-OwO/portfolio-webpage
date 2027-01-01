@@ -593,9 +593,13 @@ html .pw .pbody .tags {
         margin-inline: auto;
     }
     /* Header and footer stay on the column's edges. */
-    html #root .shell-top > nav,
-    html #root .shell-foot > div {
+    /* The nav carries its 32px side padding itself, the footer has it on its parent. */
+    html #root .shell-top > nav {
         max-width: 1394px;
+        margin-inline: auto;
+    }
+    html #root .shell-foot > div {
+        max-width: 1330px;
         margin-inline: auto;
     }
 }
