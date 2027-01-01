@@ -7,6 +7,7 @@
 import { CASE_STUDIES, CASE_STUDY_ROUTES } from './case-studies.js';
 import { BLOG_POSTS, BLOG_ROUTES } from './blog.js';
 import { SEGMENTS, SEGMENT_ROUTES } from './segments.js';
+import { SHOWCASE_COPY } from './showcase.js';
 
 const SITE_NAME = 'Woofi Developments';
 const ORIGIN = 'https://www.woofi-developments.at';
@@ -25,6 +26,7 @@ const PUBLIC_ROUTES = [
     '/blog',
     ...BLOG_ROUTES,
     ...SEGMENT_ROUTES,
+    '/showcase',
 ];
 
 const META = {
@@ -164,6 +166,11 @@ for (const s of SEGMENTS) {
         de: { title: s.de.title, description: s.de.description },
     };
 }
+
+META['/showcase'] = {
+    en: { title: SHOWCASE_COPY.en.title, description: SHOWCASE_COPY.en.description },
+    de: { title: SHOWCASE_COPY.de.title, description: SHOWCASE_COPY.de.description },
+};
 
 // Visible headings and lead text, so the body holds what the page says and not just its title.
 const COPY = {

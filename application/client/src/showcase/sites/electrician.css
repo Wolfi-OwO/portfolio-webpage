@@ -1,0 +1,937 @@
+/* Two states of one room. The day colours come from the painted wall in the photo, the evening ones from its shadow. */
+.sx-electrician {
+    --wall: #aab6a8;
+    --wall-deep: #97a695;
+    --ink: #14211b;
+    --quiet: #33443b;
+    --lamp: #ffb52e;
+    --body: 'Host Grotesk Variable', system-ui, sans-serif;
+    --display: var(--body);
+    --accent: #14211b;
+    --on-accent: #f4f6ee;
+    --bg: #aab6a8;
+    --soft: #bcc6ba;
+    --edge: #6f8072;
+    --field: #e4e9e0;
+    --r: 6px;
+    --focus: #14211b;
+    --bad: #7d1414;
+    --gut: clamp(20px, 3.6vw, 72px);
+    background: #aab6a8;
+}
+.el {
+    background: var(--wall);
+    color: var(--ink);
+    transition:
+        background-color 500ms var(--sx-ease),
+        color 300ms var(--sx-ease);
+}
+.el[data-light='on'] {
+    --wall: #17332a;
+    --wall-deep: #21443a;
+    --ink: #f1f2e2;
+    --quiet: #c3d0c0;
+    --accent: #ffb52e;
+    --on-accent: #1d1704;
+    --bg: #17332a;
+    --soft: #21443a;
+    --edge: #7c9787;
+    --field: #21443a;
+    --focus: #ffb52e;
+    --bad: #ffb3a6;
+}
+.el ::selection {
+    background: var(--lamp);
+    color: #1d1704;
+}
+.el h1,
+.el h2 {
+    font-weight: 400;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    text-wrap: balance;
+}
+.el h2 {
+    font-size: clamp(2.25rem, 4.6vw, 5rem);
+}
+.el :is(a, button, input, label):focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 4px;
+}
+
+/* Words on the wall, no bar behind them. */
+.el-head {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    padding: 20px var(--gut);
+    font-size: 1.125rem;
+}
+.el[data-page='home'] .el-head {
+    position: absolute;
+    inset-inline: 0;
+    color: #14211b;
+}
+.el-head a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: inherit;
+    text-decoration: none;
+}
+/* The lamp lights the left of the wall only, so the menu on the right turns pale. */
+.el[data-page='home'] :is(.el-nav, .el-menu) {
+    transition: color 420ms var(--sx-ease);
+}
+.el[data-page='home'][data-light='on'] :is(.el-nav, .el-menu) {
+    color: #f1f2e2;
+}
+.el-name {
+    margin-inline-end: auto;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+.el-nav {
+    display: flex;
+    gap: 36px;
+}
+.el-nav a {
+    text-decoration: underline transparent;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+    transition: text-decoration-color 180ms ease;
+}
+.el-nav a[aria-current='page'] {
+    text-decoration-color: currentcolor;
+}
+.el-menu {
+    display: none;
+    min-height: 44px;
+    padding: 0 4px;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+/* Hero */
+.el-hero {
+    position: relative;
+    display: grid;
+    align-items: center;
+    height: calc(100 * var(--sx-svh) - 44px);
+    min-height: 560px;
+    max-height: 1500px;
+    overflow: hidden;
+    background: #a8b5ab;
+    color: #14211b;
+}
+.el-wall {
+    position: absolute;
+    inset: 0;
+}
+.el-wall img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 60% 35%;
+}
+.el-wall-night {
+    opacity: 0;
+    /* Lit wall left, dark wall right: keeps the words readable if the photo is still on its way. */
+    background: linear-gradient(100deg, #cfca9a 58%, #2b3331 62%);
+    transition: opacity 420ms var(--sx-ease);
+}
+.el[data-light='on'] .el-wall-night {
+    opacity: 1;
+    /* A filament needs a moment, going dark does not. */
+    transition-duration: 700ms;
+}
+.el-hero-text {
+    position: relative;
+    padding: 72px var(--gut) 24px;
+}
+.el-hero h1 {
+    font-size: clamp(3.25rem, min(8vw, 14.5 * var(--sx-svh)), 11rem);
+    line-height: 0.94;
+    letter-spacing: -0.045em;
+}
+.el-hero h1 span {
+    display: block;
+    max-width: 6.2em;
+}
+.el-hero p {
+    max-width: 25em;
+    margin-top: 1.5em;
+    font-size: clamp(1.125rem, 1.4vw, 1.5rem);
+    line-height: 1.4;
+}
+.el-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 56px;
+    margin-top: 28px;
+    padding: 0 28px;
+    border-radius: 6px;
+    background: #14211b;
+    color: #f4f6ee;
+    font-size: 1.125rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition:
+        transform 160ms var(--sx-ease),
+        background-color 180ms ease;
+}
+.el-btn:active {
+    transform: scale(0.97);
+}
+
+/* A plain European rocker. The plate stays, only the rocker tips. */
+.el-switch {
+    position: absolute;
+    left: 50%;
+    bottom: 12%;
+    width: 96px;
+    height: 96px;
+    padding: 10px;
+    border: 0;
+    border-radius: 9px;
+    background: #f3f4ef;
+    box-shadow:
+        0 1px 1px rgb(20 33 27 / 0.35),
+        0 10px 22px -6px rgb(20 33 27 / 0.45);
+    cursor: pointer;
+    perspective: 320px;
+}
+.el-rocker {
+    display: block;
+    height: 100%;
+    border-radius: 4px;
+    background: linear-gradient(#fbfbf8, #dfe2da);
+    box-shadow:
+        0 0 0 1px rgb(20 33 27 / 0.22),
+        inset 0 -3px 2px rgb(20 33 27 / 0.12);
+    transform: rotateX(9deg);
+    transition: transform 140ms var(--sx-ease);
+}
+.el-switch[aria-checked='true'] .el-rocker {
+    transform: rotateX(-9deg);
+}
+.el-switch:active .el-rocker {
+    transform: rotateX(0deg);
+}
+
+/* Jobs: the list is the type, the picture follows the pointer's row. */
+.el-jobs {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+.el-jobs-list {
+    padding: clamp(72px, 9vw, 160px) var(--gut);
+}
+.el-jobs h2 {
+    font-size: clamp(1.25rem, 1.7vw, 1.75rem);
+    letter-spacing: -0.015em;
+}
+.el-jobs ul {
+    margin: clamp(32px, 4vw, 64px) 0 0;
+    padding: 0;
+    list-style: none;
+}
+.el-jobs li a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px 24px;
+    align-items: baseline;
+    padding: clamp(14px, 1.4vw, 24px) 0;
+    color: inherit;
+    text-decoration: none;
+}
+.el-job-name {
+    font-size: clamp(2.25rem, 4.9vw, 5.5rem);
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+}
+.el-job-from {
+    font-size: clamp(1.0625rem, 1.3vw, 1.375rem);
+    font-variant-numeric: tabular-nums;
+}
+.el-job-text {
+    grid-column: 1;
+    max-width: 34em;
+    color: var(--quiet);
+}
+.el-job-photo {
+    display: none;
+}
+.el-jobs-stage {
+    position: sticky;
+    top: 0;
+    height: calc(100 * var(--sx-svh));
+    max-height: 1500px;
+}
+.el-jobs-stage > div {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 280ms var(--sx-ease);
+}
+.el-jobs-stage > [data-shown='true'] {
+    opacity: 1;
+}
+
+/* Light colour: the tint is multiplied onto a real white wall. */
+.el-warmth {
+    position: relative;
+    display: grid;
+    align-items: end;
+    min-height: min(56vw, 1400px);
+    overflow: hidden;
+    isolation: isolate;
+    color: #191712;
+}
+.el-warmth > img,
+.el-tint {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+}
+.el-tint {
+    opacity: 0;
+    mix-blend-mode: multiply;
+    transition: opacity 260ms linear;
+}
+.el-tint[data-shown='true'] {
+    opacity: 1;
+}
+.el-warmth-text {
+    --accent: #191712;
+    --track: #191712;
+    --focus: #191712;
+    width: min(46%, 780px);
+    padding: var(--gut);
+}
+.el-warmth h2 {
+    font-size: clamp(1.25rem, 1.7vw, 1.75rem);
+    letter-spacing: -0.015em;
+}
+.el-kelvin {
+    margin-top: 16px;
+    font-size: clamp(4.5rem, 11vw, 13rem);
+    line-height: 0.9;
+    letter-spacing: -0.055em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+.el-warmth-place {
+    min-height: 3em;
+    margin-top: 20px;
+    font-size: clamp(1.125rem, 1.4vw, 1.5rem);
+    line-height: 1.4;
+}
+.el-warmth input {
+    width: 100%;
+    margin-top: 20px;
+}
+.el-warmth-ends {
+    display: flex;
+    justify-content: space-between;
+}
+
+/* Three conductors in their real colours. The third one stops short. */
+.el-wires {
+    padding: clamp(80px, 10vw, 176px) 0;
+}
+.el-wires-head {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 24px clamp(32px, 6vw, 120px);
+    align-items: end;
+    padding-inline: var(--gut);
+}
+.el-wires-head h2 {
+    grid-row: span 2;
+    align-self: start;
+}
+.el-wires-head p {
+    max-width: 34em;
+    color: var(--quiet);
+}
+.el-link {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: inherit;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+}
+.el-cable {
+    display: grid;
+    gap: clamp(12px, 1.4vw, 24px);
+    margin: clamp(48px, 6vw, 104px) 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: clamp(1.0625rem, 1.5vw, 1.625rem);
+    font-weight: 500;
+}
+.el-cable li {
+    display: flex;
+    align-items: center;
+    height: clamp(56px, 6.4vw, 120px);
+    padding-inline: var(--gut);
+    color: #fff;
+}
+.el-wire-l {
+    background: #6b3a1c;
+}
+.el-wire-n {
+    background: #1b5fae;
+}
+.el-wire-pe {
+    width: 46%;
+    min-width: 290px;
+    background: linear-gradient(#1f7a3a 0 50%, #f2d21b 50%);
+}
+.el-wire-pe span {
+    padding: 4px 12px;
+    border-radius: 4px;
+    margin-inline-start: -12px;
+    background: #14211b;
+}
+
+/* Power cut */
+.el-fuse {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: clamp(40px, 5vw, 88px) 40px;
+    align-items: center;
+    padding: clamp(72px, 8vw, 144px) var(--gut);
+    background: var(--lamp);
+    color: #1d1704;
+}
+.el-fuse h2,
+.el-fuse ol {
+    grid-column: 1 / -1;
+}
+.el-fuse ol {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(32px, 5vw, 96px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+}
+.el-fuse li {
+    counter-increment: step;
+}
+.el-fuse li::before {
+    content: counter(step);
+    display: block;
+    font-size: clamp(4rem, 9vw, 11rem);
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+}
+.el-fuse h3 {
+    margin-top: 20px;
+    font-size: clamp(1.375rem, 1.9vw, 2rem);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+.el-fuse li p {
+    max-width: 24em;
+    margin-top: 8px;
+}
+.el-fuse .el-btn {
+    margin: 0;
+}
+.el-fuse-burnt {
+    font-weight: 600;
+}
+
+/* Bill */
+.el-bill {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 24px clamp(32px, 6vw, 120px);
+    padding: clamp(80px, 10vw, 176px) var(--gut);
+}
+.el-bill dl {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    margin: 0;
+    font-size: clamp(1.25rem, 2.1vw, 2.25rem);
+    letter-spacing: -0.02em;
+}
+.el-bill dl > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    padding-block: 0.45em;
+}
+.el-bill dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+}
+.el-bill-sum {
+    align-items: baseline;
+    margin-top: 0.3em;
+    border-top: 2px solid currentcolor;
+}
+.el-bill-sum dd {
+    font-size: 2.6em;
+    line-height: 1;
+    letter-spacing: -0.05em;
+}
+.el-bill > p {
+    max-width: 24em;
+    color: var(--quiet);
+}
+
+/* Hours */
+.el-hours {
+    position: relative;
+    display: grid;
+    align-items: end;
+    justify-items: start;
+    min-height: min(58vw, 1400px);
+    isolation: isolate;
+    color: #fff6e6;
+}
+.el-hours > img {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+}
+.el-hours > div {
+    width: min(100%, 720px);
+    padding: var(--gut);
+    background: #1a130b;
+}
+.el-hours dl {
+    margin: 28px 0 0;
+}
+.el-hours dl > div {
+    display: grid;
+    grid-template-columns: 9em 1fr;
+    gap: 16px;
+    padding-block: 6px;
+}
+.el-hours dd {
+    margin: 0;
+}
+.el-hours .el-btn {
+    background: var(--lamp);
+    color: #1d1704;
+}
+
+.el-foot {
+    padding: 40px var(--gut) 56px;
+}
+
+/* Prices */
+.el-prices {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 48px clamp(32px, 6vw, 120px);
+    padding: clamp(40px, 6vw, 104px) var(--gut) 0;
+}
+.el-prices-head {
+    position: sticky;
+    top: 24px;
+    align-self: start;
+}
+.el-prices h1,
+.el-book h1 {
+    font-size: clamp(3rem, 7vw, 8.5rem);
+    line-height: 0.96;
+}
+.el-prices label {
+    display: block;
+    margin-top: 40px;
+    font-weight: 500;
+}
+.el-prices input {
+    width: 100%;
+    max-width: 440px;
+    height: 56px;
+    margin-top: 8px;
+    padding: 0 16px;
+    border: 1.5px solid var(--edge);
+    border-radius: 6px;
+    background: var(--field);
+    color: inherit;
+    font: inherit;
+}
+.el-prices input::placeholder {
+    color: var(--quiet);
+    opacity: 1;
+}
+.el-prices-head p {
+    max-width: 28em;
+    margin-top: 16px;
+    color: var(--quiet);
+}
+.el-prices-photo {
+    display: block;
+    height: clamp(200px, calc(100 * var(--sx-svh) - 470px), 620px);
+    margin: 32px 0 0 calc(-1 * var(--gut));
+    width: calc(100% + var(--gut));
+    object-fit: cover;
+}
+.el-tables table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.el-tables table + table {
+    margin-top: 72px;
+}
+.el-tables caption {
+    padding-bottom: 12px;
+    font-size: clamp(1.5rem, 2.3vw, 2.5rem);
+    letter-spacing: -0.03em;
+    text-align: start;
+}
+.el-tables :is(th, td) {
+    padding: 14px 0;
+    border-top: 1px solid var(--edge);
+    font-weight: 400;
+    text-align: start;
+    vertical-align: baseline;
+}
+.el-tables thead th {
+    padding-block: 8px;
+    color: var(--quiet);
+    font-size: 0.9375rem;
+}
+.el-tables :is(th, td):nth-child(2) {
+    width: 8em;
+    color: var(--quiet);
+}
+.el-tables :is(th, td):nth-child(3) {
+    width: 5.5em;
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+}
+.el-tables tbody :is(th, td):nth-child(odd) {
+    font-size: 1.1875rem;
+}
+
+/* Booking */
+.el-book {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    gap: 48px clamp(32px, 6vw, 120px);
+    padding: clamp(40px, 6vw, 104px) var(--gut) clamp(80px, 10vw, 176px);
+}
+.el-book-photo {
+    position: relative;
+    height: clamp(220px, 24vw, 620px);
+    margin: 48px 0 0 calc(-1 * var(--gut));
+}
+.el-book-photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+/* A fault swaps the daylight lamp for the one in the dark. */
+.el-book-photo img + img {
+    opacity: 0;
+    transition: opacity 280ms var(--sx-ease);
+}
+.el-book-photo[data-kind='fault'] img + img {
+    opacity: 1;
+}
+.el-kind {
+    margin: 48px 0 0;
+    padding: 0;
+    border: 0;
+}
+.el-kind legend {
+    margin-bottom: 12px;
+    padding: 0;
+    color: var(--quiet);
+}
+.el-kind label {
+    display: block;
+    width: fit-content;
+    cursor: pointer;
+}
+.el-kind input,
+.el-slots input {
+    position: absolute;
+    opacity: 0;
+}
+.el-kind span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 52px;
+    font-size: clamp(1.75rem, 3vw, 3.25rem);
+    letter-spacing: -0.03em;
+    text-decoration: underline transparent;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 8px;
+    transition: text-decoration-color 180ms ease;
+}
+.el-kind input:checked + span {
+    text-decoration-color: currentcolor;
+}
+.el :is(.el-kind, .el-slots) input:focus-visible + span {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+}
+.el-now {
+    max-width: 34em;
+    margin-top: 40px;
+}
+.el-now p + p {
+    margin-top: 1em;
+}
+.el-slots {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+.el-slots legend {
+    margin-bottom: 8px;
+    padding: 0;
+    font-weight: 500;
+}
+.el-slots > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    align-items: center;
+    padding-block: 4px;
+}
+.el-slots b {
+    display: inline-block;
+    min-width: 2.2em;
+    font-weight: 600;
+}
+.el-slots label span {
+    display: grid;
+    place-items: center;
+    min-height: 48px;
+    border-radius: 6px;
+    background: var(--field);
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition:
+        background-color 180ms ease,
+        color 180ms ease;
+}
+.el-slots input:checked + span {
+    background: var(--accent);
+    color: var(--on-accent);
+}
+.el-slots input:disabled + span {
+    background: none;
+    color: var(--quiet);
+    text-decoration: line-through;
+    cursor: not-allowed;
+}
+.el-chosen {
+    margin: 16px 0 8px;
+    font-size: 1.25rem;
+    font-weight: 500;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .el-nav a:hover,
+    .el-kind label:hover span {
+        text-decoration-color: currentcolor;
+    }
+    .el-btn:hover {
+        background: #2b4237;
+    }
+    .el-hours .el-btn:hover {
+        background: #ffc75e;
+    }
+    /* The other jobs step back, so the row and its picture read as one. */
+    .el-jobs ul a {
+        transition: opacity 180ms ease;
+    }
+    .el-jobs ul:hover li[data-shown='false'] a {
+        opacity: 0.72;
+    }
+    .el-slots input:not(:disabled, :checked) + span:hover {
+        background: var(--wall-deep);
+    }
+}
+
+/* Square and portrait windows get the tall photo: the lamp stands at the bottom, the words above it. */
+@media (max-aspect-ratio: 1/1) {
+    .el-hero {
+        align-items: stretch;
+    }
+    .el-wall-night {
+        background: #2b3331;
+    }
+    .el-wall img {
+        object-position: 50% 100%;
+        /* Grows downwards from the top, so the lamp hangs clear of the sentence above it. */
+        transform: scale(1.1);
+        transform-origin: 60% 0;
+    }
+    .el-hero-text {
+        padding-top: 72px;
+    }
+    .el-hero h1 {
+        font-size: clamp(2.75rem, min(13.2vw, 8.6 * var(--sx-svh)), 9rem);
+    }
+    .el-hero h1,
+    .el-hero p,
+    .el[data-page='home'] .el-head {
+        transition: color 420ms var(--sx-ease);
+    }
+    .el[data-light='on'] :is(.el-hero h1, .el-hero p),
+    .el[data-light='on'][data-page='home'] .el-head {
+        color: #f1f2e2;
+    }
+    .el[data-light='on'] .el-hero .el-btn {
+        background: var(--lamp);
+        color: #1d1704;
+    }
+    .el-switch {
+        left: var(--gut);
+        bottom: 32px;
+    }
+    /* The lamp head hangs right under the words, so the button goes down beside the switch. */
+    .el-hero .el-btn {
+        position: absolute;
+        bottom: 52px;
+        left: calc(var(--gut) + 120px);
+        margin: 0;
+    }
+}
+
+@media (max-width: 900px) {
+    .el-menu {
+        display: block;
+    }
+    .el-nav {
+        position: absolute;
+        inset: 100% 0 auto;
+        display: grid;
+        gap: 0;
+        padding: 8px var(--gut) 24px;
+        background: var(--wall);
+        font-size: 2rem;
+        letter-spacing: -0.03em;
+        visibility: hidden;
+        opacity: 0;
+        transform: translateY(-8px);
+        transition:
+            opacity 180ms var(--sx-ease),
+            transform 180ms var(--sx-ease),
+            visibility 180ms;
+    }
+    .el-nav a {
+        min-height: 60px;
+    }
+    .el .el-head .el-nav,
+    .el .el-head[data-open='true'] .el-menu {
+        color: var(--ink);
+    }
+    .el-head[data-open='true'] .el-nav {
+        visibility: visible;
+        opacity: 1;
+        transform: none;
+    }
+    .el .el-head[data-open='true'] {
+        background: var(--wall);
+        color: var(--ink);
+    }
+    .el-jobs,
+    .el-wires-head,
+    .el-bill,
+    .el-prices,
+    .el-book,
+    .el-fuse {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .el-jobs-stage {
+        display: none;
+    }
+    .el-job-photo {
+        display: block;
+        height: 52vw;
+        margin: 4px calc(-1 * var(--gut)) 28px;
+    }
+    .el-bill dl {
+        grid-column: 1;
+        grid-row: auto;
+    }
+    .el-prices-head {
+        position: static;
+    }
+    .el-fuse ol {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .el-fuse li {
+        display: grid;
+        grid-template-columns: 64px minmax(0, 1fr);
+    }
+    .el-fuse li::before {
+        grid-row: span 2;
+        line-height: 0.8;
+    }
+    .el-fuse h3 {
+        margin-top: 0;
+    }
+    .el-fuse .el-btn {
+        justify-self: start;
+    }
+    /* No room for words beside the lamp, so they go on plain wall under it. The tint covers both. */
+    .el-warmth {
+        background: #ece8df;
+    }
+    .el-warmth > img {
+        height: 96vw;
+        object-position: 72% 50%;
+    }
+    .el-warmth-text {
+        width: 100%;
+        padding-top: calc(96vw + 28px);
+    }
+    .el-prices-photo {
+        width: calc(100% + 2 * var(--gut));
+        height: 52vw;
+    }
+    .el-book-photo {
+        height: 52vw;
+        margin-right: calc(-1 * var(--gut));
+    }
+    .el-hours {
+        padding-top: 70vw;
+    }
+    .el-hero {
+        height: calc(100 * var(--sx-svh) - 79px);
+    }
+    .el-hours > img {
+        height: 72vw;
+    }
+}
+@media (max-width: 480px) {
+    .el-tables :is(th, td):nth-child(2) {
+        width: 5.2em;
+        padding-inline-start: 16px;
+    }
+    .el-tables :is(th, td):nth-child(3) {
+        width: 4em;
+    }
+    .el-hours dl > div {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+}

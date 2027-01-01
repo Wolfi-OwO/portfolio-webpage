@@ -56,7 +56,7 @@ function ServicesView() {
     const rate = shown[0]?.hourlyRate ?? 30;
     return (
         <div className="pw">
-            <div className="page svc-page" style={{ padding: 0 }}>
+            <div className="page wide svc-page" style={{ padding: 0 }}>
                 <header className="page-h">
                     <h1>
                         <FormattedMessage id="services.page.headline" defaultMessage="Services" />

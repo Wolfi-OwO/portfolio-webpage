@@ -384,4 +384,20 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://www.woofi-developments.at/showcase</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.woofi-developments.at/showcase"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.woofi-developments.at/de/showcase"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.woofi-developments.at/showcase"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.woofi-developments.at/de/showcase</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.woofi-developments.at/showcase"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.woofi-developments.at/de/showcase"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.woofi-developments.at/showcase"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

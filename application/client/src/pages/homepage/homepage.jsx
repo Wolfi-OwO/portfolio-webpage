@@ -156,7 +156,7 @@ export default function Homepage() {
     return (
         <>
             <div className="pw">
-                <div className="page" style={{ padding: 0 }}>
+                <div className="page wide home" style={{ padding: 0 }}>
                     <section className={intro ? 'hero2 intro' : 'hero2'}>
                         <div className="hero2-main">
                             <div className="who">
@@ -243,7 +243,7 @@ export default function Homepage() {
                         <RunningNow />
                     </section>
 
-                    <section>
+                    <section className="home-work">
                         <h2 className="sec-label">
                             <FormattedMessage
                                 id="homepage.selected"
@@ -270,14 +270,14 @@ export default function Homepage() {
                         </Link>
                     </section>
 
-                    <section>
+                    <section className="home-activity">
                         <h2 className="sec-label">
                             <FormattedMessage id="homepage.activity" defaultMessage="Activity" />
                         </h2>
                         <ActivityHeatmap />
                     </section>
 
-                    <section>
+                    <section className="home-tech">
                         <h2 className="sec-label">
                             <FormattedMessage
                                 id="homepage.techHeading"

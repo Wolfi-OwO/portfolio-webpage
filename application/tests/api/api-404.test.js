@@ -1,6 +1,7 @@
 /* ***************** IMPORT packages *********************** */
 import httpServer from '../../src/server.js';
 import assert from 'assert';
+import { mkdir, rm } from 'fs/promises';
 import request from 'supertest';
 import { KNOWN_CLIENT_ROUTES } from '../../src/client-routes.js';
 
@@ -44,6 +45,9 @@ describe('X-Robots-Tag on private pages', function () {
         '/de/secret',
         '/de/admin/login',
         '/api/gibt-es-nicht',
+        // Invented businesses: they must never turn up as search results.
+        '/showcase/joiner',
+        '/de/showcase/hotel/rooms',
     ]) {
         it(`${path} is marked noindex`, async function () {
             const res = await request(httpServer).get(path);
@@ -53,6 +57,12 @@ describe('X-Robots-Tag on private pages', function () {
     it('a public page is not marked noindex', async function () {
         const res = await request(httpServer).get('/career');
         assert.strictEqual(res.headers['x-robots-tag'], undefined);
+    });
+    it('the showcase overview is not marked noindex, only the example sites are', async function () {
+        for (const path of ['/showcase', '/de/showcase']) {
+            const res = await request(httpServer).get(path);
+            assert.strictEqual(res.headers['x-robots-tag'], undefined);
+        }
     });
     it('the German public page is not marked noindex either', async function () {
         const res = await request(httpServer).get('/de/career');
@@ -72,6 +82,22 @@ describe('German routes under /de', function () {
         for (const path of KNOWN_CLIENT_ROUTES) {
             if (path === '/' || path.startsWith('/de')) continue;
             assert.ok(KNOWN_CLIENT_ROUTES.has(`/de${path}`), `${path} has no /de twin`);
+        }
+    });
+    it('pages that share their name with an image folder are not redirected', async function () {
+        for (const name of ['blog', 'showcase']) {
+            // Express only redirects when the folder exists. Without a client build it is made for this
+            // request and removed again, or the test could never fail in CI.
+            const made = await mkdir(new URL(`../../client/dist/${name}`, import.meta.url), {
+                recursive: true,
+            });
+            try {
+                const res = await request(httpServer).get(`/${name}`);
+                assert.strictEqual(res.headers.location, undefined, name);
+                assert.notStrictEqual(res.status, 301, name);
+            } finally {
+                if (made) await rm(made, { recursive: true });
+            }
         }
     });
     it('an unknown German path is not a known page', function () {

@@ -15,6 +15,7 @@ const LINKS = [
     ['/projects', 'nav.projects', 'Projects'],
     ['/career', 'nav.career', 'Career'],
     ['/services', 'nav.services', 'Services'],
+    ['/showcase', 'nav.showcase', 'Showcase'],
     ['/case-studies', 'nav.caseStudies', 'Case studies'],
     ['/blog', 'nav.blog', 'Blog'],
 ];

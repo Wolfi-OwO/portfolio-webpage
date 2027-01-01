@@ -24,6 +24,9 @@ export default defineConfig({
     },
     build: {
         target: 'es2020',
+        // es2020 alone makes the CSS minifier add :-webkit-any() copies of :is() rules. Those copies weigh
+        // more than the original, so they beat rules that win in dev. These browsers all know :is().
+        cssTarget: ['chrome88', 'edge88', 'firefox78', 'safari14'],
         sourcemap: false,
         // Vite inlines assets under 4 kB as data: URIs, which the CSP (font-src 'self')
         // blocks, so the small font subsets threw console errors. Emit them as files.
