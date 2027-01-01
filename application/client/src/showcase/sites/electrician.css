@@ -1,25 +1,31 @@
-/* Two states of one room. The day colours come from the painted wall in the photo, the evening ones from its shadow. */
+/*
+ * Reference measured: louispoulsen.com (dim cinematic room, one warm lamp, words off to the side,
+ * light-weight headline 58px/63.8, body 14-18px, square buttons). Values below come from the render.
+ * Lamp off the site is dusk; the switch lights it, and the pages take the colour of the lit wall.
+ */
 .sx-electrician {
-    --wall: #aab6a8;
-    --wall-deep: #97a695;
-    --ink: #14211b;
-    --quiet: #33443b;
     --lamp: #ffb52e;
+    --night: #151b1b;
+    --cream: #f1efe2;
     --body: 'Host Grotesk Variable', system-ui, sans-serif;
     --display: var(--body);
-    --accent: #14211b;
-    --on-accent: #f4f6ee;
-    --bg: #aab6a8;
-    --soft: #bcc6ba;
-    --edge: #6f8072;
-    --field: #e4e9e0;
-    --r: 6px;
-    --focus: #14211b;
-    --bad: #7d1414;
+    --r: 2px;
     --gut: clamp(20px, 3.6vw, 72px);
-    background: #aab6a8;
+    background: var(--night);
 }
 .el {
+    --wall: var(--night);
+    --wall-deep: #202928;
+    --ink: var(--cream);
+    --quiet: #b7c2ba;
+    --accent: var(--lamp);
+    --on-accent: #1d1704;
+    --bg: var(--night);
+    --soft: #202928;
+    --edge: #6c827b;
+    --field: #202928;
+    --focus: var(--lamp);
+    --bad: #ffb3a6;
     background: var(--wall);
     color: var(--ink);
     transition:
@@ -27,18 +33,18 @@
         color 300ms var(--sx-ease);
 }
 .el[data-light='on'] {
-    --wall: #17332a;
-    --wall-deep: #21443a;
-    --ink: #f1f2e2;
-    --quiet: #c3d0c0;
-    --accent: #ffb52e;
-    --on-accent: #1d1704;
-    --bg: #17332a;
-    --soft: #21443a;
-    --edge: #7c9787;
-    --field: #21443a;
-    --focus: #ffb52e;
-    --bad: #ffb3a6;
+    --wall: #d8d5c0;
+    --wall-deep: #c8c5ad;
+    --ink: #161d18;
+    --quiet: #3a4439;
+    --accent: #161d18;
+    --on-accent: #f4f3e8;
+    --bg: #d8d5c0;
+    --soft: #e3e1ce;
+    --edge: #6c6d58;
+    --field: #ecead9;
+    --focus: #161d18;
+    --bad: #7d1414;
 }
 .el ::selection {
     background: var(--lamp);
@@ -72,7 +78,7 @@
 .el[data-page='home'] .el-head {
     position: absolute;
     inset-inline: 0;
-    color: #14211b;
+    color: var(--cream);
 }
 .el-head a {
     display: inline-flex;
@@ -80,13 +86,6 @@
     min-height: 44px;
     color: inherit;
     text-decoration: none;
-}
-/* The lamp lights the left of the wall only, so the menu on the right turns pale. */
-.el[data-page='home'] :is(.el-nav, .el-menu) {
-    transition: color 420ms var(--sx-ease);
-}
-.el[data-page='home'][data-light='on'] :is(.el-nav, .el-menu) {
-    color: #f1f2e2;
 }
 .el-name {
     margin-inline-end: auto;
@@ -117,111 +116,142 @@
     cursor: pointer;
 }
 
-/* Hero */
+/* Hero: the room fills it, the words sit on the wall the lamp does not reach. */
 .el-hero {
     position: relative;
     display: grid;
     align-items: center;
     height: calc(100 * var(--sx-svh) - 44px);
-    min-height: 560px;
-    max-height: 1500px;
+    min-height: 420px;
+    max-height: 1700px;
     overflow: hidden;
-    background: #a8b5ab;
-    color: #14211b;
+    container-type: size;
+    background: var(--night);
+    color: var(--cream);
 }
-.el-wall {
+.el-room {
+    --w: min(max(100cqw, 100cqh * 16 / 9), 100cqh * 2.1);
+    position: absolute;
+    bottom: 0;
+    left: calc((100cqw - var(--w)) * 0.72);
+    width: var(--w);
+    aspect-ratio: 16 / 9;
+}
+.el-shot,
+.el-shot img {
     position: absolute;
     inset: 0;
-}
-.el-wall img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    object-position: 60% 35%;
 }
-.el-wall-night {
+.el-shot-on {
     opacity: 0;
-    /* Lit wall left, dark wall right: keeps the words readable if the photo is still on its way. */
-    background: linear-gradient(100deg, #cfca9a 58%, #2b3331 62%);
-    transition: opacity 420ms var(--sx-ease);
+    transition: opacity 260ms var(--sx-ease);
 }
-.el[data-light='on'] .el-wall-night {
+.el[data-light='on'] .el-shot-on {
     opacity: 1;
     /* A filament needs a moment, going dark does not. */
-    transition-duration: 700ms;
+    transition-duration: 600ms;
+}
+/* The lit wall reaches into the words; a shade on their side keeps them readable. */
+.el-hero::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background:
+        linear-gradient(rgb(12 15 13 / 0.75), rgb(12 15 13 / 0.6) 12%, transparent 24%),
+        linear-gradient(90deg, rgb(12 15 13 / 0.7), rgb(12 15 13 / 0.55) 42%, transparent 64%);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 260ms var(--sx-ease);
+}
+.el[data-light='on'] .el-hero::after {
+    opacity: 1;
+}
+.el-switch {
+    z-index: 2;
 }
 .el-hero-text {
     position: relative;
-    padding: 72px var(--gut) 24px;
+    z-index: 2;
+    max-width: min(46em, 54%);
+    padding: 64px var(--gut) 24px;
+    pointer-events: none;
+}
+.el-hero-text a {
+    pointer-events: auto;
 }
 .el-hero h1 {
-    font-size: clamp(3.25rem, min(8vw, 14.5 * var(--sx-svh)), 11rem);
-    line-height: 0.94;
-    letter-spacing: -0.045em;
+    font-size: clamp(2.25rem, min(5.2vw, 9.5 * var(--sx-svh)), 7.5rem);
+    font-weight: 300;
+    line-height: 1.06;
+    letter-spacing: -0.03em;
 }
 .el-hero h1 span {
     display: block;
-    max-width: 6.2em;
 }
 .el-hero p {
-    max-width: 25em;
-    margin-top: 1.5em;
-    font-size: clamp(1.125rem, 1.4vw, 1.5rem);
-    line-height: 1.4;
+    max-width: 26em;
+    margin-top: 1.25em;
+    font-size: clamp(1.0625rem, 1.25vw, 1.5rem);
+    line-height: 1.5;
+    color: #d8dbd0;
 }
 .el-btn {
     display: inline-flex;
     align-items: center;
-    min-height: 56px;
+    min-height: 52px;
     margin-top: 28px;
-    padding: 0 28px;
-    border-radius: 6px;
-    background: #14211b;
-    color: #f4f6ee;
-    font-size: 1.125rem;
+    padding: 0 36px;
+    border-radius: var(--r);
+    background: var(--accent);
+    color: var(--on-accent);
+    font-size: 1.0625rem;
     font-weight: 500;
     text-decoration: none;
     transition:
         transform 160ms var(--sx-ease),
-        background-color 180ms ease;
+        filter 180ms ease,
+        background-color 300ms ease;
+}
+.el-hero .el-btn {
+    background: var(--lamp);
+    color: #1d1704;
 }
 .el-btn:active {
     transform: scale(0.97);
 }
 
-/* A plain European rocker. The plate stays, only the rocker tips. */
+/* Centre and width of the rocker as the renderer reports them. */
 .el-switch {
     position: absolute;
-    left: 50%;
-    bottom: 12%;
-    width: 96px;
-    height: 96px;
-    padding: 10px;
-    border: 0;
-    border-radius: 9px;
-    background: #f3f4ef;
-    box-shadow:
-        0 1px 1px rgb(20 33 27 / 0.35),
-        0 10px 22px -6px rgb(20 33 27 / 0.45);
+    left: 86.92%;
+    top: 48.39%;
+    width: max(48px, 4.6%);
+    aspect-ratio: 1;
+    padding: 0;
+    border: 1px solid rgb(241 239 226 / 0);
+    border-radius: 50%;
+    background: none;
     cursor: pointer;
-    perspective: 320px;
+    transform: translate(-50%, -50%);
+    transition: border-color 180ms ease;
 }
-.el-rocker {
-    display: block;
-    height: 100%;
-    border-radius: 4px;
-    background: linear-gradient(#fbfbf8, #dfe2da);
-    box-shadow:
-        0 0 0 1px rgb(20 33 27 / 0.22),
-        inset 0 -3px 2px rgb(20 33 27 / 0.12);
-    transform: rotateX(9deg);
-    transition: transform 140ms var(--sx-ease);
+.el-switch[aria-checked='false'] {
+    border-color: rgb(255 181 46 / 0.7);
 }
-.el-switch[aria-checked='true'] .el-rocker {
-    transform: rotateX(-9deg);
-}
-.el-switch:active .el-rocker {
-    transform: rotateX(0deg);
+.el-hint {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 50%;
+    color: var(--cream);
+    font: 500 0.9375rem/1.3 var(--body);
+    white-space: nowrap;
+    padding: 4px 10px;
+    border-radius: var(--r);
+    background: rgb(12 15 13 / 0.72);
+    transform: translateX(-50%);
 }
 
 /* Jobs: the list is the type, the picture follows the pointer's row. */
@@ -580,11 +610,26 @@
     color: var(--quiet);
 }
 .el-prices-photo {
+    position: relative;
     display: block;
     height: clamp(200px, calc(100 * var(--sx-svh) - 470px), 620px);
     margin: 32px 0 0 calc(-1 * var(--gut));
     width: calc(100% + var(--gut));
+}
+.el-peek img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
+    object-position: 68% 30%;
+}
+/* In the dusk the picture has no edge: it runs out into the page. */
+.el[data-light='off'] .el-peek {
+    mask-image:
+        linear-gradient(90deg, #000 55%, transparent),
+        linear-gradient(transparent, #000 22% 70%, transparent);
+    mask-composite: intersect;
 }
 .el-tables table {
     width: 100%;
@@ -636,14 +681,7 @@
     height: clamp(220px, 24vw, 620px);
     margin: 48px 0 0 calc(-1 * var(--gut));
 }
-.el-book-photo img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-/* A fault swaps the daylight lamp for the one in the dark. */
+/* Booking a fault puts the lamp out. */
 .el-book-photo img + img {
     opacity: 0;
     transition: opacity 280ms var(--sx-ease);
@@ -752,10 +790,10 @@
         text-decoration-color: currentcolor;
     }
     .el-btn:hover {
-        background: #2b4237;
+        filter: brightness(1.12);
     }
-    .el-hours .el-btn:hover {
-        background: #ffc75e;
+    .el-switch:hover {
+        border-color: var(--lamp);
     }
     /* The other jobs step back, so the row and its picture read as one. */
     .el-jobs ul a {
@@ -769,49 +807,80 @@
     }
 }
 
-/* Square and portrait windows get the tall photo: the lamp stands at the bottom, the words above it. */
+/* Upright windows: words first, then the tall framing fading out of the same dusk. */
 @media (max-aspect-ratio: 1/1) {
     .el-hero {
-        align-items: stretch;
-    }
-    .el-wall-night {
-        background: #2b3331;
-    }
-    .el-wall img {
-        object-position: 50% 100%;
-        /* Grows downwards from the top, so the lamp hangs clear of the sentence above it. */
-        transform: scale(1.1);
-        transform-origin: 60% 0;
+        display: block;
+        height: auto;
+        max-height: none;
+        container-type: inline-size;
     }
     .el-hero-text {
-        padding-top: 72px;
+        max-width: none;
+        padding-top: clamp(76px, 10 * var(--sx-svh), 112px);
     }
     .el-hero h1 {
-        font-size: clamp(2.75rem, min(13.2vw, 8.6 * var(--sx-svh)), 9rem);
+        font-size: clamp(2.25rem, 10vw, 5.5rem);
     }
-    .el-hero h1,
-    .el-hero p,
-    .el[data-page='home'] .el-head {
-        transition: color 420ms var(--sx-ease);
-    }
-    .el[data-light='on'] :is(.el-hero h1, .el-hero p),
-    .el[data-light='on'][data-page='home'] .el-head {
-        color: #f1f2e2;
-    }
-    .el[data-light='on'] .el-hero .el-btn {
-        background: var(--lamp);
-        color: #1d1704;
+    .el-room {
+        position: relative;
+        left: auto;
+        width: min(100%, 62 * var(--sx-svh));
+        aspect-ratio: 3 / 5;
+        margin: max(-60cqw, -34 * var(--sx-svh)) auto 0;
+        mask-image: linear-gradient(transparent 12%, #000 36%);
     }
     .el-switch {
-        left: var(--gut);
-        bottom: 32px;
+        left: 88.51%;
+        top: 61.23%;
     }
-    /* The lamp head hangs right under the words, so the button goes down beside the switch. */
+    .el-hint {
+        left: auto;
+        right: 0;
+        transform: none;
+    }
+}
+@media (max-aspect-ratio: 1/1) {
+    .el-hero::after {
+        content: none;
+    }
+}
+/* Short phones: less air, so the switch is on the first screen. */
+@media (max-aspect-ratio: 1/1) and (max-height: 700px) {
+    .el-hero-text {
+        padding-top: 72px;
+        padding-bottom: 0;
+    }
+    .el-hero h1 {
+        font-size: clamp(2rem, 9vw, 3.25rem);
+    }
+    .el-hero p {
+        margin-top: 0.75em;
+        font-size: 1rem;
+    }
     .el-hero .el-btn {
-        position: absolute;
-        bottom: 52px;
-        left: calc(var(--gut) + 120px);
-        margin: 0;
+        min-height: 48px;
+        margin-top: 16px;
+    }
+}
+@media (max-aspect-ratio: 1/1) and (min-width: 600px) {
+    .el-room {
+        mask-image:
+            linear-gradient(transparent 12%, #000 36%),
+            linear-gradient(90deg, transparent, #000 14% 86%, transparent);
+        mask-composite: intersect;
+    }
+}
+/* Very wide windows: the picture stops growing and melts into the dusk on both sides. */
+@media (min-aspect-ratio: 21/10) {
+    .el-room {
+        mask-image: linear-gradient(90deg, transparent, #000 18% 88%, transparent);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .el-shot-on,
+    .el[data-light='on'] .el-shot-on {
+        transition-duration: 0ms;
     }
 }
 
@@ -904,6 +973,9 @@
         width: 100%;
         padding-top: calc(96vw + 28px);
     }
+    .el[data-light='off'] .el-peek {
+        mask-image: linear-gradient(transparent, #000 22% 70%, transparent);
+    }
     .el-prices-photo {
         width: calc(100% + 2 * var(--gut));
         height: 52vw;
@@ -914,9 +986,6 @@
     }
     .el-hours {
         padding-top: 70vw;
-    }
-    .el-hero {
-        height: calc(100 * var(--sx-svh) - 79px);
     }
     .el-hours > img {
         height: 72vw;
@@ -933,5 +1002,31 @@
     .el-hours dl > div {
         grid-template-columns: minmax(0, 1fr);
         gap: 0;
+    }
+}
+/* A phone on its side: the words and the button fit above the fold. */
+@media (min-aspect-ratio: 1/1) and (max-height: 480px) {
+    .el-hero {
+        min-height: 300px;
+    }
+    .el-hero-text {
+        padding-top: 56px;
+        padding-bottom: 0;
+    }
+    .el-hero h1 {
+        font-size: 1.75rem;
+    }
+    .el-hero p {
+        margin-top: 0.5em;
+        font-size: 0.9375rem;
+    }
+    .el-hero .el-btn {
+        min-height: 44px;
+        margin-top: 12px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .el-hero::after {
+        transition: none;
     }
 }

@@ -162,17 +162,6 @@
     "page": "https://commons.wikimedia.org/wiki/File:Carpentry_Workshop_(22349230515).jpg",
     "licUrl": "https://creativecommons.org/licenses/by-sa/2.0"
   },
-  "lamp": {
-    "w": 2560,
-    "h": 1714,
-    "widths": [640, 1280, 1920, 2560],
-    "title": "Floor lamp near a wall (Unsplash)",
-    "by": "David van Dijk dvandijk",
-    "lic": "CC0 1.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Floor_lamp_near_a_wall_(Unsplash).jpg",
-    "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "edited": true
-  },
   "wall-lamp": {
     "w": 2560,
     "h": 1709,
@@ -218,6 +207,17 @@
     "h": 1440,
     "widths": [1280, 2560],
     "title": "Room rendered from Poly Haven models and floor",
+    "by": "polyhaven.com",
+    "lic": "CC0 1.0",
+    "page": "https://polyhaven.com/license",
+    "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "edited": true
+  },
+  "evening-room": {
+    "w": 2560,
+    "h": 1440,
+    "widths": [1280, 1920, 2560],
+    "title": "Evening room rendered from Poly Haven models and floor",
     "by": "polyhaven.com",
     "lic": "CC0 1.0",
     "page": "https://polyhaven.com/license",
