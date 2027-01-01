@@ -50,7 +50,8 @@ export function ProjectCard({
                                 ? `${shot.replace('.webp', '-720.webp')} 720w, ${shot} 960w`
                                 : undefined
                         }
-                        sizes="(max-width: 900px) 92vw, 420px"
+                        // Cards with a span are the wide grid on /projects, which needs the full file.
+                        sizes={`(max-width: 900px) 92vw, ${span ? '1100px' : '420px'}`}
                         alt={intl.formatMessage(
                             shot.endsWith('.svg')
                                 ? { id: 'project.coverAlt', defaultMessage: 'Cover of {title}' }
