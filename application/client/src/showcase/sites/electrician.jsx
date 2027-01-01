@@ -369,7 +369,7 @@ function Fuse() {
     );
 }
 
-function Bill() {
+function Bill({ link = true }) {
     const t = useT();
     const euro = useEuro();
     const rows = [
@@ -400,9 +400,11 @@ function Bill() {
                     'Mit USt. Wird eine Arbeit größer, hören wir auf und fragen dich zuerst.',
                 )}
             </p>
-            <Link className="el-link" to={`${BASE}/prices`}>
-                {t('All prices', 'Alle Preise')}
-            </Link>
+            {link && (
+                <Link className="el-link" to={`${BASE}/prices`}>
+                    {t('All prices', 'Alle Preise')}
+                </Link>
+            )}
         </section>
     );
 }
@@ -547,6 +549,13 @@ function Prices() {
                                   'Alle Preise mit USt. und üblichem Material, zuzüglich Anfahrt.',
                               )}
                     </p>
+                    <Photo
+                        id="glass-lamp"
+                        className="el-prices-photo"
+                        sizes="(max-width: 900px) 100vw, 40vw"
+                        alt=""
+                        pos="50% 62%"
+                    />
                 </div>
                 <div className="el-tables">
                     {hits.map(([name, rows]) => (
@@ -572,7 +581,7 @@ function Prices() {
                     ))}
                 </div>
             </section>
-            <Bill />
+            <Bill link={false} />
         </>
     );
 }
@@ -639,6 +648,10 @@ function Appointment() {
                         </label>
                     ))}
                 </fieldset>
+                <div className="el-book-photo" data-kind={fault ? 'fault' : 'planned'}>
+                    <Photo id="wall-lamp" alt="" sizes="50vw" pos="72% 50%" />
+                    <Photo id="filament" alt="" sizes="50vw" pos="50% 50%" />
+                </div>
                 {fault && (
                     <div className="el-now">
                         <p>

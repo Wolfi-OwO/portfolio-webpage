@@ -56,6 +56,11 @@ export function Credits({ ids }) {
                         <li key={id}>
                             <a href={p.page}>{p.title}</a>, {p.by},{' '}
                             {p.licUrl ? <a href={p.licUrl}>{p.lic}</a> : p.lic}
+                            {p.edited &&
+                                t(
+                                    ', light added for the night view',
+                                    ', Licht für die Nachtansicht ergänzt',
+                                )}
                         </li>
                     );
                 })}
