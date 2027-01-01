@@ -171,15 +171,17 @@
     left: var(--gut);
     width: calc(53 * var(--sx-vw));
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 20px 32px;
-    align-items: center;
+    justify-items: start;
+    gap: 20px;
 }
 .pa-claim h1 {
-    grid-column: 1 / -1;
     font-size: min(6 * var(--sx-vw), 12 * var(--sx-svh));
     line-height: 0.98;
     letter-spacing: -0.045em;
+}
+/* German words are longer; at the English size the headline ran under the next house. */
+.pa-claim h1:lang(de) {
+    font-size: min(5.4 * var(--sx-vw), 11 * var(--sx-svh));
 }
 .pa-claim h1 span {
     display: block;
@@ -188,9 +190,6 @@
     max-width: 38ch;
     font-size: clamp(1.0625rem, 1.3vw, 1.5rem);
     line-height: 1.45;
-}
-.pa-claim .pa-btn {
-    margin-right: 24px;
 }
 .pa-houses {
     display: flex;
@@ -561,7 +560,7 @@
     object-fit: cover;
 }
 .pa-two > div {
-    align-self: end;
+    align-self: start;
     padding-bottom: clamp(48px, 6vw, 112px);
 }
 .pa-two > div p {
@@ -775,6 +774,9 @@
     }
     .pa-claim h1 {
         font-size: min(11.4 * var(--sx-vw), 4.5rem);
+    }
+    .pa-claim h1:lang(de) {
+        font-size: min(9.8 * var(--sx-vw), 4rem);
     }
     .pa-claim .pa-btn {
         display: none;
