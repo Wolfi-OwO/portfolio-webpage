@@ -1,0 +1,227 @@
+/* Led by type, on the bright side of the showcase: one ultramarine, one signal orange, and a page that
+   reads like an eye chart. The only picture is the thing you move. */
+.sx-optician {
+    --bg: #f5f7ff;
+    --ink: #121a6e;
+    --soft: #e3e8fb;
+    --soft-2: #cbd3f5;
+    --edge: #5b64a8;
+    --field: #ffffff;
+    --accent: #bb3808;
+    --on-accent: #ffffff;
+    --focus: #121a6e;
+    --body: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+    --display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+    --r: 999px;
+    --bad: #a3130d;
+}
+.op .sx-head {
+    width: min(1200px, 100% - 40px);
+    margin-inline: auto;
+}
+.op h2 {
+    font-size: clamp(2rem, 3.4vw, 3rem);
+    font-weight: 750;
+    line-height: 1.05;
+}
+.op-hero {
+    padding: 0 0 56px;
+    text-align: center;
+}
+.op-stage {
+    position: relative;
+    display: grid;
+    min-height: max(420px, 100 * var(--sx-svh) - 260px);
+    container-type: inline-size;
+    overflow: hidden;
+    user-select: none;
+}
+.op-blur,
+.op-sharp {
+    grid-area: 1 / 1;
+    display: grid;
+    place-content: center;
+    padding: 24px 20px;
+}
+/* The glasses and both lens cut-outs are measured from these two lengths. */
+.op-sharp,
+.op-glasses {
+    --gw: min(760px, 86cqw);
+    --gh: calc(var(--gw) * 0.41);
+}
+.op-blur .op-chart {
+    filter: blur(clamp(0.3rem, 0.55vw, 0.5rem));
+    opacity: 0.85;
+    transition: filter 250ms var(--sx-ease);
+}
+.op-sharp {
+    background: var(--bg);
+}
+.is-sharp .op-blur .op-chart {
+    filter: none;
+    opacity: 1;
+}
+.is-sharp .op-sharp {
+    visibility: hidden;
+}
+/* Hidden from view only: the sharp copy carries the heading for screen readers. */
+.is-sharp .op-sharp:not([aria-hidden]) {
+    visibility: visible;
+    opacity: 0;
+}
+.op-chart {
+    display: grid;
+    justify-items: center;
+    gap: clamp(14px, 2.2vw, 28px);
+    text-wrap: balance;
+}
+.op-chart p {
+    max-width: none;
+}
+.op .op-big {
+    font-size: clamp(3.25rem, 11vw, 10.5rem);
+    font-weight: 800;
+    line-height: 0.94;
+    letter-spacing: -0.035em;
+}
+.op-l2 {
+    font-size: clamp(1.75rem, 3.8vw, 3.5rem);
+    font-weight: 650;
+    line-height: 1.1;
+}
+.op-l3 {
+    font-size: clamp(1.25rem, 2vw, 1.875rem);
+    font-weight: 500;
+}
+.op-l4 {
+    font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
+}
+.op-glasses {
+    position: absolute;
+    left: calc(var(--fx) * (100% - var(--gw)));
+    top: calc(var(--fy) * (100% - var(--gh)));
+    width: var(--gw);
+    height: var(--gh);
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: grab;
+    touch-action: none;
+}
+.op-glasses:active {
+    cursor: grabbing;
+}
+.op-glasses:focus-visible {
+    outline: 2px dashed var(--focus);
+    outline-offset: 4px;
+}
+.op-glasses img {
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    filter: drop-shadow(0 18px 14px rgb(18 26 110 / 0.24));
+    transition: transform 200ms var(--sx-ease);
+}
+.op-glasses:active img {
+    transform: scale(1.02);
+}
+.is-sharp .op-glasses {
+    opacity: 0;
+    pointer-events: none;
+}
+.op-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px 20px;
+    padding-inline: 20px;
+}
+.op-actions p {
+    flex-basis: 100%;
+    max-width: none;
+}
+.op-actions a {
+    text-decoration: none;
+}
+.is-sharp .op-actions p {
+    visibility: hidden;
+}
+.op .op-actions .sx-btn[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--bg);
+}
+.op-steps,
+.op-prices,
+.op-test {
+    padding-block: 72px;
+    border-top: 2px solid var(--ink);
+}
+.op-steps ol {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px;
+    margin: 40px 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+}
+.op-steps li {
+    counter-increment: step;
+}
+.op-steps li::before {
+    content: counter(step);
+    display: block;
+    color: var(--accent);
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1;
+}
+.op-steps h3 {
+    margin-block: 12px 6px;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+.op-prices dl {
+    margin: 32px 0 0;
+}
+.op-prices dl div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 20px;
+    padding-block: 18px;
+    border-bottom: 1px solid var(--soft-2);
+    font-size: clamp(1.125rem, 2.2vw, 2rem);
+}
+.op-prices dd {
+    margin: 0;
+    font-weight: 750;
+    white-space: nowrap;
+}
+.op-test {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 80px;
+    align-items: start;
+    align-content: start;
+    min-height: calc(100 * var(--sx-svh) - 180px);
+    border-top: 0;
+}
+.op-test h1 {
+    margin-bottom: 18px;
+    font-size: clamp(2.5rem, 6vw, 5.5rem);
+    font-weight: 800;
+    line-height: 0.98;
+}
+.op-foot {
+    padding-block: 32px 48px;
+    border-top: 2px solid var(--ink);
+}
+
+@media (max-width: 760px) {
+    .op-steps ol,
+    .op-test {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

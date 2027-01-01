@@ -124,15 +124,32 @@ export const SHOWCASE_SITES = [
             title: 'Wein vom eigenen Hang',
         },
     },
+    {
+        slug: 'optician',
+        name: 'Optik Tannwieser',
+        pages: ['eyetest'],
+        en: {
+            trade: 'Optician',
+            heading: 'Read the page through the glasses',
+            idea: 'The page starts out of focus. Visitors drag a pair of glasses over it and see it sharp, then book an eye test.',
+            title: 'See it sharp again',
+        },
+        de: {
+            trade: 'Optiker',
+            heading: 'Die Seite durch die Brille lesen',
+            idea: 'Die Seite beginnt unscharf. Besucher ziehen eine Brille darüber, sehen alles scharf und buchen einen Sehtest.',
+            title: 'Wieder scharf sehen',
+        },
+    },
 ];
 
 export const SHOWCASE_COPY = {
     en: {
         title: 'Example websites for small businesses',
         description:
-            'Seven example websites you can click through, for a joiner, a hotel, a winery and four more trades. Made by a web developer in Austria.',
+            'Eight example websites you can click through, for a joiner, a hotel, a winery and five more trades. Made by a web developer in Austria.',
         heading: 'What your website could look like',
-        intro: 'Seven websites I built for seven trades. The businesses are invented, the websites work. Open one and click around.',
+        intro: 'Eight websites I built for eight trades. The businesses are invented, the websites work. Open one and click around.',
         pick: 'Choose a trade',
         open: 'Open this website',
         costHeading: 'What a website like this costs',
@@ -147,14 +164,14 @@ export const SHOWCASE_COPY = {
         ask: 'That question is usually the best start for a website. Write me two sentences about your business and I will answer with an idea.',
         cta: 'Write to me',
         credits:
-            'The photos come from free libraries. Each website names the photographers at the bottom.',
+            'The pictures are 3D renders or photos from free libraries. Each website says which at the bottom.',
     },
     de: {
         title: 'Beispiel-Websites für kleine Betriebe',
         description:
-            'Sieben Beispiel-Websites zum Durchklicken, für Tischlerei, Hotel, Weingut und vier weitere Branchen. Von einem Webentwickler aus Kärnten.',
+            'Acht Beispiel-Websites zum Durchklicken, für Tischlerei, Hotel, Weingut und fünf weitere Branchen. Von einem Webentwickler aus Kärnten.',
         heading: 'So könnte deine Website aussehen',
-        intro: 'Sieben Websites, die ich für sieben Branchen gebaut habe. Die Betriebe sind erfunden, die Websites funktionieren. Öffne eine und klick dich durch.',
+        intro: 'Acht Websites, die ich für acht Branchen gebaut habe. Die Betriebe sind erfunden, die Websites funktionieren. Öffne eine und klick dich durch.',
         pick: 'Branche auswählen',
         open: 'Diese Website öffnen',
         costHeading: 'Was so eine Website kostet',
@@ -169,7 +186,7 @@ export const SHOWCASE_COPY = {
         ask: 'Mit dieser Frage fängt eine gute Website meistens an. Schreib mir zwei Sätze über deinen Betrieb, dann antworte ich mit einer Idee.',
         cta: 'Schreib mir',
         credits:
-            'Die Fotos kommen aus freien Bibliotheken. Jede Website nennt unten die Fotografen.',
+            'Die Bilder sind 3D-Renderings oder Fotos aus freien Bibliotheken. Jede Website sagt unten, was davon.',
     },
 };
 

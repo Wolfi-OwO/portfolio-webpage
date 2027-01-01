@@ -29,6 +29,7 @@
   },
   "dependencies": {
     "@fontsource-variable/big-shoulders": "^6.0.4",
+    "@fontsource-variable/bricolage-grotesque": "^6.0.3",
     "@fontsource-variable/commissioner": "^6.0.2",
     "@fontsource-variable/epilogue": "^6.0.2",
     "@fontsource-variable/familjen-grotesk": "^6.0.2",
