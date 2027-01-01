@@ -52,7 +52,8 @@
 /* The hero: the window above, the words on the boards below it. */
 .ho-hero {
     display: grid;
-    height: max(560px, calc(100 * var(--sx-svh) - 64px));
+    /* 108px: the example bar plus the hotel header above it */
+    height: max(520px, calc(100 * var(--sx-svh) - 108px));
     max-height: 1300px;
     overflow: hidden;
 }

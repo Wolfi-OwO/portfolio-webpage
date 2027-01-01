@@ -52,13 +52,14 @@
     display: flex;
     align-items: flex-end;
     justify-content: center;
-    max-height: calc(var(--sx-svh) * 100 - 96px);
+    max-height: calc(var(--sx-svh) * 100 - 108px);
     overflow: hidden;
 }
 .jo-scene {
     position: relative;
     flex: none;
-    width: min(100%, (var(--sx-svh) * 100 - 96px) * 2);
+    /* full width on laptop screens: the crop takes ceiling, the words never straddle the picture edge */
+    width: min(100%, (var(--sx-svh) * 100 - 108px) * 2.35);
     aspect-ratio: 16 / 9;
 }
 .jo-scene > img {

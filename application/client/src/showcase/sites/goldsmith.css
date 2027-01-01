@@ -72,7 +72,7 @@
 .go-hero {
     position: relative;
     display: grid;
-    height: clamp(560px, calc(100 * var(--sx-svh) - 56px), 1200px);
+    height: clamp(520px, calc(100 * var(--sx-svh) - 44px), 1200px);
     overflow: clip;
     background: var(--leather);
     color: #f8f1f6;
@@ -655,4 +655,15 @@
     .go-tray .go-shot {
         transition: none;
     }
+}
+
+/* On short screens a ring ends up behind the menu words; shade the top of the photo so they stay readable. */
+.go-hero::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset: 0 0 auto;
+    height: 130px;
+    background: linear-gradient(rgb(24 10 22 / 0.6), transparent);
+    pointer-events: none;
 }
