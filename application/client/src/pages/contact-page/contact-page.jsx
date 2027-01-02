@@ -92,7 +92,7 @@ function Channel({ social, note }) {
                 className="tint-ico mt-0.5"
                 style={{ '--hue': social.key === 'email' ? 255 : 300 }}
             >
-                <social.Icon className="h-4 w-4" />
+                <social.Icon className="h-6 w-6" />
             </span>
 
             <span className="min-w-0 flex-1">
@@ -193,7 +193,7 @@ export default function ContactPage() {
                                     <svg
                                         viewBox="0 0 24 24"
                                         aria-hidden="true"
-                                        className="h-5 w-5"
+                                        className="h-6 w-6"
                                         fill="none"
                                         stroke="currentColor"
                                         strokeWidth="1.8"
