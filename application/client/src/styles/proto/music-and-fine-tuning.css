@@ -799,19 +799,24 @@
     opacity: 1;
 }
 .pw .svc-ico {
-    width: 52px;
-    height: 52px;
-    border-radius: 16px;
+    width: 32px;
+    height: 32px;
     display: grid;
     place-items: center;
-    background: color-mix(in srgb, var(--accent) 16%, var(--surface-2));
     color: var(--accent);
-    transition: 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.pw .svc-ico svg {
+    width: 30px;
+    height: 30px;
 }
 .pw .card.svc2:hover .svc-ico {
     transform: rotate(-8deg) scale(1.1);
-    background: var(--accent);
-    color: var(--on-accent);
+}
+@media (prefers-reduced-motion: reduce) {
+    .pw .card.svc2:hover .svc-ico {
+        transform: none;
+    }
 }
 .pw .svc2 .pill {
     text-transform: capitalize;
@@ -875,7 +880,6 @@
     color: var(--muted);
 }
 .pw .price2 b {
-    font-variant-numeric: tabular-nums;
     font-size: 1.7rem;
     letter-spacing: -0.04em;
     line-height: 1.1;
